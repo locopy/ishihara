@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://colorblindplay.com/</loc></url>
   <url><loc>https://colorblindplay.com/fr/</loc></url>
+  <url><loc>https://colorblindplay.com/de/</loc></url>
+  <url><loc>https://colorblindplay.com/es/</loc></url>
+  <url><loc>https://colorblindplay.com/it/</loc></url>
+  <url><loc>https://colorblindplay.com/ja/</loc></url>
   <url><loc>https://colorblindplay.com/about.html</loc></url>
   <url><loc>https://colorblindplay.com/fr/a-propos.html</loc></url>
+  <url><loc>https://colorblindplay.com/de/ueber.html</loc></url>
+  <url><loc>https://colorblindplay.com/es/acerca-de.html</loc></url>
+  <url><loc>https://colorblindplay.com/it/info.html</loc></url>
+  <url><loc>https://colorblindplay.com/ja/about.html</loc></url>
 </urlset>

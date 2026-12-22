@@ -1,6 +1,9 @@
 /* Police servie par le site lui-même : aucune requête vers un tiers. */
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(polices/zen-maru-gothic-500.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(polices/zen-maru-gothic-700.woff2) format("woff2"); }
+/* Japonais : seulement les caractères du site, téléchargés par les seules pages japonaises. */
+@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 500; font-display: swap; src: url(polices/zen-maru-gothic-ja-500.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 700; font-display: swap; src: url(polices/zen-maru-gothic-ja-700.woff2) format("woff2"); }
 
 /* Palette fixe dans les deux thèmes. Le test se passe sur fond blanc neutre : un fond coloré ou sombre fausserait la lecture.
    Orange, bleu et jaune, réservés aux jeux, restent distincts pour tous les types de daltonisme. */
@@ -13,6 +16,9 @@ h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.08; text-wrap: balance;
 h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; text-wrap: balance; }
 h3 { font-size: 18px; }
 h1:focus { outline: 0; }
+:lang(ja) body { font-family: "Zen Maru Gothic", "Zen Maru Gothic JA", "Hiragino Maru Gothic ProN", system-ui, sans-serif; word-break: auto-phrase; line-break: strict; }
+:lang(de) :is(h1, h2, h3, strong, button) { hyphens: auto; }
+:lang(de) .hero h1 { hyphens: manual; }
 a { color: inherit; text-underline-offset: 3px; }
 p, li { max-width: 66ch; text-wrap: pretty; }
 canvas { display: block; width: 100%; aspect-ratio: 1; }
@@ -55,16 +61,23 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--in
 .chips button { min-height: 44px; padding: 6px 16px; }
 .chips button[aria-pressed=true] { background: var(--ink); color: #fff; }
 
-/* Lien vers les autres langues, en haut à droite */
+/* Menu des langues, en haut à droite */
 main:has(> .langs) { position: relative; }
-.langs { position: absolute; top: 6px; right: max(5vw, 16px); z-index: 1; }
-.langs a { display: inline-block; padding: 10px 0 10px 16px; }
+.langs { position: absolute; top: 6px; right: max(5vw, 16px); z-index: 2; }
+.langs summary { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ""; width: 7px; height: 7px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; margin-top: -5px; }
+.langs details > div { position: absolute; right: 0; top: 100%; display: grid; width: max-content; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 6px; }
+.langs svg { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px #0004; flex: none; }
+.langs a { display: flex; align-items: center; gap: 10px; padding: 9px 18px; min-height: 44px; border-radius: 12px; text-decoration: none; white-space: nowrap; }
+.langs a:hover { background: var(--soft); }
 
 /* Accueil */
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .hero h1 { font-size: clamp(34px, min(5vw, 7.8vh), 68px); line-height: 1; }
 .lead { font-size: clamp(17px, 1.6vw, 20px); }
 #hero { min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; width: 100%; max-width: clamp(240px, 100vh - 440px, 560px); margin: auto; display: block; }
+@media (max-height: 480px) and (min-width: 761px) { #hero { max-width: 190px; } }
 .play { background: var(--hot); }
 #home .band { padding-block: clamp(20px, 3.4vh, 48px); }
 #home .cards .dish { max-width: clamp(120px, 20vh, 220px); }
@@ -238,7 +251,7 @@ a.btn { text-decoration: none; }
 }
 @media (max-width: 760px) {
   .hero, .duoTest, #verdict .in, .two, .axis, .duo, .panel, #turn .in, .bet { grid-template-columns: minmax(0, 1fr); }
-  #home .langs { position: static; text-align: right; padding: 0 max(5vw, 16px); margin-bottom: -16px; }
+  #home .langs { position: relative; top: 0; right: 0; width: fit-content; margin: 0 max(5vw, 16px) -16px auto; }
   /* Accueil : la planche à côté du titre et les jeux en liste, pour tout voir au premier écran. */
   .hero { grid-template-columns: minmax(0, 1fr) 104px; gap: 12px 16px; }
   .hero .stackv { display: contents; }

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>無料の色覚テスト｜石原式を参考にした44枚のプレート</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="44枚のプレートで、色覚異常の有無、型、程度の目安がわかります。一人でもみんなでも遊べる色のゲーム付き。登録不要で、結果はお使いの端末だけに保存されます。">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://colorblindplay.com/ja/">
+<link rel="alternate" hreflang="en" href="https://colorblindplay.com/">
+<link rel="alternate" hreflang="fr" href="https://colorblindplay.com/fr/">
+<link rel="alternate" hreflang="de" href="https://colorblindplay.com/de/">
+<link rel="alternate" hreflang="es" href="https://colorblindplay.com/es/">
+<link rel="alternate" hreflang="it" href="https://colorblindplay.com/it/">
+<link rel="alternate" hreflang="ja" href="https://colorblindplay.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://colorblindplay.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="無料の色覚テスト">
+<meta property="og:description" content="隠れた数字が見えますか？44枚のプレートで色の見え方をチェック。みんなで遊べる色のゲームもあります。">
+<meta property="og:url" content="https://colorblindplay.com/ja/">
+<meta property="og:image" content="https://colorblindplay.com/ja/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e3b34d'%3E%3Ccircle cx='16' cy='4' r='3.4'/%3E%3Ccircle cx='25' cy='8' r='3.4'/%3E%3Ccircle cx='28' cy='17' r='3.4'/%3E%3Ccircle cx='24' cy='25' r='3.4'/%3E%3Ccircle cx='16' cy='28' r='3.4'/%3E%3Ccircle cx='7.500' cy='25' r='3.4'/%3E%3Ccircle cx='4' cy='17' r='3.4'/%3E%3Ccircle cx='7' cy='8' r='3.4'/%3E%3C/g%3E%3Cg fill='%232b3a67'%3E%3Ccircle cx='12' cy='13' r='3.300'/%3E%3Ccircle cx='20' cy='13' r='3.300'/%3E%3Ccircle cx='16' cy='20' r='3.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=99ea18f3">
+</head>
+<body>
+
+<!-- ==================== Accueil ==================== -->
+<main id="home">
+  <nav class="langs"><details><summary><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>日本語</summary><div><a href="../index.html" lang="en" hreflang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>English</a> <a href="../fr/index.html" lang="fr" hreflang="fr"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000091" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#e1000f" d="M20 0h10v20H20z"/></svg>Français</a> <a href="../de/index.html" lang="de" hreflang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v6.7H0z"/><path fill="#d00" d="M0 6.67h30v6.7H0z"/><path fill="#ffce00" d="M0 13.33h30v6.7H0z"/></svg>Deutsch</a> <a href="../es/index.html" lang="es" hreflang="es"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg>Español</a> <a href="../it/index.html" lang="it" hreflang="it"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></svg>Italiano</a></div></details></nav>
+  <section class="band"><div class="in hero">
+    <div class="stackv">
+      <h1>無料の色覚テスト</h1>
+      <p class="lead">石原式を参考にした44枚のプレートで、色覚の型と程度の目安がわかります。一人でもみんなでも遊べるゲームが4つあります。</p>
+      <div class="row"><button class="go" id="start">テストを始める</button><button id="resume" hidden></button><a class="btn" href="about.html">サイト紹介</a></div>
+      <p class="small">セルフチェックであり、医学的な診断ではありません。</p>
+    </div>
+    <div class="pic"><button id="hero" aria-label="プレートの例。タップすると隠れた図形が変わります"><canvas id="heroCv"></canvas></button></div>
+  </div></section>
+  <section class="band play"><div class="in stackv">
+    <h2>色で遊ぶ</h2>
+    <div class="cards">
+      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>デュエル</strong><em id="duelResume" hidden></em><span>2〜8人で順番に挑戦。色覚異常の程度が一番強いのは誰？</span></button>
+      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>早押し対決</strong><span>1つの画面で2人対戦。早く見つけた人が得点。</span></button>
+      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>ラッシュ</strong><span>一人で記録に挑戦。ミニゲームとライフ3つ。</span></button>
+      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>見え方体験</strong><span>色覚異常のある人の見え方で写真を見てみよう。</span></button>
+    </div>
+  </div></section>
+</main>
+
+<!-- ==================== Test individuel ==================== -->
+<main id="ready" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">始める前に</h1>
+    <ul>
+      <li>Night Shift、True Tone、f.luxなど、ブルーライトを減らす機能をオフにしてください。</li>
+      <li>画面を明るくし、映り込みを避けてください。</li>
+      <li>普段のメガネはそのままで。色付きレンズは外してください。</li>
+      <li>画面から約60cm離れ、無理をせず数秒で答えてください。</li>
+    </ul>
+    <h3>画面の準備はできていますか？</h3>
+    <div class="stackv tight"><div class="ramp" id="rampDark" role="img" aria-label="とても暗い8段階のグレー"></div><div class="ramp" id="rampLight" role="img" aria-label="とても明るい8段階のグレー"></div></div>
+    <p class="small">それぞれの帯で8つのマスがすべて見分けられ、黄色やピンクがかっていないグレーに見えることを確認してください。そう見えない場合は、明るさを調整するか、カラーフィルターをオフにしてください。</p>
+  </div>
+  <div class="stackv">
+    <h2>設定</h2>
+    <fieldset class="seg"><legend>プレートの内容</legend>
+      <label><input type="radio" name="set" id="setDigits" checked><b>8</b> 数字</label>
+      <label><input type="radio" name="set" id="setShapes"><span id="setIcon"></span> 図形</label>
+    </fieldset>
+    <p class="small">図形（ハート、家、魚など）は、まだ数字が読めないお子さんに向いています。</p>
+    <div class="row"><label for="age"><strong>年齢</strong></label><select id="age"><option value="0">70歳未満</option><option value="70">70〜79歳</option><option value="80">80歳以上</option></select></div>
+    <p class="small">年齢とともに青系の色は見分けにくくなりますが、先天的な色覚異常とは別のものです。70歳以上の場合は、それを考慮して判定します。</p>
+    <div>
+      <label class="opt"><input type="checkbox" id="optTime"> 5秒後にプレートを隠す</label>
+      <label class="opt"><input type="checkbox" id="optLive" checked> テスト中にスコアを表示する（前の問題には戻れません）</label>
+    </div>
+    <p id="readyWarn" hidden></p>
+    <div class="row"><button class="go" id="readyGo">スタート</button><button data-go="">戻る</button></div>
+  </div>
+</div></main>
+
+<main id="test" class="band" hidden>
+  <div class="in" style="margin-bottom:20px">
+    <div class="row split" style="margin-bottom:8px"><strong id="count"></strong><button id="quit" class="slim">やめる</button></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <div class="in duoTest">
+    <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>プレートを隠しました。答えを入力してください。</div></div>
+    <div class="stackv">
+      <h2 id="ask"></h2>
+      <div id="entry" aria-live="polite"></div>
+      <div id="pad"></div>
+      <button class="go wide" id="ok">決定</button>
+      <button class="wide" id="none"></button>
+      <div class="row"><button id="erase">消す</button><button id="back">前のプレート</button></div>
+      <p class="small" id="padNote"></p>
+      <div id="live" class="stackv tight"><div><span class="score" id="score"></span><div class="small" id="scoreNote"></div></div><div id="liveProb"></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="sort" class="band" hidden><div class="in stackv">
+  <h1 style="font-size:clamp(28px,4vw,40px)">色チップを色の近い順に並べる</h1>
+  <p>最初のチップは固定です。それに一番近い色のチップをタップし、次はそのチップに一番近い色、というように続けてください。置いたチップをタップすると外れ、次に選んだチップがその場所に入ります。</p>
+  <div class="tray"><h3>あなたの並び順</h3><div id="slots" class="caps"></div><h3>残りのチップ</h3><div id="pool" class="caps"></div></div>
+  <div class="row"><button class="go" id="sortOk">結果を見る</button><button id="sortClear">すべて外す</button><button id="sortSkip">このステップを飛ばす</button><button id="sortQuit">やめる</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
+</div></main>
+
+<main id="fine" class="band" hidden><div class="in">
+  <div class="row split" style="margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" class="slim">やめる</button></div>
+  <div class="bar" style="margin-bottom:20px"><i id="fProg"></i></div>
+  <div class="duoTest"><div id="tiles"></div>
+    <div class="stackv"><h2>色が違うマスはどれ？</h2><p>9つのマスのうち、1つだけ色がわずかに違います。正解すると差が小さくなります。</p>
+      <div><div class="bar"><i id="fTime"></i></div><p class="small" id="fLeft"></p></div>
+      <button class="wide" id="fNone">違いがわからない</button>
+      <p class="small byKeys">キーボード：1〜9（左から右、上から下の順）、Nで「わからない」。</p></div></div>
+</div></main>
+
+<main id="result" hidden>
+  <section id="verdict" class="band"><div class="in">
+    <div class="stackv"><h1 id="vTitle" tabindex="-1"></h1><p id="vText"></p>
+      <div id="vDeg"><p style="margin-bottom:8px"><span class="big" id="dNum"></span> <span id="dTxt"></span></p>
+        <div class="deg"><i id="dInt"></i><b id="dPos"></b></div>
+        <div class="zones"><span>軽度</span><span>中等度</span><span>強度</span><span>最大</span></div></div>
+    </div>
+    <div class="stackv"><div><span class="big" id="rScore"></span><div id="rNote"></div></div><div id="rProb"></div>
+      <div class="row"><button id="toVersus" hidden>比較に戻る</button><button id="seeEyes" hidden>自分の見え方を見せる</button><button id="copy">結果をコピー</button><button id="again">もう一度テストする</button><button id="rHome">ホーム</button></div></div>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>結果の意味</h2><div id="meaning" class="stackv"></div></div>
+    <div class="stackv"><h2>このテストの限界</h2>
+      <p>調整されていない画面では色がずれます。青黄の軸（3型）は、画面の設定の影響を最も受けやすい軸です。</p>
+      <p>「程度」はこのテスト独自の指標です。あなたの見分けられる限界が、正常色覚の限界（0%）とプレートの最大コントラスト（100%）の間のどこにあるかを示します。正常の基準値は<a href="https://doi.org/10.1364/JOSAA.31.00A375">Paramei と Oakley（2014）</a>が測定した中央値に近い値ですが、臨床的な測定ではありません。</p>
+      <p>強い3色覚の異常と2色覚を確実に区別できるのは、眼科で使うアノマロスコープだけです。最近色の見え方が変わった、左右の目で見え方が違う、仕事で証明書が必要、という場合は眼科を受診してください。</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>軸ごとに読めた範囲</h2>
+    <p>錐体の種類ごとに、だんだんコントラストが弱くなるプレートです。正常色覚の人はほぼすべて読めますが、最も薄いものは見落とすこともあります。</p>
+    <div id="axes"></div>
+  </div></section>
+  <section id="sorted" class="band"><div class="in two">
+    <div class="stackv"><h2 id="sTitle"></h2><div id="sText" class="stackv"></div></div>
+    <svg id="sMap" viewBox="-60 -56 120 112" role="img"></svg>
+  </div></section>
+  <section id="fineBox" class="band sun"><div class="in stackv">
+    <h2>色を見分ける力</h2>
+    <div id="fineOut"></div>
+    <div class="row"><button class="go" id="fineGo"></button></div>
+  </div></section>
+  <section id="review" class="band grey"><div class="in stackv">
+    <h2>すべてのプレート</h2>
+    <div class="row chips" id="sims" role="group" aria-label="プレートの表示を切り替える"></div>
+    <p class="small" id="simNote"></p>
+    <div id="grid"></div>
+  </div></section>
+</main>
+
+<!-- ==================== Duel ==================== -->
+<main id="setup" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">デュエル</h1>
+    <p>同じ画面で一人ずつテストを受けます。結果は最後まで秘密。最後のランキングで、色覚異常の程度が一番強い人、色を見分ける力が一番高い人、そのほかの称号を発表します。</p>
+    <div class="row" id="lastDuel" hidden><button id="duelSee">前回のデュエルを見る</button></div>
+    <div class="row"><strong id="nLab">参加人数</strong><button id="less" class="sq" aria-label="参加者を減らす">−</button><span id="nb" class="score" aria-live="polite" aria-labelledby="nLab"></span><button id="more" class="sq" aria-label="参加者を増やす">+</button></div>
+    <div id="names" class="stackv tight"></div>
+    <p class="small">図形をタップするとマークが変わります。</p>
+    <p id="nameErr" role="alert" hidden></p>
+    <label class="opt"><input type="checkbox" id="optOld"> <span>70歳以上の人がいる（年齢の影響を色覚異常と間違えないため）</span></label>
+  </div>
+  <div class="stackv">
+    <h2>種目</h2>
+    <fieldset class="seg"><legend>プレートの内容</legend>
+      <label><input type="radio" name="dset" id="dDigits" checked><b>8</b> 数字</label>
+      <label><input type="radio" name="dset" id="dShapes"><span id="dIcon"></span> 図形</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="radio" name="fmt" id="fmtQuick" checked> <span><strong>クイック</strong>：プレート20枚＋追加は最大10枚</span></label>
+      <label class="opt"><input type="radio" name="fmt" id="fmtFull"> <span><strong>フル</strong>：プレート44枚＋追加は最大15枚、さらに色チップ15個</span></label>
+    </div>
+    <div>
+      <label class="opt"><input type="checkbox" id="optBets" checked> <span><strong>予想</strong>：始める前に、程度が一番強い人を全員で予想します</span></label>
+      <label class="opt"><input type="checkbox" id="optFine" checked> <span><strong>色を見分ける力</strong>：1マスだけわずかに色が違う24問で、特に優れた目を探します</span></label>
+      <label class="opt"><input type="checkbox" id="optDTime"> <span>5秒後にプレートを隠す</span></label>
+    </div>
+    <p class="small">公平に競うため、全員が同じ画面、同じ明るさ、同じ距離で行ってください。名前と結果はこのブラウザだけに保存されます。</p>
+    <div class="row"><button class="go" id="duelGo">デュエルを始める</button><button data-go="">戻る</button></div>
+  </div>
+</div></main>
+
+<main id="bets" class="band" hidden><div class="in stackv">
+  <h1 tabindex="-1">みんなの予想</h1>
+  <p>この中で色覚異常の程度が一番強いのは誰だと思いますか？全員が予想を選んだら、デュエル開始です。</p>
+  <div id="betRows"></div>
+  <div class="row"><button class="go" id="betsGo">デュエル開始</button></div>
+</div></main>
+
+<main id="turn" class="band" hidden><div class="in">
+  <div class="stackv">
+    <h1 id="turnTitle" tabindex="-1"></h1><p id="turnText"></p>
+    <div id="turnList" class="stackv tight"></div>
+    <div class="row"><button class="go" id="turnGo">準備OK</button><button data-go="">やめる</button><button id="turnNew">新しいデュエル</button></div>
+  </div>
+  <canvas id="turnCv"></canvas>
+</div></main>
+
+<main id="versus" hidden>
+  <section class="band play"><div class="in stackv">
+    <h1 id="xTitle" tabindex="-1"></h1><div id="xSub" class="stackv tight"></div>
+    <div id="xStars" class="stars"></div>
+    <div class="row"><button id="xCopy">比較をコピー</button><button id="xAgain">再戦</button><button id="xNew">新しいデュエル</button><button data-go="">ホーム</button></div>
+  </div></section>
+  <section class="band"><div class="in stackv"><h2>色覚異常の程度が強い順</h2><p class="small">推定される程度です。灰色の部分は誤差の範囲を示します。</p><div id="xDal"></div></div></section>
+  <section class="band grey" id="xFineBox"><div class="in stackv"><h2>色を見分ける力が高い順</h2><p class="small">見分けられた最小の色の差（ΔE2000）。数字が小さいほど細かく見分けられます。1の差は、多くの人にとってかろうじて見える程度です。</p><div id="xFine"></div></div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>人より優れた色覚はあるの？</h2>
+      <p>ある意味では、あります。似た色を見分ける力は人によって大きく違い、19歳ごろに最も高くなり、その後は年齢とともに下がります。このゲームではその力を測っています。</p>
+      <p>錐体が4種類ある「4色覚」は別の話です。遺伝的にその素質を持つ女性はいますが、Gabriele Jordan の研究（2010）で明らかに活用できていたのは1人だけでした。画面は3色しか混ぜられないため、画面で4色覚を見つけることはできません。</p></div>
+    <div class="stackv"><h2>比較の見方</h2>
+      <p>差が小さすぎる2人は引き分けになります。差が本物である確率が75%以上のときだけ、順位をつけます。</p>
+      <p>型が違う場合（赤緑と青など）は、程度を単純に比べられません。それぞれ別の軸で測っているためです。</p>
+      <p>見分ける力のレベルはこのゲームでの目安で、医学的な基準ではありません。画面、照明、疲れも目と同じくらい影響します。</p></div>
+  </div></section>
+</main>
+
+<!-- ==================== Rafale ==================== -->
+<main id="rafale" class="band sun" hidden style="min-height:100dvh"><div class="in stackv">
+  <h1 tabindex="-1">ラッシュ</h1>
+  <p class="lead">ミニゲームが次々に出ます。ラウンドごとに色は薄く、時間は短くなります。3回間違えたら終了です。</p>
+  <ul class="rules">
+    <li><strong>これは何？</strong>数字や図形を当てましょう。</li>
+    <li><strong>かくれんぼ</strong>図形が隠れている場所をタップ。</li>
+    <li><strong>いくつある？</strong>プレートの図形を数えましょう。</li>
+    <li><strong>仲間はずれ</strong>1マスだけ色が違います。</li>
+    <li><strong>そっくりさん</strong>同じ色のチップを探しましょう。</li>
+  </ul>
+  <p>1ラウンド10点。早く答えると最大10点追加。5回連続で正解するとライフが1つ戻ります。</p>
+  <div>
+    <label class="opt"><input type="checkbox" id="rFair"> <span>赤緑色覚異常の人も公平に遊べる（青黄のコントラストのみ）</span></label>
+    <label class="opt"><input type="checkbox" id="rSnd"> サウンド</label>
+  </div>
+  <div class="row"><button class="go" id="rGo">プレイ</button><button data-go="">戻る</button></div>
+  <div id="rTable" class="stackv tight"></div>
+</div></main>
+
+<main id="rafalePlay" class="arena sun" hidden>
+  <div class="hud"><span id="rLives" class="lives" role="img"></span><strong id="rPts" class="score"></strong><span class="row"><button id="rQuit" class="slim">やめる</button></span></div>
+  <h2 id="rAsk" aria-live="polite"></h2>
+  <div class="bar"><i id="rTime"></i></div>
+  <div id="rBoard" class="board"></div>
+  <div id="rPick" class="pick"></div>
+</main>
+
+<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in two">
+  <div class="stackv">
+    <h1 id="eTitle" tabindex="-1"></h1>
+    <p><span class="big" id="ePts"></span> 点（<span id="eRounds"></span>）</p>
+    <p id="eNote"></p>
+    <div id="eSave" class="stackv tight"><label for="eName"><strong>ランキングに載せる名前</strong></label><div class="row" style="flex-wrap:nowrap"><input type="text" id="eName" maxlength="20" autocomplete="off"><button class="go" id="eOk">登録</button></div></div>
+    <div class="row"><button class="go" id="eAgain">もう一度遊ぶ</button><button id="eTest" hidden>フルテストを受ける</button><button data-go="">ホーム</button></div>
+  </div>
+  <div id="eTable" class="stackv tight"></div>
+</div></main>
+
+<!-- ==================== Face-à-face ==================== -->
+<main id="face" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">早押し対決</h1>
+    <p class="lead">プレートに図形が隠れています。先に正解をタップした人が得点。間違えると次のラウンドまで答えられません。</p>
+    <p><strong>スマホの場合</strong>：2人の間に平らに置き、それぞれの側から遊びます。横向きにすると並んで遊べます。</p>
+    <p><strong>パソコンの場合</strong>：左の人は <span id="kA">Q W A S</span>、右の人は <span id="kB">O P L ;</span> を使います。</p>
+    <p>5回に1回は、2点もらえる<strong>逆転プレート</strong>です。赤緑色覚異常の人のほうがよく見えることがあります。</p>
+  </div>
+  <div class="stackv">
+    <h2>プレイヤー</h2>
+    <label class="stackv tight"><strong>オレンジ側</strong><input type="text" id="fA" maxlength="14" autocomplete="off"></label>
+    <label class="stackv tight"><strong>ブルー側</strong><input type="text" id="fB" maxlength="14" autocomplete="off"></label>
+    <fieldset class="seg"><legend>先取する点数</legend>
+      <label><input type="radio" name="goal" id="g5" checked> 5点</label>
+      <label><input type="radio" name="goal" id="g10"> 10点</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="checkbox" id="fFair"> <span>赤緑色覚異常の人も公平に遊べる（青黄のコントラストのみ、逆転プレートなし）</span></label>
+      <label class="opt"><input type="checkbox" id="fSnd"> サウンド</label>
+    </div>
+    <div class="row"><button class="go" id="fGo">プレイ</button><button data-go="">戻る</button></div>
+  </div>
+</div></main>
+
+<main id="facePlay" class="ring" hidden>
+  <section class="side a" id="sideA"></section>
+  <div class="mid"><div class="disc"><canvas id="fPlate" role="img" aria-label="答えるプレート"></canvas><p class="flash" id="fMsg" aria-live="polite"></p></div>
+    <div class="row"><button id="fStop" class="slim">やめる</button><button id="fMute" class="slim"></button></div></div>
+  <section class="side b" id="sideB"></section>
+</main>
+
+<main id="faceEnd" class="win" hidden><div class="stackv">
+  <h1 id="wTitle" tabindex="-1"></h1><p class="lead" id="wText"></p>
+  <div class="row"><button class="go" id="wAgain">再戦</button><button id="wSet">設定を変える</button><button data-go="">ホーム</button></div>
+</div></main>
+
+<!-- ==================== Dans ses yeux ==================== -->
+<main id="eyes" class="band" hidden><div class="in stackv">
+  <h1 id="yTitle" tabindex="-1">見え方体験</h1>
+  <p class="lead">境界線を動かしてください。左が正常色覚、右が色覚異常の見え方です。</p>
+  <div class="row chips" id="yScenes" role="group" aria-label="画像を選ぶ"></div>
+  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">正常色覚</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="境界線の位置"></div>
+  <p id="yNote"></p>
+  <div class="panel">
+    <div class="stackv tight"><strong>色覚異常の型</strong><div class="row chips" id="yTypes" role="group" aria-label="色覚異常の型"></div></div>
+    <label class="stackv tight" for="yDeg"><strong>程度：<span id="yOut"></span></strong><input type="range" id="yDeg" min="0" max="100" step="5"></label>
+  </div>
+  <p class="small">写真はどこにも送信されず、すべてお使いの端末で計算されます。シミュレーションは近似です（Brettel、Viénot、Mollon のモデル、1997年と1999年）。どの色が混同されるかを示すもので、本人の感じ方を再現するものではありません。</p>
+  <div class="row"><button id="yBack">戻る</button></div>
+</div></main>
+
+<script>const LANG = "ja", T = {"start.new":"テストを始める","eyes.name":"見え方体験","age.label":"年齢","age.0":"70歳未満","age.70":"70〜79歳","age.80":"80歳以上","age.note":"年齢とともに青系の色は見分けにくくなりますが、先天的な色覚異常とは別のものです。70歳以上の場合は、それを考慮して判定します。","back":"戻る","quit":"やめる","sort.see":"結果を見る","fine.which":"色が違うマスはどれ？","eyes.show":"自分の見え方を見せる","start.redo":"もう一度テストする","home":"ホーム","again":"再戦","end.test":"フルテストを受ける","eyes.normal":"正常色覚","decimal":".","percent":"{n}%","over99":"99%以上","seconds":"{n}秒","pair":"{a}：{b}","copied":"コピーしました","copyDenied":"ブラウザがコピーを許可しませんでした","shapes":{"a":{"name":"丸","the":"丸","many":"丸"},"b":{"name":"四角","the":"四角","many":"四角"},"c":{"name":"三角","the":"三角","many":"三角"},"d":{"name":"星","the":"星","many":"星"},"e":{"name":"ハート","the":"ハート","many":"ハート"},"f":{"name":"月","the":"月","many":"月"},"g":{"name":"家","the":"家","many":"家"},"h":{"name":"魚","the":"魚","many":"魚"},"i":{"name":"砂時計","the":"砂時計","many":"砂時計"},"j":{"name":"矢印","the":"矢印","many":"矢印"}},"types":{"n":"正常色覚","p":"1型（赤）","d":"2型（緑）","t":"3型（青）","g":"その他・全般"},"axis":{"p":"1型","d":"2型","t":"3型"},"axisLabel":{"p":"1型","d":"2型","t":"3型"},"titles":{"n":"正常色覚","g":"すべての軸で見分けにくい","bad":"判定できません","rg":"赤緑色覚異常（型は不明）","p":{"mild":"1型3色覚の可能性（軽度）","moderate":"1型3色覚の可能性（中等度）","severe":"1型3色覚の可能性（強度）","total":"1型2色覚の可能性"},"d":{"mild":"2型3色覚の可能性（軽度）","moderate":"2型3色覚の可能性（中等度）","severe":"2型3色覚の可能性（強度）","total":"2型2色覚の可能性"},"t":{"mild":"3型3色覚の可能性（軽度）","moderate":"3型3色覚の可能性（中等度）","severe":"3型3色覚の可能性（強度）","total":"3型2色覚の可能性"}},"duel.running":"進行中：{name}","resume.result":"前回の結果を見る","resume.sort":"色チップから再開","resume.plate":"{i}枚目から再開","resume.refine":"追加プレートから再開","start.over":"最初からやり直す","ready.loseResult":"前回の結果は新しい結果に置き換わります。","ready.loseTest":"途中のテストは新しいテストに置き換わります。","ask.shape":"何の図形が見えますか？","ask.number":"何の数字が見えますか？","none.shape":"図形は見えない","none.number":"数字は見えない","pad.shapes":"1枚に1つか2つの図形があります。順番は自由です。片方しかわからない場合は、それだけをタップしてください。<span class=\"byKeys\"> キーボード：ボタン順に1〜9と0、Enterで決定、Nで「見えない」。<\/span>","pad.digits":"1桁か2桁の数字です。片方しかわからない場合は、それだけを入力してください。<span class=\"byKeys\"> キーボード：数字キー、Enterで決定、Nで「見えない」。<\/span>","count.plate":"{i}枚目 / {n}枚","count.refine":"追加プレート {i}枚目（最大{n}枚）","count.grid":"{i}問目 / {n}問","plate":"プレート{i}","plate.aria":"プレート{i}、色の付いた点","plate.dots":"色の付いた点のプレート","tile":"マス{i}","entry.shapes":"答えをタップ","entry.digits":"答えを入力","live.early":"正解したプレート。8問答えると型の推定が表示されます。","live.now":"正解したプレート。途中経過の推定：","live.refine":"正解したプレート。限界に近い追加プレートはスコアに含まれません。途中経過の推定：","cap":"チップ{c}","cap.first":"最初のチップ","cap.start":"始","cap.remove":"{cap}を外す（{i}番目）","cap.place":"{cap}を置く","sort.done":"できました","sort.left":"残り{n}個","sort.all":"すべてのチップを置きました","grades":{"rg":"赤緑が見分けにくい","by":"青黄が見分けにくい","top":"とても高い","good":"高い","fair":"平均的","low":"似た色が見分けにくい"},"fine.smallest":"見分けられた最小の差","fine.unit":"ΔE2000","fine.floor":"画面の限界に到達","fine.rg":"赤緑 {x}","fine.by":"青黄 {x}","fine.title":"色を見分ける力：{x}","fine.ask":"色を見分ける力はどのくらい？","fine.redo":"もう一度測る","fine.resume":"{i}問目から再開","fine.go":"見分ける力を測る","fine.scale":"数字が小さいほど、細かい色の差を見分けられます。1の差は、多くの人にとってかろうじて見える程度です。","fine.intro":"プレートは見分けにくい色を調べます。こちらはその逆で、1マスだけわずかに色が違う{n}問から、あなたが見分けられる最小の色の差を探します。","meaning":{"n":["あなたの答えは正常色覚と一致しています。","とても薄いプレートをいくつか見落とすのは普通のことです。見える限界に近い薄さで作られています。"],"p":["1型の軸は、長い波長（赤）を感じるL錐体に関係します。","混同しやすい色：赤と茶色、濃い赤と黒、ピンクと灰色、緑とベージュ。赤が暗く見えます。"],"d":["2型の軸は、中くらいの波長（緑）を感じるM錐体に関係します。色覚異常の中で最も多い型です。","混同しやすい色：緑と茶色、緑とオレンジ、ピンクと灰色、紫と青。赤の明るさは普通に見えます。"],"t":["3型の軸は、青を感じるS錐体に関係します。先天的なものは非常にまれです。","まず、ブルーライトを減らす機能がオフになっているか、設定の年齢が正しいかを確認してください。70歳を過ぎると、正常な限界値は30歳のころの約2倍になります。","混同しやすい色：青と緑、黄色と薄いピンク。同じ結果が続く場合は、後天的なものが多いため、眼科に相談してください。"],"rg":["1型（L錐体）と2型（M錐体）の軸は近く、今回の答えだけでは区別できませんでした。","軽度の場合にはよくあることです。アノマロスコープなら確実に区別できます。"],"g":["すべての軸で同時に見落としがあり、典型的な色覚異常とは違うパターンです。","考えられる原因：画面が暗すぎる、遠すぎる、カラーフィルターがオン、メガネやコンタクトが合っていない、まれに色覚全体の異常。"],"bad":["誰でも読めるはずのプレートや、何も描かれていないプレートで、予想外の答えがありました。","画面と距離を確認してからやり直し、迷ったら「数字は見えない」または「図形は見えない」を選んでください。"]},"text.bad":"4枚の確認用プレートのうち{n}枚で予想外の答えがあり、型と程度を正しく判定できません。","text.settled":"プレートでは赤緑色覚異常の確率が{p}ですが、1型か2型かは決められませんでした。色チップの並び順からは{type}と考えられます。","text.unsure":"可能性は{p}にとどまり、境界に近い結果です。もう一度テストして確かめてください。","text.sure":"プレートから推定した確率：{p}","text.oneBad":"確認用プレートが1枚不正解だったため、再確認をおすすめします。","eyes.asThem":"この人の見え方で見る","degree.range":"推定される程度（{lo}〜{hi}）","score.plain":"正解したプレート","score.extra":{"other":"正解したプレート（ほかに採点対象外の追加プレート{n}枚）"},"axis.read":{"other":"{m}枚中{n}枚正解"},"no.shape":"図形なし","no.number":"数字なし","none.f":"見えない","none.m":"見えない","grid.ok":"✓ 正解","grid.ko":"✕ 答え：{x}","kind.demo":"確認用（誰でも読める）","kind.noShape":"確認用（図形なし）","kind.noNumber":"確認用（数字なし）","kind.vanish":"赤緑のチェック","kind.refine":"限界付近の追加プレート","kind.trans":"変化型：赤緑色覚異常なら{x}","kind.axis":"{axis}の軸、コントラスト{p}","kind.class":"分類用：1型なら{p}、2型なら{d}","caps.ok":"色チップ：並び順は正常範囲","caps.mix":"色チップ：はっきりした軸のない間違い","caps.axis":"色チップ：{axis}の軸で混同あり","capsWhy":{"bad":"この並び順だけでは判断できません。フルテストをもう一度受けてください。","okNormal":"プレートの結果と一致しています。","okGeneral":"ただし、プレートでは全体的に見分けにくさがありました。画面を確認してやり直してください。","okMild":"プレートの結果と矛盾しません。この並べ替えで見つかるのは、ふつう程度の強いものだけです。","okStrong":"程度が強い場合としては意外な結果です。もう一度テストして確かめてください。","mix":"間違いの方向がばらばらです。急いで並べたときや、画面の調整が合っていないときによく起こります。","settled":"プレートだけでは1型と2型を区別できず、この並び順が決め手になりました。","agree":"2つの測定が一致しており、結果の裏付けになります。","disagree":"2つの測定が一致していません。できれば別の画面で、もう一度テストしてください。"},"caps.index":"混同指数：{c}（完全な並び順で1、ここでは{limit}以上で異常）。選択性指数：{s}。","caps.map":"線は選んだ順番を示します。正常色覚ではほぼ円を一周します。点線と平行に行ったり来たりしている場合は、その軸で混同が起きています。","caps.aria":"{title}。選んだ順番：{list}","sights":{"n":"実際の色","x":"答え","p":"1型2色覚の見え方","d":"2型2色覚の見え方","t":"3型2色覚の見え方"},"sights.real":"「答え」を選ぶと、見えなかったものも含めて、隠れている図形を黒と灰色で表示します。","sights.solutions":"黒と灰色なら、誰でも図形が見えます。変化型プレートの黒い部分は、赤緑色覚異常があると見えない部分です。","sights.simulated":"仕組みを理解するための近似シミュレーションです。その軸の図形が円に溶け込みます。","copy.title":"色覚テスト：{x}","copy.degree":"程度：{p}（{lo}〜{hi}）","copy.score":"スコア：{x}","copy.caps":"{title}（指数 {x}）","copy.note":"画面でのセルフチェックであり、診断ではありません。","copy.player":"{name}「{star}」：{x}","copy.playerDegree":"、程度{p}","copy.playerFine":"、見分ける力 {x} ΔE","copy.game":"画面で遊ぶゲームであり、診断ではありません。","player":"プレイヤー{i}","player.name":"プレイヤー{i}の名前","player.age":"プレイヤー{i}の年齢","duel.emblemOf":"{name}のマーク：{shape}。変更する","duel.twice":"「{name}」という名前の人が2人います。どちらかを変えてください。","bets.me":"自分","bets.nobody":"誰もいない","bets.on":"{name}の予想","bets.of":"{name}の予想","bets.none":"予想なし","turn.title":"{name}の番です","turn.fine":"{name}、次は色を見分ける力です","turn.fineHow":"9つのマスが{n}問出ます。{s}秒以内に、色が違うマスをタップしてください。見えなくなっても大丈夫。あなたの限界を探しています。","turn.fineResume":"{i}問目から再開します。","turn.resume":"{i}枚目から再開します。ほかの結果はそのまま残っています。","turn.done":"{name}は終了しました。","turn.pass":"画面を{name}に渡してください。ほかの人は、見たりヒントを出したりしないでください。","stars":{"chameleon":"カメレオン","lynx":"タカの目","flash":"稲妻","seer":"予言者","perfect":"パーフェクト","riddle":"ミステリー","steady":"マイペース","blue":"青の達人","red":"赤の達人","metronome":"メトロノーム"},"star.chameleon":"程度が一番強い（{p}）","star.lynx":"{x} ΔEの差を見分けた","star.flash":"回答時間の中央値 {x}秒","star.seer":"予想が的中","star.perfect":"{n}枚中{n}枚正解","star.riddle":"見え方を絞り込むのに追加で{n}枚","star.steady":"じっくり派：1枚あたり{x}秒","star.blue":"2つの青の差 {x} ΔEを見分けた","star.red":"赤と緑の差 {x} ΔEを見分けた","star.metronome":{"other":"{n}枚連続正解"},"versus.useless":"判定できる結果がありません","versus.nobody":"色覚異常は見つかりませんでした","versus.tie":"程度は引き分け：{names}","versus.most":"程度が一番強い人：{name}","versus.line":"{name}：{x}、程度{p}。","versus.gap":"{name}との差が本物である確率は{p}。","versus.fineNobody":"色を見分ける力：はっきり抜け出た人はいません。","versus.fineTie":"色を見分ける力の1位は引き分け：{names}。","versus.fineBest":"色を見分ける力の1位：{name}（{x} ΔEの差を見分けた）。","versus.betRight":"予想的中：{names}。","versus.betWrong":"予想：正解者なし。","versus.out":"色覚の順位の対象外：{names}（判定できないため、やり直しが必要です）。","versus.score":{"other":"{m}枚中{n}枚正解"},"versus.unreliable":"結果の信頼性が低いため、程度は表示しません。","versus.report":"結果","versus.reportOf":"{name}の結果を見る","versus.eyes":"見え方","versus.eyesOf":"{name}の見え方で見る","game.whatShape":"隠れている図形は？","game.whatDigit":"隠れている数字は？","theDigit":"{n}","game.where":"{it}をタップ","game.count":"{it}はいくつ？","game.twin":"同じ色のチップはどれ？","game.aim":"図形が隠れている場所をタップ<span class=\"byKeys\">、または1〜9のキーで場所を指定<\/span>。","told.it":"正解は{it}","told.count":"正解は{n}個","records":"ランキング","records.fair":"青黄モードのランキング","points":{"other":"{n}点"},"points.of":{"other":"{m}点中{n}点"},"lives":{"other":"ライフ{n}"},"rounds":{"other":"{n}ラウンド"},"flash.life":"+{n}、ライフ回復","flash.streak":"+{n}、{k}連続：+25","flash.late":"時間切れ","flash.miss":"残念","nameless":"名前なし","end.record":"新記録","end.over":"ゲーム終了","end.best":"最高記録：{n}回連続正解。","end.doubt":"色がはっきりしていたのに、赤緑のラウンドを{n}回見落としました。見え方のためか、ゲームの速さのためかは、フルテストで確かめられます。","keys":["QWAS","OPL;"],"sides":["オレンジ","ブルー"],"sound.off":"音を消す","sound.on":"音を出す","face.camo":"逆転プレート","face.miss":"残念、次のラウンドへ","face.was":"正解は{it}","win.title":"{name}の勝ち","win.score":"{a}対{b}（{rounds}）。","win.camo":"逆転プレート：{a} {x}、{b} {y}。","scenes":{"marche":{"name":"市場","p":"赤が暗くなるのは1型の特徴です。オレンジはライムに、プラムはブルーベリーに似て見えます。","d":"熟したトマトと青いトマト、赤いりんごと青りんごの色が近づきます。オレンジはライムに、プラムはブルーベリーに似て見えます。","t":"オレンジはピンクに、ライムは灰色に、ブルーベリーは緑がかって見えます。赤は赤のままです。"},"prairie":{"name":"草原","p":"ポピーが暗い点になります。1型の目では、赤の明るさが大きく失われるためです。","d":"ポピーは草の中にほとんど消え、赤い木は緑の木に紛れます。","t":"草は灰色に、黄色い花はピンクがかって見えます。空とポピーはあまり変わりません。"},"metro":{"name":"地下鉄路線図","rg":"1号線、3号線、5号線がよく似ていて、2号線と6号線も似ています。番号がないと、路線をたどるのが難しくなります。","t":"2号線は3号線に、4号線は6号線に似て、7号線の黄色はピンクに見えます。"},"planche":{"name":"普通のプレート","rg":"図形が消えます。テストはこうして赤緑色覚異常を見つけます。","t":"図形は見えたままです。このプレートが調べるのは赤と緑だけです。"},"camo":{"name":"逆転プレート","rg":"正常色覚では、ピンクと緑の点が図形を見えにくくします。その違いを感じない目には、図形がかえってよく見えます。","t":"図形は青みのわずかな違いだけで描かれているので、ここでは消えます。"}},"fruits":["トマト","オレンジ","ライム","りんご","プラム","ブルーベリー"],"eyes.choose":"写真を選ぶ","eyes.of":"{name}の見え方","eyes.mine":"あなたの見え方","eyes.yourPhoto":"あなたの写真","eyes.simulated":"シミュレーション","eyes.photoNote":"どこが変わるか見てみましょう。赤緑色覚異常で最も影響を受けるのは、赤、緑、ピンク、紫です。","eyes.mildNote":"この程度では違いはわずかで、おもに薄い色に影響します。","eyes.badFile":"この画像を開けませんでした。JPEGまたはPNGファイルをお試しください。"};</script>
+<script src="../vision.js?v=3eb42225"></script>
+<script src="../app.js?v=f9114fa7"></script>
+<script src="../jeux.js?v=26f75e12"></script>
+</body>
+</html>

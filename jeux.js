@@ -290,7 +290,7 @@ function endMatch() {
   show('faceEnd');
   $('faceEnd').style.background = `var(--${w ? 'cool' : 'hot'})`;
   $('wTitle').textContent = tr('win.title', { name: m.names[w] });
-  $('wText').textContent = tr('win.score', { a: m.pts[w], b: m.pts[1 - w], rounds: tr('rounds', { n: m.n }) }) + (m.inv[0] + m.inv[1] ? ' ' + tr('win.camo', { a: m.names[0], x: m.inv[0], b: m.names[1], y: m.inv[1] }) : '');
+  $('wText').textContent = tr('win.score', { a: m.pts[w], b: m.pts[1 - w], rounds: tr('rounds', { n: m.n }) }) + (m.inv[0] + m.inv[1] ? blank + tr('win.camo', { a: m.names[0], x: m.inv[0], b: m.names[1], y: m.inv[1] }) : '');
   party($('faceEnd'), ['#161616', '#fff', '#ffd24d', w ? '#2a5fa8' : '#a5401a']); chime.end();
 }
 

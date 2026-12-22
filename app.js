@@ -15,6 +15,7 @@ const pct = x => tr('percent', { n: Math.round(x * 100) });
 const sure = x => x > .99 ? T.over99 : pct(x);
 const num = (x, n = 2) => x.toFixed(n).replace('.', T.decimal);
 const listed = a => new Intl.ListFormat(LANG).format(a);
+const blank = LANG === 'ja' ? '' : ' ';                                         // entre deux phrases
 const icon = (c, cls = 'ic') => `<svg class="${cls}" viewBox="-108 -108 216 216" aria-hidden="true"><path d="${SHAPES[c].path}"/></svg>`;
 const token = c => isShape(c) ? icon(c) : c;                                   // chiffre ou dessin de la forme
 const say = s => isShape(s[0]) ? [...s].map(c => shape(c)).join(' + ') : s;   // la même chose en toutes lettres
@@ -250,7 +251,7 @@ function finish(player) {
   $('vText').textContent = v.key === 'bad' ? tr('text.bad', { n: v.bad }) :
     v.settled ? tr('text.settled', { p: pct(v.sure), type: T.axis[v.key] }) :
       v.sure < .7 ? tr('text.unsure', { p: pct(v.sure) }) :
-        tr('text.sure', { p: sure(v.sure) }) + (v.bad ? ' ' + T['text.oneBad'] : '');
+        tr('text.sure', { p: sure(v.sure) }) + (v.bad ? blank + T['text.oneBad'] : '');
   $('vDeg').hidden = $('seeEyes').hidden = !v.deg;
   $('seeEyes').textContent = T[player ? 'eyes.asThem' : 'eyes.show'];
   if (v.deg) {
@@ -405,8 +406,8 @@ function handOver(fine) {
   leave(); show('turn');
   const p = me(), done = p.st.answers.length;
   $('turnTitle').textContent = tr(fine ? 'turn.fine' : 'turn.title', { name: p.name });
-  $('turnText').textContent = fine ? tr('turn.fineHow', { n: FINE, s: LIMIT }) + (p.fine.length ? ' ' + tr('turn.fineResume', { i: p.fine.length + 1 }) : '') :
-    done ? tr('turn.resume', { i: done + 1 }) : (duel.cur ? tr('turn.done', { name: duel.players[duel.cur - 1].name }) + ' ' : '') + tr('turn.pass', { name: p.name });
+  $('turnText').textContent = fine ? tr('turn.fineHow', { n: FINE, s: LIMIT }) + (p.fine.length ? blank + tr('turn.fineResume', { i: p.fine.length + 1 }) : '') :
+    done ? tr('turn.resume', { i: done + 1 }) : (duel.cur ? tr('turn.done', { name: duel.players[duel.cur - 1].name }) + blank : '') + tr('turn.pass', { name: p.name });
   $('turnList').innerHTML = duel.players.map((q, i) => `<div>${i < duel.cur ? '✓' : i === duel.cur ? '→' : '·'} ${i === duel.cur ? `<strong>${esc(q.name)}</strong>` : esc(q.name)}</div>`).join('');
   popIn($('turnCv'), deco(p.st.seed, '#e3b34d', '#2b3a67', [{ digit: p.av || EMBLEMS[duel.cur] }]));
 }
@@ -444,7 +445,7 @@ function versus() {
   show('versus');
   $('xTitle').textContent = !c.hits.length ? T[bad.length === c.rows.length ? 'versus.useless' : 'versus.nobody'] : c.topD.length > 1 ? tr('versus.tie', { names: listed(c.topD.map(name)) }) : tr('versus.most', { name: c.topD[0].name });
   const sub = [];
-  if (c.hits.length) sub.push([...c.topD.map(x => tr('versus.line', { name: x.name, x: low(titleOf(x.v)), p: pct(x.mean) })), ...c.sure ? [tr('versus.gap', { name: c.hits[1].name, p: sure(c.sure) })] : []].join(' '));
+  if (c.hits.length) sub.push([...c.topD.map(x => tr('versus.line', { name: x.name, x: low(titleOf(x.v)), p: pct(x.mean) })), ...c.sure ? [tr('versus.gap', { name: c.hits[1].name, p: sure(c.sure) })] : []].join(blank));
   if (duel.fine) sub.push(c.topF.length > 1 ? (same(c.topF, c.fin) ? T['versus.fineNobody'] : tr('versus.fineTie', { names: listed(c.topF.map(name)) })) : tr('versus.fineBest', { name: c.topF[0].name, x: num(c.topF[0].fine.tau) }));
   if (duel.bets?.some(b => b !== null) && !bad.length) sub.push(c.right.length ? tr('versus.betRight', { names: listed(c.right.map(name)) }) : T['versus.betWrong']);
   if (bad.length) sub.push(tr('versus.out', { names: listed(bad.map(name)) }));

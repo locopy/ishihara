@@ -4,7 +4,7 @@
     python3 _source/construire.py
 
 Pour corriger un texte : modifier _source/textes/fr.json (ou une autre langue), puis relancer.
-Pour ajouter une langue : copier textes/en.json, le traduire, ajouter une ligne à LANGUES, relancer.
+Pour ajouter une langue : copier textes/en.json, le traduire, ajouter une ligne à LANGUES et à DRAPEAUX, relancer.
 
 Ne jamais modifier à la main les pages produites (index.html, about.html, fr/...) : elles sont réécrites.
 Dans les textes, garder tels quels les {n}, {name}... et les balises <...>. Une entrée à plusieurs formes
@@ -23,6 +23,22 @@ AILLEURS = 'en'                                      # langue proposée à ceux 
 LANGUES = {
     'en': dict(nom='English', dossier='', apropos='about.html', region='en_US'),
     'fr': dict(nom='Français', dossier='fr/', apropos='a-propos.html', region='fr_FR'),
+    'de': dict(nom='Deutsch', dossier='de/', apropos='ueber.html', region='de_DE'),
+    'es': dict(nom='Español', dossier='es/', apropos='acerca-de.html', region='es_ES'),
+    'it': dict(nom='Italiano', dossier='it/', apropos='info.html', region='it_IT'),
+    'ja': dict(nom='日本語', dossier='ja/', apropos='about.html', region='ja_JP'),
+}
+BANDES = '<path fill="{}" d="M0 0h{l}v{h}H0z"/><path fill="{}" d="M{x} {y}h{l}v{h}H{x}z"/><path fill="{}" d="M{x2} {y2}h{l}v{h}H{x2}z"/>'
+debout = lambda *c: BANDES.format(*c, l=10, h=20, x=10, y=0, x2=20, y2=0)
+couche = lambda *c: BANDES.format(*c, l=30, h=6.7, x=0, y=6.67, x2=0, y2=13.33)
+DRAPEAUX = {                                         # dessinés ici : les drapeaux emoji n'existent pas sous Windows
+    'en': '<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/>'
+          '<path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
+    'fr': debout('#000091', '#fff', '#e1000f'),
+    'de': couche('#000', '#d00', '#ffce00'),
+    'es': '<path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/>',
+    'it': debout('#009246', '#fff', '#ce2b37'),
+    'ja': '<path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
 }
 FORMES = {'zero', 'one', 'two', 'few', 'many', 'other'}
 SOURCE = Path(__file__).resolve().parent
@@ -108,9 +124,11 @@ def page(modele, code, tout, du_code, langues):
     liens = [f'<link rel="canonical" href="{url(code)}">']
     liens += [f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in langues]
     liens += [f'<link rel="alternate" hreflang="x-default" href="{url(AILLEURS)}">']
-    autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{nom(c)}" lang="{c}" hreflang="{c}">{LANGUES[c]["nom"]}</a>' for c in langues if c != code)
+    nomme = lambda c: f'<svg viewBox="0 0 30 20" aria-hidden="true">{DRAPEAUX[c]}</svg>{LANGUES[c]["nom"]}'
+    autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{nom(c)}" lang="{c}" hreflang="{c}">{nomme(c)}</a>' for c in langues if c != code)
+    menu = f'<details><summary>{nomme(code)}</summary><div>{autres}</div></details>'
     fixes = {
-        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': autres,
+        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu,
         '@image': SITE + moi['dossier'] + 'apercu.jpg', '@apropos': moi['apropos'],
         '@textes': json.dumps({c: tout[c] for c in tout if c in du_code}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     }
