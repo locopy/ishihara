@@ -92,7 +92,7 @@ function home() {
   resume.textContent = f === 'result' ? 'Revoir mon dernier bilan' : f === 'sort' ? 'Reprendre au rangement' : solo.answers.length < plates.base ? `Reprendre à la planche ${solo.answers.length + 1}` : 'Reprendre l’affinage';
   start.textContent = midway ? 'Recommencer à zéro' : begun ? 'Refaire le test' : 'Commencer le test';
   resume.className = midway ? 'go' : ''; start.className = midway ? '' : 'go';
-  start.parentNode[midway ? 'prepend' : 'append'](resume);
+  start[midway ? 'before' : 'after'](resume);
   drawHome();
 }
 const drawHome = () => { draw($('heroCv'), HERO[heroAt]); for (const id in CARDS) draw($(id), CARDS[id]); };

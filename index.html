@@ -25,22 +25,21 @@
   <section class="band"><div class="in hero">
     <div class="stackv">
       <h1>Test d’Ishihara</h1>
-      <p class="lead">44 planches de points colorés pour repérer un daltonisme, son type et son degré. Et quatre façons de jouer avec les couleurs, seul ou à plusieurs.</p>
-      <div class="row"><button class="go" id="start">Commencer le test</button><button id="resume" hidden></button></div>
-      <p class="small">Auto-évaluation, pas un diagnostic médical. Les planches sont calculées par le site : ce ne sont pas les planches originales d’Ishihara.</p>
+      <p class="lead">44 planches pour repérer un daltonisme, son type et son degré. Et quatre jeux, seul ou à plusieurs.</p>
+      <div class="row"><button class="go" id="start">Commencer le test</button><button id="resume" hidden></button><a class="btn" href="a-propos.html">À propos</a></div>
+      <p class="small">Auto-évaluation, pas un diagnostic médical.</p>
     </div>
     <div class="pic"><button id="hero" aria-label="Exemple de planche. Toucher pour changer la figure cachée"><canvas id="heroCv"></canvas></button></div>
   </div></section>
   <section class="band play"><div class="in stackv">
     <h2>Jouer avec les couleurs</h2>
     <div class="cards">
-      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>Duel</strong><em id="duelResume" hidden></em><span>2 à 8 joueurs, chacun son tour. À la fin, un palmarès : le plus daltonien, l’œil le plus fin et d’autres titres.</span></button>
-      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>Face-à-face</strong><span>2 joueurs, un seul écran. Le premier qui reconnaît la figure marque le point.</span></button>
-      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>Rafale</strong><span>Seul contre le record : des mini-jeux de plus en plus pâles, et trois vies.</span></button>
-      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>Dans ses yeux</strong><span>Un marché, une prairie ou vos photos, tels qu’un daltonien les voit.</span></button>
+      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>Duel</strong><em id="duelResume" hidden></em><span>2 à 8 joueurs, chacun son tour. Qui est le plus daltonien ?</span></button>
+      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>Face-à-face</strong><span>2 joueurs, un seul écran. Le plus rapide marque le point.</span></button>
+      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>Rafale</strong><span>Seul contre le record : des mini-jeux et trois vies.</span></button>
+      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>Dans ses yeux</strong><span>Vos photos telles qu’un daltonien les voit.</span></button>
     </div>
   </div></section>
-  <footer class="band"><div class="in"><a href="a-propos.html">À propos : qui a fait ce site, et comment les planches sont fabriquées</a></div></footer>
 </main>
 
 <!-- ==================== Test individuel ==================== -->
