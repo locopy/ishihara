@@ -6,7 +6,7 @@
 Pour corriger un texte : modifier _source/textes/fr.json (ou une autre langue), puis relancer.
 Pour ajouter une langue : copier textes/en.json, le traduire, ajouter une ligne à LANGUES, relancer.
 
-Ne jamais modifier à la main les pages produites (index.html, a-propos.html, en/...) : elles sont réécrites.
+Ne jamais modifier à la main les pages produites (index.html, about.html, fr/...) : elles sont réécrites.
 Dans les textes, garder tels quels les {n}, {name}... et les balises <...>. Une entrée à plusieurs formes
 ({"one": ..., "other": ...}) s'accorde avec le nombre {n}.
 Si un texte manque ou diffère par ses {…} ou ses balises, rien n'est écrit et l'erreur est affichée.
@@ -17,12 +17,12 @@ import re
 import sys
 from pathlib import Path
 
-SITE = 'https://locopy.github.io/ishihara/'          # à changer ici quand le site aura son propre domaine
+SITE = 'https://colorblindplay.com/'                 # adresse principale ; CNAME la déclare à GitHub
 REFERENCE = 'fr'
 AILLEURS = 'en'                                      # langue proposée à ceux qui n'en ont aucune de la liste
 LANGUES = {
-    'fr': dict(nom='Français', dossier='', apropos='a-propos.html', region='fr_FR'),
-    'en': dict(nom='English', dossier='en/', apropos='about.html', region='en_US'),
+    'en': dict(nom='English', dossier='', apropos='about.html', region='en_US'),
+    'fr': dict(nom='Français', dossier='fr/', apropos='a-propos.html', region='fr_FR'),
 }
 FORMES = {'zero', 'one', 'two', 'few', 'many', 'other'}
 SOURCE = Path(__file__).resolve().parent
@@ -158,6 +158,8 @@ def main():
                 sorties[LANGUES[code]['dossier'] + nom] = page(m, code, lus[code], du_code, list(LANGUES))
                 plan.append(SITE + LANGUES[code]['dossier'] + ('' if m == 'index.html' else nom))
         sorties['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in plan) + '</urlset>\n'
+        sorties['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n'
+        sorties['CNAME'] = SITE.split('/')[2] + '\n'
     if erreurs:
         print('\n'.join(sorted(set(erreurs))))
         sys.exit(f'{len(set(erreurs))} erreur(s) : rien n’a été écrit.')

@@ -7,21 +7,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Un site gratuit et ludique pour tester son daltonisme, imaginé par un daltonien. Comment les planches sont fabriquées, comment le résultat est calculé, et ses limites.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://locopy.github.io/ishihara/a-propos.html">
-<link rel="alternate" hreflang="fr" href="https://locopy.github.io/ishihara/a-propos.html">
-<link rel="alternate" hreflang="en" href="https://locopy.github.io/ishihara/en/about.html">
-<link rel="alternate" hreflang="x-default" href="https://locopy.github.io/ishihara/en/about.html">
+<link rel="canonical" href="https://colorblindplay.com/fr/a-propos.html">
+<link rel="alternate" hreflang="en" href="https://colorblindplay.com/about.html">
+<link rel="alternate" hreflang="fr" href="https://colorblindplay.com/fr/a-propos.html">
+<link rel="alternate" hreflang="x-default" href="https://colorblindplay.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="À propos du test de daltonisme">
 <meta property="og:description" content="Un site gratuit et ludique pour tester son daltonisme, imaginé par un daltonien.">
-<meta property="og:url" content="https://locopy.github.io/ishihara/a-propos.html">
-<meta property="og:image" content="https://locopy.github.io/ishihara/apercu.jpg">
-<link rel="stylesheet" href="style.css?v=d9067a28">
+<meta property="og:url" content="https://colorblindplay.com/fr/a-propos.html">
+<meta property="og:image" content="https://colorblindplay.com/fr/apercu.jpg">
+<link rel="stylesheet" href="../style.css?v=d9067a28">
 </head>
 <body>
 <main>
-  <nav class="langs"><a href="en/about.html" lang="en" hreflang="en">English</a></nav>
+  <nav class="langs"><a href="../about.html" lang="en" hreflang="en">English</a></nav>
   <section class="band play"><div class="in stackv">
     <p><a href="index.html">Retour au test</a></p>
     <h1>Un site imaginé par un daltonien</h1>
@@ -73,7 +73,7 @@
     <p><a class="btn" href="index.html#test">Commencer le test</a></p>
   </div></section>
 </main>
-<script src="vision.js?v=3eb42225"></script>
+<script src="../vision.js?v=3eb42225"></script>
 <script>
 const plate = gamePlate(rng(12), 'd', 15, [{ digit: 'e' }]), flat = [plate.B, plate.parts[0].F].map(c => c.map(x => x * .8 / Math.max(...mul(TO_RGB, c))));
 const steps = [

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Test de daltonisme gratuit, dans l’esprit d’Ishihara</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="44 planches pour repérer un daltonisme, son type et son degré. Et des jeux de couleurs, seul ou à plusieurs. Sans compte, et vos résultats restent sur votre appareil.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://colorblindplay.com/fr/">
+<link rel="alternate" hreflang="en" href="https://colorblindplay.com/">
+<link rel="alternate" hreflang="fr" href="https://colorblindplay.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://colorblindplay.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Test de daltonisme gratuit">
+<meta property="og:description" content="Voyez-vous le nombre caché ? 44 planches pour repérer un daltonisme, et des jeux de couleurs à plusieurs.">
+<meta property="og:url" content="https://colorblindplay.com/fr/">
+<meta property="og:image" content="https://colorblindplay.com/fr/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e3b34d'%3E%3Ccircle cx='16' cy='4' r='3.4'/%3E%3Ccircle cx='25' cy='8' r='3.4'/%3E%3Ccircle cx='28' cy='17' r='3.4'/%3E%3Ccircle cx='24' cy='25' r='3.4'/%3E%3Ccircle cx='16' cy='28' r='3.4'/%3E%3Ccircle cx='7.500' cy='25' r='3.4'/%3E%3Ccircle cx='4' cy='17' r='3.4'/%3E%3Ccircle cx='7' cy='8' r='3.4'/%3E%3C/g%3E%3Cg fill='%232b3a67'%3E%3Ccircle cx='12' cy='13' r='3.300'/%3E%3Ccircle cx='20' cy='13' r='3.300'/%3E%3Ccircle cx='16' cy='20' r='3.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=d9067a28">
+</head>
+<body>
+
+<!-- ==================== Accueil ==================== -->
+<main id="home">
+  <nav class="langs"><a href="../index.html" lang="en" hreflang="en">English</a></nav>
+  <section class="band"><div class="in hero">
+    <div class="stackv">
+      <h1>Test de daltonisme gratuit</h1>
+      <p class="lead">44 planches dans l’esprit d’Ishihara pour repérer un daltonisme, son type et son degré. Et quatre jeux, seul ou à plusieurs.</p>
+      <div class="row"><button class="go" id="start">Commencer le test</button><button id="resume" hidden></button><a class="btn" href="a-propos.html">À propos</a></div>
+      <p class="small">Auto-évaluation, pas un diagnostic médical.</p>
+    </div>
+    <div class="pic"><button id="hero" aria-label="Exemple de planche. Toucher pour changer la figure cachée"><canvas id="heroCv"></canvas></button></div>
+  </div></section>
+  <section class="band play"><div class="in stackv">
+    <h2>Jouer avec les couleurs</h2>
+    <div class="cards">
+      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>Duel</strong><em id="duelResume" hidden></em><span>2 à 8 joueurs, chacun son tour. Qui est le plus daltonien ?</span></button>
+      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>Face-à-face</strong><span>2 joueurs, un seul écran. Le plus rapide marque le point.</span></button>
+      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>Rafale</strong><span>Seul contre le record : des mini-jeux et trois vies.</span></button>
+      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>Dans ses yeux</strong><span>Vos photos telles qu’un daltonien les voit.</span></button>
+    </div>
+  </div></section>
+</main>
+
+<!-- ==================== Test individuel ==================== -->
+<main id="ready" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">Avant de commencer</h1>
+    <ul>
+      <li>Coupez Night Shift, True Tone, f.lux ou tout filtre de lumière bleue.</li>
+      <li>Montez la luminosité de l’écran et évitez les reflets.</li>
+      <li>Gardez vos lunettes habituelles, mais pas de verres teintés.</li>
+      <li>Placez-vous à environ 60 cm et répondez en quelques secondes, sans forcer.</li>
+    </ul>
+    <h3>Votre écran est-il prêt ?</h3>
+    <div class="stackv tight"><div class="ramp" id="rampDark" role="img" aria-label="Huit gris très sombres"></div><div class="ramp" id="rampLight" role="img" aria-label="Huit gris très clairs"></div></div>
+    <p class="small">Vous devez distinguer les huit cases de chaque bande. Elles doivent aussi paraître grises, sans reflet jaune ni rose. Sinon, réglez la luminosité ou coupez le filtre de couleur.</p>
+  </div>
+  <div class="stackv">
+    <h2>Réglages</h2>
+    <fieldset class="seg"><legend>Sur les planches</legend>
+      <label><input type="radio" name="set" id="setDigits" checked><b>8</b> Des chiffres</label>
+      <label><input type="radio" name="set" id="setShapes"><span id="setIcon"></span> Des formes</label>
+    </fieldset>
+    <p class="small">Les formes (cœur, maison, poisson…) conviennent aux enfants qui ne lisent pas encore les chiffres.</p>
+    <div class="row"><label for="age"><strong>Votre âge</strong></label><select id="age"><option value="0">Moins de 70 ans</option><option value="70">70 à 79 ans</option><option value="80">80 ans ou plus</option></select></div>
+    <p class="small">Le bleu se distingue moins bien avec l’âge, sans que ce soit un daltonisme. Le test en tient compte à partir de 70 ans.</p>
+    <div>
+      <label class="opt"><input type="checkbox" id="optTime"> Masquer chaque planche après 5 secondes</label>
+      <label class="opt"><input type="checkbox" id="optLive" checked> Afficher le score pendant le test (sans retour en arrière)</label>
+    </div>
+    <p id="readyWarn" hidden></p>
+    <div class="row"><button class="go" id="readyGo">C’est parti</button><button data-go="">Retour</button></div>
+  </div>
+</div></main>
+
+<main id="test" class="band" hidden>
+  <div class="in" style="margin-bottom:20px">
+    <div class="row split" style="margin-bottom:8px"><strong id="count"></strong><button id="quit" class="slim">Quitter</button></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <div class="in duoTest">
+    <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>Planche masquée. Donnez votre réponse.</div></div>
+    <div class="stackv">
+      <h2 id="ask"></h2>
+      <div id="entry" aria-live="polite"></div>
+      <div id="pad"></div>
+      <button class="go wide" id="ok">Valider</button>
+      <button class="wide" id="none"></button>
+      <div class="row"><button id="erase">Effacer</button><button id="back">Planche précédente</button></div>
+      <p class="small" id="padNote"></p>
+      <div id="live" class="stackv tight"><div><span class="score" id="score"></span><div class="small" id="scoreNote"></div></div><div id="liveProb"></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="sort" class="band" hidden><div class="in stackv">
+  <h1 style="font-size:clamp(28px,4vw,40px)">Rangez les pastilles par teinte</h1>
+  <p>La première est fixée. Touchez la pastille dont la couleur en est la plus proche, puis la plus proche de celle-ci, et ainsi de suite. Touchez une pastille déjà placée pour la retirer : la suivante prendra sa place.</p>
+  <div class="tray"><h3>Votre rangement</h3><div id="slots" class="caps"></div><h3>Pastilles à placer</h3><div id="pool" class="caps"></div></div>
+  <div class="row"><button class="go" id="sortOk">Voir mon bilan</button><button id="sortClear">Tout retirer</button><button id="sortSkip">Passer cette étape</button><button id="sortQuit">Quitter</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
+</div></main>
+
+<main id="fine" class="band" hidden><div class="in">
+  <div class="row split" style="margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" class="slim">Quitter</button></div>
+  <div class="bar" style="margin-bottom:20px"><i id="fProg"></i></div>
+  <div class="duoTest"><div id="tiles"></div>
+    <div class="stackv"><h2>Quelle case est différente ?</h2><p>Une seule des neuf cases n’a pas tout à fait la même teinte. L’écart rétrécit quand vous réussissez.</p>
+      <div><div class="bar"><i id="fTime"></i></div><p class="small" id="fLeft"></p></div>
+      <button class="wide" id="fNone">Je ne vois pas de différence</button>
+      <p class="small byKeys">Au clavier : 1 à 9, de gauche à droite et de haut en bas, N pour « je ne vois pas ».</p></div></div>
+</div></main>
+
+<main id="result" hidden>
+  <section id="verdict" class="band"><div class="in">
+    <div class="stackv"><h1 id="vTitle" tabindex="-1"></h1><p id="vText"></p>
+      <div id="vDeg"><p style="margin-bottom:8px"><span class="big" id="dNum"></span> <span id="dTxt"></span></p>
+        <div class="deg"><i id="dInt"></i><b id="dPos"></b></div>
+        <div class="zones"><span>Léger</span><span>Modéré</span><span>Sévère</span><span>Total</span></div></div>
+    </div>
+    <div class="stackv"><div><span class="big" id="rScore"></span><div id="rNote"></div></div><div id="rProb"></div>
+      <div class="row"><button id="toVersus" hidden>Retour au comparatif</button><button id="seeEyes" hidden>Montrer ce que je vois</button><button id="copy">Copier le bilan</button><button id="again">Refaire le test</button><button id="rHome">Accueil</button></div></div>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>Ce que cela signifie</h2><div id="meaning" class="stackv"></div></div>
+    <div class="stackv"><h2>Limites de ce test</h2>
+      <p>Un écran non calibré décale les couleurs. L’axe bleu-jaune (tritan) est le plus sensible aux réglages d’écran.</p>
+      <p>Le degré est un indice propre à ce test : il place votre seuil entre celui d’une vision normale (0 %) et le contraste maximal des planches (100 %). Les seuils normaux retenus sont proches des médianes mesurées en laboratoire par <a href="https://doi.org/10.1364/JOSAA.31.00A375">Paramei et Oakley (2014)</a>, mais ce n’est pas une mesure clinique.</p>
+      <p>Seul un anomaloscope, chez un ophtalmologiste, distingue avec certitude une anomalie forte d’une dichromatie. Consultez si votre vision des couleurs a changé récemment, si un œil diffère de l’autre, ou si un métier exige un certificat.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>Jusqu’où vous lisez sur chaque axe</h2>
+    <p>Pour chaque type de cône, des planches de contraste décroissant. Une personne à vision normale les lit presque toutes, en manquant parfois les plus pâles.</p>
+    <div id="axes"></div>
+  </div></section>
+  <section id="sorted" class="band"><div class="in two">
+    <div class="stackv"><h2 id="sTitle"></h2><div id="sText" class="stackv"></div></div>
+    <svg id="sMap" viewBox="-60 -56 120 112" role="img"></svg>
+  </div></section>
+  <section id="fineBox" class="band sun"><div class="in stackv">
+    <h2>Votre finesse</h2>
+    <div id="fineOut"></div>
+    <div class="row"><button class="go" id="fineGo"></button></div>
+  </div></section>
+  <section id="review" class="band grey"><div class="in stackv">
+    <h2>Toutes les planches</h2>
+    <div class="row chips" id="sims" role="group" aria-label="Changer la façon de voir les planches"></div>
+    <p class="small" id="simNote"></p>
+    <div id="grid"></div>
+  </div></section>
+</main>
+
+<!-- ==================== Duel ==================== -->
+<main id="setup" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">Duel</h1>
+    <p>Chacun passe le test à son tour, sur le même écran. Les résultats restent cachés jusqu’à la fin, puis un palmarès désigne la personne la plus daltonienne, l’œil le plus fin et d’autres titres.</p>
+    <div class="row" id="lastDuel" hidden><button id="duelSee">Revoir le dernier duel</button></div>
+    <div class="row"><strong id="nLab">Participants</strong><button id="less" class="sq" aria-label="Retirer un participant">−</button><span id="nb" class="score" aria-live="polite" aria-labelledby="nLab"></span><button id="more" class="sq" aria-label="Ajouter un participant">+</button></div>
+    <div id="names" class="stackv tight"></div>
+    <p class="small">Touchez une forme pour changer d’emblème.</p>
+    <p id="nameErr" role="alert" hidden></p>
+    <label class="opt"><input type="checkbox" id="optOld"> <span>Quelqu’un a 70 ans ou plus (pour ne pas confondre l’âge et le daltonisme)</span></label>
+  </div>
+  <div class="stackv">
+    <h2>Épreuves</h2>
+    <fieldset class="seg"><legend>Sur les planches</legend>
+      <label><input type="radio" name="dset" id="dDigits" checked><b>8</b> Des chiffres</label>
+      <label><input type="radio" name="dset" id="dShapes"><span id="dIcon"></span> Des formes</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="radio" name="fmt" id="fmtQuick" checked> <span><strong>Rapide</strong> : 20 planches, plus 10 d’affinage au maximum</span></label>
+      <label class="opt"><input type="radio" name="fmt" id="fmtFull"> <span><strong>Complet</strong> : 44 planches, plus 15 d’affinage au maximum, et les 15 pastilles</span></label>
+    </div>
+    <div>
+      <label class="opt"><input type="checkbox" id="optBets" checked> <span><strong>Pronostics</strong> : chacun parie sur le plus daltonien avant de commencer</span></label>
+      <label class="opt"><input type="checkbox" id="optFine" checked> <span><strong>Épreuve de finesse</strong> : 24 grilles où une case diffère de très peu, pour repérer les yeux au-dessus du lot</span></label>
+      <label class="opt"><input type="checkbox" id="optDTime"> <span>Masquer chaque planche après 5 secondes</span></label>
+    </div>
+    <p class="small">Pour un duel équitable, gardez le même écran, la même luminosité et la même distance pour tous. Les pseudos et les résultats restent dans ce navigateur.</p>
+    <div class="row"><button class="go" id="duelGo">Lancer le duel</button><button data-go="">Retour</button></div>
+  </div>
+</div></main>
+
+<main id="bets" class="band" hidden><div class="in stackv">
+  <h1 tabindex="-1">Vos pronostics</h1>
+  <p>À votre avis, qui sera le plus daltonien du groupe ? Chacun choisit une réponse, puis le duel commence.</p>
+  <div id="betRows"></div>
+  <div class="row"><button class="go" id="betsGo">Commencer le duel</button></div>
+</div></main>
+
+<main id="turn" class="band" hidden><div class="in">
+  <div class="stackv">
+    <h1 id="turnTitle" tabindex="-1"></h1><p id="turnText"></p>
+    <div id="turnList" class="stackv tight"></div>
+    <div class="row"><button class="go" id="turnGo">Je suis prêt</button><button data-go="">Quitter</button><button id="turnNew">Nouveau duel</button></div>
+  </div>
+  <canvas id="turnCv"></canvas>
+</div></main>
+
+<main id="versus" hidden>
+  <section class="band play"><div class="in stackv">
+    <h1 id="xTitle" tabindex="-1"></h1><div id="xSub" class="stackv tight"></div>
+    <div id="xStars" class="stars"></div>
+    <div class="row"><button id="xCopy">Copier le comparatif</button><button id="xAgain">Revanche</button><button id="xNew">Nouveau duel</button><button data-go="">Accueil</button></div>
+  </div></section>
+  <section class="band"><div class="in stackv"><h2>Du plus au moins daltonien</h2><p class="small">Degré d’atteinte estimé. La zone grise montre la marge d’incertitude.</p><div id="xDal"></div></div></section>
+  <section class="band grey" id="xFineBox"><div class="in stackv"><h2>De l’œil le plus fin au moins fin</h2><p class="small">Plus petit écart de couleur repéré, en ΔE2000. Plus le chiffre est petit, plus l’œil est fin ; un écart de 1 est à peine visible pour la plupart des gens.</p><div id="xFine"></div></div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>Une vision supérieure, ça existe ?</h2>
+      <p>Oui, en partie. La capacité à distinguer des teintes voisines varie beaucoup d’une personne à l’autre. Elle culmine vers 19 ans, puis baisse avec l’âge. C’est ce que mesure l’épreuve de finesse.</p>
+      <p>La tétrachromatie, un quatrième type de cône, est autre chose. Des femmes la portent génétiquement, mais une seule en tirait clairement parti dans l’étude de Gabriele Jordan (2010). Aucun écran ne peut la révéler, car il ne mélange que trois couleurs.</p></div>
+    <div class="stackv"><h2>Lire le comparatif</h2>
+      <p>Deux joueurs trop proches sont déclarés à égalité : il faut au moins 75 % de chances que l’écart soit réel pour départager.</p>
+      <p>Les degrés de deux types différents (rouge-vert et bleu, par exemple) se comparent mal : chacun est mesuré sur son propre axe.</p>
+      <p>Les niveaux de finesse sont des repères indicatifs pour ce jeu, pas des normes. L’écran, la lumière et la fatigue comptent autant que l’œil.</p></div>
+  </div></section>
+</main>
+
+<!-- ==================== Rafale ==================== -->
+<main id="rafale" class="band sun" hidden style="min-height:100dvh"><div class="in stackv">
+  <h1 tabindex="-1">Rafale</h1>
+  <p class="lead">Les mini-jeux s’enchaînent. À chaque manche, les couleurs pâlissent et le temps raccourcit. À la troisième erreur, c’est fini.</p>
+  <ul class="rules">
+    <li><strong>Quelle figure ?</strong>Reconnaissez le chiffre ou la forme.</li>
+    <li><strong>Cache-cache</strong>Touchez l’endroit où la forme se cache.</li>
+    <li><strong>Combien ?</strong>Comptez les formes de la planche.</li>
+    <li><strong>L’intrus</strong>Une case n’a pas la même teinte.</li>
+    <li><strong>La jumelle</strong>Retrouvez la pastille identique.</li>
+  </ul>
+  <p>10 points par manche, jusqu’à 10 de plus si vous êtes rapide. Cinq réussites d’affilée rendent une vie.</p>
+  <div>
+    <label class="opt"><input type="checkbox" id="rFair"> <span>Jouable à égalité par un daltonien rouge-vert (contrastes bleu-jaune seulement)</span></label>
+    <label class="opt"><input type="checkbox" id="rSnd"> Sons</label>
+  </div>
+  <div class="row"><button class="go" id="rGo">Jouer</button><button data-go="">Retour</button></div>
+  <div id="rTable" class="stackv tight"></div>
+</div></main>
+
+<main id="rafalePlay" class="arena sun" hidden>
+  <div class="hud"><span id="rLives" class="lives" role="img"></span><strong id="rPts" class="score"></strong><span class="row"><button id="rQuit" class="slim">Quitter</button></span></div>
+  <h2 id="rAsk" aria-live="polite"></h2>
+  <div class="bar"><i id="rTime"></i></div>
+  <div id="rBoard" class="board"></div>
+  <div id="rPick" class="pick"></div>
+</main>
+
+<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in two">
+  <div class="stackv">
+    <h1 id="eTitle" tabindex="-1"></h1>
+    <p><span class="big" id="ePts"></span> points en <span id="eRounds"></span></p>
+    <p id="eNote"></p>
+    <div id="eSave" class="stackv tight"><label for="eName"><strong>Votre pseudo pour le tableau des records</strong></label><div class="row" style="flex-wrap:nowrap"><input type="text" id="eName" maxlength="20" autocomplete="off"><button class="go" id="eOk">Inscrire</button></div></div>
+    <div class="row"><button class="go" id="eAgain">Rejouer</button><button id="eTest" hidden>Passer le test complet</button><button data-go="">Accueil</button></div>
+  </div>
+  <div id="eTable" class="stackv tight"></div>
+</div></main>
+
+<!-- ==================== Face-à-face ==================== -->
+<main id="face" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">Face-à-face</h1>
+    <p class="lead">Une figure se cache dans la planche. Le premier qui touche la bonne réponse marque. En cas d’erreur, on est bloqué jusqu’à la manche suivante.</p>
+    <p><strong>Sur téléphone</strong>, posez-le à plat entre vous : chacun a son côté. Tournez-le à l’horizontale pour jouer côte à côte.</p>
+    <p><strong>Sur ordinateur</strong>, le joueur de gauche utilise <span id="kA">A Z Q S</span>, celui de droite <span id="kB">O P L M</span>.</p>
+    <p>Une manche sur cinq est une <strong>planche inversée</strong> à 2 points : un daltonien rouge-vert peut y voir mieux que les autres.</p>
+  </div>
+  <div class="stackv">
+    <h2>Joueurs</h2>
+    <label class="stackv tight"><strong>Côté orange</strong><input type="text" id="fA" maxlength="14" autocomplete="off"></label>
+    <label class="stackv tight"><strong>Côté bleu</strong><input type="text" id="fB" maxlength="14" autocomplete="off"></label>
+    <fieldset class="seg"><legend>La partie se joue en</legend>
+      <label><input type="radio" name="goal" id="g5" checked> 5 points</label>
+      <label><input type="radio" name="goal" id="g10"> 10 points</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="checkbox" id="fFair"> <span>À égalité avec un daltonien rouge-vert (contrastes bleu-jaune seulement, sans planche inversée)</span></label>
+      <label class="opt"><input type="checkbox" id="fSnd"> Sons</label>
+    </div>
+    <div class="row"><button class="go" id="fGo">Jouer</button><button data-go="">Retour</button></div>
+  </div>
+</div></main>
+
+<main id="facePlay" class="ring" hidden>
+  <section class="side a" id="sideA"></section>
+  <div class="mid"><div class="disc"><canvas id="fPlate" role="img" aria-label="Planche à reconnaître"></canvas><p class="flash" id="fMsg" aria-live="polite"></p></div>
+    <div class="row"><button id="fStop" class="slim">Quitter</button><button id="fMute" class="slim"></button></div></div>
+  <section class="side b" id="sideB"></section>
+</main>
+
+<main id="faceEnd" class="win" hidden><div class="stackv">
+  <h1 id="wTitle" tabindex="-1"></h1><p class="lead" id="wText"></p>
+  <div class="row"><button class="go" id="wAgain">Revanche</button><button id="wSet">Changer les réglages</button><button data-go="">Accueil</button></div>
+</div></main>
+
+<!-- ==================== Dans ses yeux ==================== -->
+<main id="eyes" class="band" hidden><div class="in stackv">
+  <h1 id="yTitle" tabindex="-1">Dans ses yeux</h1>
+  <p class="lead">Faites glisser la séparation : à gauche, une vision normale ; à droite, une vision daltonienne.</p>
+  <div class="row chips" id="yScenes" role="group" aria-label="Choisir une image"></div>
+  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">Vision normale</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="Position de la séparation"></div>
+  <p id="yNote"></p>
+  <div class="panel">
+    <div class="stackv tight"><strong>Type de daltonisme</strong><div class="row chips" id="yTypes" role="group" aria-label="Type de daltonisme"></div></div>
+    <label class="stackv tight" for="yDeg"><strong>Degré d’atteinte : <span id="yOut"></span></strong><input type="range" id="yDeg" min="0" max="100" step="5"></label>
+  </div>
+  <p class="small">Votre photo n’est envoyée nulle part : tout est calculé sur votre appareil. La simulation est approximative (modèles de Brettel, Viénot et Mollon, 1997 et 1999). Elle montre quelles couleurs se confondent, pas ce que la personne ressent.</p>
+  <div class="row"><button id="yBack">Retour</button></div>
+</div></main>
+
+<script>const LANG = "fr", T = {"start.new":"Commencer le test","eyes.name":"Dans ses yeux","age.label":"Votre âge","age.0":"Moins de 70 ans","age.70":"70 à 79 ans","age.80":"80 ans ou plus","age.note":"Le bleu se distingue moins bien avec l’âge, sans que ce soit un daltonisme. Le test en tient compte à partir de 70 ans.","back":"Retour","quit":"Quitter","sort.see":"Voir mon bilan","fine.which":"Quelle case est différente ?","eyes.show":"Montrer ce que je vois","start.redo":"Refaire le test","home":"Accueil","again":"Revanche","end.test":"Passer le test complet","eyes.normal":"Vision normale","decimal":",","percent":"{n} %","over99":"plus de 99 %","seconds":"{n} s","pair":"{a} : {b}","copied":"Copié","copyDenied":"Copie refusée par le navigateur","shapes":{"a":{"name":"cercle","the":"le cercle","many":"de cercles"},"b":{"name":"carré","the":"le carré","many":"de carrés"},"c":{"name":"triangle","the":"le triangle","many":"de triangles"},"d":{"name":"étoile","the":"l’étoile","many":"d’étoiles"},"e":{"name":"cœur","the":"le cœur","many":"de cœurs"},"f":{"name":"lune","the":"la lune","many":"de lunes"},"g":{"name":"maison","the":"la maison","many":"de maisons"},"h":{"name":"poisson","the":"le poisson","many":"de poissons"},"i":{"name":"sablier","the":"le sablier","many":"de sabliers"},"j":{"name":"flèche","the":"la flèche","many":"de flèches"}},"types":{"n":"Vision normale","p":"Protan (rouge)","d":"Deutan (vert)","t":"Tritan (bleu)","g":"Autre / général"},"axis":{"p":"protan","d":"deutan","t":"tritan"},"axisLabel":{"p":"Protan","d":"Deutan","t":"Tritan"},"titles":{"n":"Vision des couleurs normale","g":"Difficulté sur tous les axes","bad":"Résultat non interprétable","rg":"Déficience rouge-vert, type indéterminé","p":{"mild":"Protanomalie probable, légère","moderate":"Protanomalie probable, modérée","severe":"Protanomalie probable, sévère","total":"Protanopie probable"},"d":{"mild":"Deutéranomalie probable, légère","moderate":"Deutéranomalie probable, modérée","severe":"Deutéranomalie probable, sévère","total":"Deutéranopie probable"},"t":{"mild":"Tritanomalie probable, légère","moderate":"Tritanomalie probable, modérée","severe":"Tritanomalie probable, sévère","total":"Tritanopie probable"}},"duel.running":"En cours : {name}","resume.result":"Revoir mon dernier bilan","resume.sort":"Reprendre au rangement","resume.plate":"Reprendre à la planche {i}","resume.refine":"Reprendre l’affinage","start.over":"Recommencer à zéro","ready.loseResult":"Votre dernier bilan sera remplacé par le nouveau.","ready.loseTest":"Votre test en cours sera remplacé par le nouveau.","ask.shape":"Quelle forme voyez-vous ?","ask.number":"Quel nombre voyez-vous ?","none.shape":"Je ne vois aucune forme","none.number":"Je ne vois aucun nombre","pad.shapes":"Une ou deux formes par planche, dans n’importe quel ordre. Si vous n’en distinguez qu’une sur deux, touchez seulement celle-là.<span class=\"byKeys\"> Au clavier : 1 à 9 puis 0 dans l’ordre des boutons, Entrée pour valider, N pour « aucune ».<\/span>","pad.digits":"Un ou deux chiffres. Si vous n’en distinguez qu’un sur deux, tapez seulement celui-là.<span class=\"byKeys\"> Au clavier : chiffres, Entrée pour valider, N pour « aucun ».<\/span>","count.plate":"Planche {i} sur {n}","count.refine":"Planche d’affinage {i} ({n} au maximum)","count.grid":"Grille {i} sur {n}","plate":"Planche {i}","plate.aria":"Planche {i}, points colorés","plate.dots":"Planche de points colorés","tile":"Case {i}","entry.shapes":"Touchez votre réponse","entry.digits":"Tapez votre réponse","live.early":"Planches réussies. L’estimation du type s’affiche après 8 réponses.","live.now":"Planches réussies. Estimation provisoire :","live.refine":"Planches réussies. L’affinage, réglé près de votre seuil, ne compte pas dans le score. Estimation provisoire :","cap":"Pastille {c}","cap.first":"Pastille de départ","cap.start":"D","cap.remove":"Retirer {cap}, position {i}","cap.place":"Placer {cap}","sort.done":"J’ai terminé","sort.left":"Encore {n} à placer","sort.all":"Toutes les pastilles sont placées","grades":{"rg":"Limité sur le rouge-vert","by":"Limité sur le bleu-jaune","top":"Œil très fin","good":"Œil fin","fair":"Dans la moyenne attendue","low":"Distingue mal les teintes proches"},"fine.smallest":"Plus petit écart repéré","fine.unit":"En ΔE2000","fine.floor":"Limite de l’écran atteinte","fine.rg":"Rouge-vert {x}","fine.by":"Bleu-jaune {x}","fine.title":"Finesse : {x}","fine.ask":"Et votre finesse ?","fine.redo":"Refaire l’épreuve","fine.resume":"Reprendre à la grille {i}","fine.go":"Mesurer ma finesse","fine.scale":"Plus le chiffre est petit, plus l’œil est fin. Un écart de 1 est à peine visible pour la plupart des gens.","fine.intro":"Les planches repèrent une déficience. Cette épreuve cherche l’inverse : {n} grilles où une case diffère de très peu, pour trouver le plus petit écart de teinte que vous percevez.","meaning":{"n":["Vos réponses correspondent à une vision des couleurs normale.","Manquer quelques planches très pâles est courant : elles sont placées près du seuil de perception."],"p":["L’axe protan concerne les cônes L, sensibles aux grandes longueurs d’onde (rouge).","Confusions fréquentes : rouge et brun, rouge sombre et noir, rose et gris, vert et beige. Les rouges paraissent plus sombres."],"d":["L’axe deutan concerne les cônes M, sensibles aux longueurs d’onde moyennes (vert). C’est la forme la plus courante de daltonisme.","Confusions fréquentes : vert et brun, vert et orange, rose et gris, violet et bleu. La luminosité des rouges reste normale."],"t":["L’axe tritan concerne les cônes S, sensibles au bleu. La forme héréditaire est très rare.","Vérifiez d’abord qu’aucun filtre de lumière bleue n’est actif, et que votre âge est bien indiqué dans les réglages : après 70 ans, le seuil normal est à peu près deux fois plus élevé qu’à 30 ans.","Confusions fréquentes : bleu et vert, jaune et rose pâle. Si le résultat se répète, parlez-en à un ophtalmologiste, car cette atteinte est souvent acquise."],"rg":["Les axes protan (cônes L) et deutan (cônes M) sont voisins, et vos réponses ne suffisent pas à les départager.","C’est fréquent pour une atteinte légère. Un anomaloscope tranche avec certitude."],"g":["Vous avez manqué des planches sur tous les axes à la fois, ce qui ne ressemble pas à un daltonisme classique.","Causes possibles : écran trop sombre ou trop loin, filtre de couleur actif, correction visuelle inadaptée ou, plus rarement, une atteinte globale de la vision des couleurs."],"bad":["Des planches de contrôle, lisibles par tous ou volontairement vides, ont reçu une réponse inattendue.","Vérifiez l’écran et la distance, puis recommencez en répondant « je ne vois rien » dès que vous hésitez."]},"text.bad":"{n} planches de contrôle sur 4 ont échoué : le type et le degré ne seraient pas fiables.","text.settled":"Déficience rouge-vert à {p} d’après les planches, qui hésitent entre protan et deutan. Le rangement des pastilles penche pour {type}.","text.unsure":"Tendance à {p} seulement : vous êtes proche de la limite. Refaites le test pour confirmer.","text.sure":"Probabilité estimée d’après les planches : {p}.","text.oneBad":"Une planche de contrôle a échoué : résultat à confirmer.","eyes.asThem":"Voir avec ses yeux","degree.range":"degré d’atteinte estimé (entre {lo} et {hi})","score.plain":"planches réussies","score.extra":{"one":"planches réussies, plus {n} planche d’affinage hors score","other":"planches réussies, plus {n} planches d’affinage hors score"},"axis.read":{"one":"{n} lue sur {m}","other":"{n} lues sur {m}"},"no.shape":"Aucune forme","no.number":"Aucun nombre","none.f":"aucune","none.m":"aucun","grid.ok":"✓ réussie","grid.ko":"✕ réponse : {x}","kind.demo":"Contrôle, lisible par tous","kind.noShape":"Contrôle, sans forme","kind.noNumber":"Contrôle, sans nombre","kind.vanish":"Dépistage rouge-vert","kind.refine":"Affinage près du seuil","kind.trans":"Transformation : {x} si déficience rouge-vert","kind.axis":"Axe {axis}, contraste {p}","kind.class":"Classement : {p} si protan, {d} si deutan","caps.ok":"Pastilles : rangement dans la norme","caps.mix":"Pastilles : erreurs sans axe net","caps.axis":"Pastilles : confusions sur l’axe {axis}","capsWhy":{"bad":"Ce rangement ne suffit pas, seul, à conclure : refaites le test complet.","okNormal":"Cela concorde avec les planches.","okGeneral":"Les planches montrent pourtant une difficulté générale : vérifiez l’écran et recommencez.","okMild":"C’est compatible avec les planches : ce test ne repère en général que les atteintes marquées.","okStrong":"C’est inattendu pour une atteinte forte : refaites le test pour confirmer.","mix":"Les erreurs partent dans plusieurs directions. Cela vient souvent d’un rangement trop rapide ou d’un écran mal réglé.","settled":"Les planches seules ne départageaient pas protan et deutan. Ce rangement fait pencher le bilan.","agree":"Les deux mesures concordent, ce qui renforce le résultat.","disagree":"Les deux mesures ne concordent pas : refaites le test, si possible sur un autre écran."},"caps.index":"Indice de confusion : {c} (1 pour un rangement parfait, anormal ici à partir de {limit}). Sélectivité : {s}.","caps.map":"Le trait suit l’ordre choisi. Une vision normale fait à peu près le tour du cercle ; des allers-retours parallèles à une ligne pointillée révèlent l’axe de confusion.","caps.aria":"{title}. Ordre choisi : {list}","sights":{"n":"Couleurs réelles","x":"Solutions","p":"Vue par un protanope","d":"Vue par un deutéranope","t":"Vue par un tritanope"},"sights.real":"« Solutions » montre en noir et gris ce que cache chaque planche, même celles que vous ne voyez pas.","sights.solutions":"En noir et gris, tout le monde voit les figures. Sur les planches à transformation, la partie noire est celle qui échappe à un daltonien rouge-vert.","sights.simulated":"Simulation approximative, pour comprendre le principe : les figures de l’axe concerné se fondent dans le disque.","copy.title":"Test de daltonisme : {x}","copy.degree":"Degré : {p} ({lo} à {hi})","copy.score":"Score : {x}","copy.caps":"{title} (indice {x})","copy.note":"Auto-évaluation sur écran, sans valeur de diagnostic.","copy.player":"{name}, « {star} » : {x}","copy.playerDegree":", degré {p}","copy.playerFine":", finesse {x} ΔE","copy.game":"Jeu sur écran, sans valeur de diagnostic.","player":"Joueur {i}","player.name":"Pseudo du participant {i}","player.age":"Âge du participant {i}","duel.emblemOf":"Emblème de {name} : {shape}. Changer","duel.twice":"Deux participants s’appellent « {name} ». Changez l’un des pseudos.","bets.me":"Moi","bets.nobody":"Personne","bets.on":"{name} parie sur","bets.of":"Pari de {name}","bets.none":"Pas de pari","turn.title":"Au tour de {name}","turn.fine":"{name}, place à la finesse","turn.fineHow":"{n} grilles de neuf cases. Touchez celle dont la teinte diffère, en {s} secondes au plus. Quand vous ne voyez plus rien, c’est normal : on cherche votre limite.","turn.fineResume":"Reprise à la grille {i}.","turn.resume":"Reprise à la planche {i}. Le reste de la partie est intact.","turn.done":"Terminé pour {name}.","turn.pass":"Passez l’écran à {name}. Les autres ne regardent pas et ne soufflent pas.","stars":{"chameleon":"Caméléon","lynx":"Œil de lynx","flash":"Éclair","seer":"Devin","perfect":"Sans faute","riddle":"Énigme","steady":"Force tranquille","blue":"Expert du bleu","red":"Expert du rouge","metronome":"Métronome"},"star.chameleon":"le plus daltonien, degré {p}","star.lynx":"repère un écart de {x} ΔE","star.flash":"répond en {x} s, temps médian","star.seer":"son pronostic était juste","star.perfect":"{n} planches sur {n}","star.riddle":"il a fallu {n} planches de plus pour cerner sa vision","star.steady":"prend son temps : {x} s par planche","star.blue":"repère {x} ΔE entre deux bleus","star.red":"repère {x} ΔE entre rouge et vert","star.metronome":{"one":"{n} planche d’affilée","other":"{n} planches d’affilée"},"versus.useless":"Aucun résultat exploitable","versus.nobody":"Aucun daltonien détecté dans le groupe","versus.tie":"Égalité en daltonisme : {names}","versus.most":"Le plus daltonien du groupe : {name}","versus.line":"{name} : {x}, degré {p}.","versus.gap":"Écart avec {name} réel à {p}.","versus.fineNobody":"Finesse : personne ne se détache nettement.","versus.fineTie":"Œil le plus fin : égalité entre {names}.","versus.fineBest":"Œil le plus fin : {name}, qui repère un écart de {x} ΔE.","versus.betRight":"Pronostic juste : {names}.","versus.betWrong":"Pronostics : personne n’avait vu juste.","versus.out":"Hors classement daltonisme : {names} (résultat non interprétable, à refaire).","versus.score":{"one":"{n} planche réussie sur {m}","other":"{n} planches réussies sur {m}"},"versus.unreliable":"Pas de degré : le résultat n’est pas fiable.","versus.report":"Son bilan","versus.reportOf":"Voir le bilan de {name}","versus.eyes":"Ses yeux","versus.eyesOf":"Voir avec les yeux de {name}","game.whatShape":"Quelle forme se cache ici ?","game.whatDigit":"Quel chiffre se cache ici ?","theDigit":"le {n}","game.where":"Touchez {it}","game.count":"Combien {it} ?","game.twin":"Quelle pastille est identique ?","game.aim":"Touchez la planche là où se cache la forme<span class=\"byKeys\">, ou tapez 1 à 9 selon la zone<\/span>.","told.it":"c’était {it}","told.count":"il y en avait {n}","records":"Records","records.fair":"Records en bleu-jaune","points":{"one":"{n} point","other":"{n} points"},"points.of":{"one":"{n} point sur {m}","other":"{n} points sur {m}"},"lives":{"one":"{n} vie","other":"{n} vies"},"rounds":{"one":"{n} manche","other":"{n} manches"},"flash.life":"+{n} et une vie","flash.streak":"+{n}, série de {k} : +25","flash.late":"Trop tard","flash.miss":"Raté","nameless":"Sans nom","end.record":"Nouveau record","end.over":"Partie terminée","end.best":"Meilleure série : {n} réussites d’affilée.","end.doubt":"{n} manches rouge-vert vous ont échappé alors que leurs couleurs étaient bien marquées. Le test complet dira si cela vient de votre vision ou de la vitesse du jeu.","keys":["AZQS","OPLM"],"sides":["Orange","Bleu"],"sound.off":"Couper le son","sound.on":"Activer le son","face.camo":"Planche inversée","face.miss":"Raté, à la prochaine","face.was":"C’était {it}","win.title":"{name} gagne","win.score":"{a} à {b} en {rounds}.","win.camo":"Planches inversées : {a} {x}, {b} {y}.","scenes":{"marche":{"name":"Marché","p":"Les rouges s’assombrissent, ce qui est propre au type protan. Les oranges rejoignent les citrons verts, et les prunes les myrtilles.","d":"Tomates mûres ou vertes, pommes rouges ou vertes : les teintes se rejoignent. Les oranges ressemblent aux citrons verts, et les prunes aux myrtilles.","t":"Les oranges deviennent roses, les citrons verts gris, et les myrtilles tirent vers le vert. Le rouge reste rouge."},"prairie":{"name":"Prairie","p":"Les coquelicots deviennent des taches sombres : pour un œil protan, le rouge perd une grande partie de sa luminosité.","d":"Les coquelicots disparaissent presque dans l’herbe, et l’arbre rouge se fond parmi les verts.","t":"L’herbe devient grise et les fleurs jaunes rosissent. Le ciel et les coquelicots changent peu."},"metro":{"name":"Plan de métro","rg":"Les lignes 1, 3 et 5 se ressemblent, la 2 et la 6 aussi. Sans les numéros, le plan devient difficile à suivre.","t":"La ligne 2 ressemble à la 3, la 4 à la 6, et le jaune de la 7 vire au rose."},"planche":{"name":"Planche classique","rg":"La figure disparaît : c’est ainsi que le test repère une déficience rouge-vert.","t":"La figure reste visible : cette planche ne teste que le rouge et le vert."},"camo":{"name":"Planche inversée","rg":"Les points roses et verts brouillent la figure pour une vision normale. Privé de cette différence, l’œil daltonien la voit mieux.","t":"La figure ne tient qu’à une nuance de bleu : elle disparaît ici."}},"fruits":["Tomates","Oranges","Citrons verts","Pommes","Prunes","Myrtilles"],"eyes.choose":"Choisir une photo","eyes.of":"Dans les yeux de {name}","eyes.mine":"Ce que vous voyez","eyes.yourPhoto":"votre photo","eyes.simulated":"Vision simulée","eyes.photoNote":"Repérez ce qui change : les rouges, les verts, les roses et les violets sont les plus touchés par un daltonisme rouge-vert.","eyes.mildNote":"À ce degré, la différence reste discrète : surtout les teintes pâles sont touchées.","eyes.badFile":"Cette image n’a pas pu être ouverte. Essayez avec un fichier JPEG ou PNG."};</script>
+<script src="../vision.js?v=3eb42225"></script>
+<script src="../app.js?v=7472a1f2"></script>
+<script src="../jeux.js?v=6d2fcdf6"></script>
+</body>
+</html>
