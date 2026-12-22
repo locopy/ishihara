@@ -115,7 +115,7 @@ function verdict(plates, answers, caps) {
   }
   const deg = 'pdt'.includes(key) ? degree([key]) : key === 'rg' ? degree(['p', 'd']) : null;
   const lvl = deg && (deg.mean < .35 ? 'légère' : deg.mean < .65 ? 'modérée' : deg.mean < .92 ? 'sévère' : 'totale');
-  const stem = { p: 'Protan', d: 'Deutan', t: 'Tritan' }[key];
+  const stem = { p: 'Protan', d: 'Deutéran', t: 'Tritan' }[key];
   const title = key === 'n' ? 'Vision des couleurs normale' : key === 'g' ? 'Difficulté sur tous les axes' : key === 'bad' ? 'Résultat non interprétable' :
     key === 'rg' ? 'Déficience rouge-vert, type indéterminé' : lvl === 'totale' ? `${stem}opie probable` : `${stem}omalie probable, ${lvl}`;
   return { key, prob, deg, lvl, sure: key === 'rg' || settled ? rg : prob[key] ?? 0, title, bad, settled, caps };
