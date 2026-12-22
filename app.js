@@ -325,7 +325,7 @@ const lookAs = (v, name) => { eyesFor = { type: v.key === 'rg' ? 'd' : v.key, de
 on('seeEyes', () => lookAs(last, last.player?.name || ''));
 on('copy', () => {
   const v = last;
-  copyText('copy', [`Test d’Ishihara : ${$('vTitle').textContent}`, $('vText').textContent, v.deg ? `Degré : ${pct(v.deg.mean)} (${pct(v.deg.lo)} à ${pct(v.deg.hi)})` : '', `Score : ${$('rScore').textContent}`,
+  copyText('copy', [`Test de daltonisme : ${$('vTitle').textContent}`, $('vText').textContent, v.deg ? `Degré : ${pct(v.deg.mean)} (${pct(v.deg.lo)} à ${pct(v.deg.hi)})` : '', `Score : ${$('rScore').textContent}`,
   v.caps ? `${$('sTitle').textContent} (indice ${num(v.caps.C)})` : '', v.key === 'bad' ? '' : Object.keys(NAMES).map(k => `${NAMES[k]} : ${pct(v.prob[k])}`).join('\n'), 'Auto-évaluation sur écran, sans valeur de diagnostic.'].filter(Boolean).join('\n'));
 });
 
