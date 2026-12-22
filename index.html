@@ -3,173 +3,211 @@
 <head>
 <meta charset="utf-8">
 <title>Test d’Ishihara</title>
-<meta name="claude:search" content="Test de vision des couleurs en français, dans l’esprit des planches d’Ishihara : 44 planches de points colorés à lire une par une au pavé numérique. Des planches d’affinage s’ajoutent en cas de doute, puis on range 15 pastilles par teinte (principe du Farnsworth D-15). Score et estimation du type de daltonisme (protan, deutan, tritan) et de son degré évoluent à chaque réponse ; un bilan montre tout. Un mode duel fait passer 2 à 8 joueurs à tour de rôle, ajoute une épreuve de finesse (trouver la case différente) et compare les résultats. Page blanche, texte noir, bandeau orange. Aussi : test de daltonisme, color blindness test.">
+<meta name="claude:search" content="Test de vision des couleurs en français, dans l’esprit des planches d’Ishihara : 44 planches de points colorés à lire, en chiffres ou en formes (cœur, maison, poisson), des planches d’affinage, 15 pastilles à ranger (principe du D-15) et un bilan du type et du degré de daltonisme. Autour, des jeux : duel de 2 à 8 joueurs avec palmarès, face-à-face à deux sur un écran, rafale de mini-jeux avec trois vies, et simulateur qui montre une scène ou une photo comme un daltonien la voit. Page blanche, bandeaux orange, bleu et jaune. Aussi : test de daltonisme, color blindness test.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<style>
-/* Palette fixe et neutre dans les deux thèmes : un fond coloré ou sombre fausserait la lecture des planches. */
-:root{color-scheme:light;--ink:#161616;--mid:#595959;--line:#cfcfcf;--soft:#efefef;--hot:#f08a4b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
-[hidden]{display:none!important}
-h1,h2,h3,p,ul{margin:0}
-h1{font-size:clamp(34px,5.4vw,52px);line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.15;text-wrap:balance}
-h3{font-size:18px}
-p,li{max-width:66ch}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.in{max-width:1180px;margin:auto}
-.stackv{display:grid;gap:18px;align-content:start}
-canvas{display:block;width:100%;aspect-ratio:1}
-button{font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:999px;min-height:46px;padding:8px 22px;cursor:pointer}
-button:hover{background:var(--soft)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button.go{background:var(--ink);color:#fff;font-weight:700}
-button.go:hover{background:#3a3a3a}
-button:disabled{opacity:.35;cursor:default}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.small{font-size:14px;color:var(--mid)}
-label.opt{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-label.opt input{width:22px;height:22px;accent-color:var(--ink);flex:none}
-
-#home .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-#home ul{padding-left:1.2em;display:grid;gap:6px}
-
-#test .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-#test .band{padding-top:22px}
-.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}
-#plateBox{position:relative;width:min(100%,74vh);justify-self:center}
-#cover{position:absolute;inset:0;border-radius:50%;background:#d6d6d6;display:grid;place-items:center;text-align:center;padding:20%}
-#entry{font-size:52px;font-weight:700;line-height:1;height:72px;border-bottom:3px solid var(--ink);display:flex;align-items:center;letter-spacing:.08em}
-#entry.empty{font-size:17px;font-weight:500;color:var(--mid);letter-spacing:0}
-#pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-#pad button{padding:0;min-height:54px;font-size:22px;font-weight:700;border-radius:16px}
-.wide{width:100%}
-#live{border-top:1px solid var(--line);padding-top:16px}
-.score{font-size:30px;font-weight:700;line-height:1.1}
-.prob{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;padding:3px 0}
-.prob b{text-align:right;font-variant-numeric:tabular-nums}
-
-#verdict{background:var(--hot)}
-#verdict .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
-#verdict .bar{background:#0002;height:12px}
-#verdict button{background:transparent}#verdict button:hover{background:#0001}
-.deg{position:relative;height:26px;border-radius:99px;background:#fff8;overflow:hidden}
-.deg i{position:absolute;top:0;bottom:0;background:#0003}
-.deg b{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ink)}
-.zones{display:grid;grid-template-columns:35fr 30fr 27fr 8fr;font-size:13px;margin-top:4px}
-.zones span:last-child{justify-self:end;white-space:nowrap}
-.big{font-size:56px;font-weight:700;line-height:1}
-#axes{display:grid;gap:22px}
-.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 24px;align-items:center}
-.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.cells div{border:2px solid var(--ink);border-radius:12px;text-align:center;font-size:13px;padding:6px 0;line-height:1.25}
-.cells div.ok{background:var(--ink);color:#fff}
-.cells strong{display:block;font-size:18px}
-#review{background:var(--soft)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
-#grid figure{margin:0;font-size:14px;line-height:1.35}
-#grid figcaption{padding-top:8px}
-#grid .no{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.sq{width:46px;padding:0;font-size:22px;line-height:1}#nb{min-width:1.2em;text-align:center}
-input[type=text]{font:inherit;width:100%;min-height:46px;padding:8px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:inherit}
-.name{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:center}
-#nameErr{font-weight:700}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#777;padding:14px;border-radius:20px;width:min(100%,68vh);justify-self:center}
-#tiles button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:6px}
-#tiles button:focus-visible{outline-color:#fff;outline-offset:-6px}
-.duo{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.duo h3{overflow-wrap:anywhere}.duo .deg{background:#dedede}#xFine .deg{background:#fff}
-.duo .fig{font-size:30px;font-weight:700;line-height:1.1}
-.tray{background:#2b2b2b;color:#fff;border-radius:24px;padding:clamp(14px,2.5vw,28px);display:grid;gap:14px}
-.caps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:8px}
-.caps>*{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:50%}
-.caps .hole{border:2px dashed #8a8a8a}.caps .ref{box-shadow:0 0 0 3px #2b2b2b,0 0 0 5px #fff}
-.caps button:focus-visible{outline-color:#fff}
-#sorted{padding-top:0}#sMap{width:100%;max-width:520px;justify-self:center;font-size:3.6px}
-.chips button{min-height:44px;padding:6px 16px}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
-@media(max-width:1000px){.caps{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:480px){.caps{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
-@media(max-width:760px){
- #home .in,#test .in,#verdict .in,.two,.axis,.fgrid,.duo{grid-template-columns:minmax(0,1fr)}
- #home .pic{max-width:420px;width:100%;justify-self:center}
- #plateBox{width:min(100%,42vh)}
- #test .band{padding-top:12px}#test .in,#test .stackv{gap:12px}
- #entry{height:48px;font-size:40px}#pad button{min-height:48px}
- .cells{gap:4px}.cells div{border-radius:9px}
- #grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-}
-</style>
+<meta name="description" content="44 planches pour repérer un daltonisme, son type et son degré. Et des jeux de couleurs, seul ou à plusieurs. Sans compte, et vos résultats restent sur votre appareil.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Test d’Ishihara">
+<meta property="og:description" content="Voyez-vous le nombre caché ? 44 planches pour repérer un daltonisme, et des jeux de couleurs à plusieurs.">
+<meta property="og:url" content="https://locopy.github.io/ishihara/">
+<meta property="og:image" content="https://locopy.github.io/ishihara/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e3b34d'%3E%3Ccircle cx='16' cy='4' r='3.4'/%3E%3Ccircle cx='25' cy='8' r='3.4'/%3E%3Ccircle cx='28' cy='17' r='3.4'/%3E%3Ccircle cx='24' cy='25' r='3.4'/%3E%3Ccircle cx='16' cy='28' r='3.4'/%3E%3Ccircle cx='7.500' cy='25' r='3.4'/%3E%3Ccircle cx='4' cy='17' r='3.4'/%3E%3Ccircle cx='7' cy='8' r='3.4'/%3E%3C/g%3E%3Cg fill='%232b3a67'%3E%3Ccircle cx='12' cy='13' r='3.300'/%3E%3Ccircle cx='20' cy='13' r='3.300'/%3E%3Ccircle cx='16' cy='20' r='3.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<main id="home" class="band"><div class="in">
+<!-- ==================== Accueil ==================== -->
+<main id="home">
+  <section class="band"><div class="in hero">
+    <div class="stackv">
+      <h1>Test d’Ishihara</h1>
+      <p class="lead">44 planches de points colorés pour repérer un daltonisme, son type et son degré. Et quatre façons de jouer avec les couleurs, seul ou à plusieurs.</p>
+      <div class="row"><button class="go" id="start">Commencer le test</button><button id="resume" hidden></button></div>
+      <p class="small">Auto-évaluation, pas un diagnostic médical. Les planches sont calculées par le site : ce ne sont pas les planches originales d’Ishihara.</p>
+    </div>
+    <div class="pic"><button id="hero" aria-label="Exemple de planche. Toucher pour changer la figure cachée"><canvas id="heroCv"></canvas></button></div>
+  </div></section>
+  <section class="band play"><div class="in stackv">
+    <h2>Jouer avec les couleurs</h2>
+    <div class="cards">
+      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>Duel</strong><em id="duelResume" hidden></em><span>2 à 8 joueurs, chacun son tour. À la fin, un palmarès : le plus daltonien, l’œil le plus fin et d’autres titres.</span></button>
+      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>Face-à-face</strong><span>2 joueurs, un seul écran. Le premier qui reconnaît la figure marque le point.</span></button>
+      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>Rafale</strong><span>Seul contre le record : des mini-jeux de plus en plus pâles, et trois vies.</span></button>
+      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>Dans ses yeux</strong><span>Un marché, une prairie ou vos photos, tels qu’un daltonien les voit.</span></button>
+    </div>
+  </div></section>
+</main>
+
+<!-- ==================== Test individuel ==================== -->
+<main id="ready" class="band" hidden><div class="in two">
   <div class="stackv">
-    <h1>Test d’Ishihara en 44 planches</h1>
-    <p>Lisez le nombre caché dans chaque disque, puis rangez 15 pastilles par teinte. Si vos réponses laissent un doute, jusqu’à 15 planches d’affinage s’ajoutent. À la fin, vous obtenez le type de daltonisme le plus probable (protan, deutan ou tritan) et son degré estimé.</p>
-    <h3>Avant de commencer</h3>
+    <h1 tabindex="-1">Avant de commencer</h1>
     <ul>
       <li>Coupez Night Shift, True Tone, f.lux ou tout filtre de lumière bleue.</li>
       <li>Montez la luminosité de l’écran et évitez les reflets.</li>
       <li>Gardez vos lunettes habituelles, mais pas de verres teintés.</li>
       <li>Placez-vous à environ 60 cm et répondez en quelques secondes, sans forcer.</li>
     </ul>
+    <h3>Votre écran est-il prêt ?</h3>
+    <div class="stackv tight"><div class="ramp" id="rampDark" role="img" aria-label="Huit gris très sombres"></div><div class="ramp" id="rampLight" role="img" aria-label="Huit gris très clairs"></div></div>
+    <p class="small">Vous devez distinguer les huit cases de chaque bande. Elles doivent aussi paraître grises, sans reflet jaune ni rose. Sinon, réglez la luminosité ou coupez le filtre de couleur.</p>
+  </div>
+  <div class="stackv">
+    <h2>Réglages</h2>
+    <fieldset class="seg"><legend>Sur les planches</legend>
+      <label><input type="radio" name="set" id="setDigits" checked><b>8</b> Des chiffres</label>
+      <label><input type="radio" name="set" id="setShapes"><span id="setIcon"></span> Des formes</label>
+    </fieldset>
+    <p class="small">Les formes (cœur, maison, poisson…) conviennent aux enfants qui ne lisent pas encore les chiffres.</p>
+    <div class="row"><label for="age"><strong>Votre âge</strong></label><select id="age"><option value="0">Moins de 70 ans</option><option value="70">70 à 79 ans</option><option value="80">80 ans ou plus</option></select></div>
+    <p class="small">Le bleu se distingue moins bien avec l’âge, sans que ce soit un daltonisme. Le test en tient compte à partir de 70 ans.</p>
     <div>
       <label class="opt"><input type="checkbox" id="optTime"> Masquer chaque planche après 5 secondes</label>
       <label class="opt"><input type="checkbox" id="optLive" checked> Afficher le score pendant le test (sans retour en arrière)</label>
     </div>
-    <div class="row"><button class="go" id="start">Commencer le test</button><button id="resume" hidden>Reprendre</button><button id="toDuel">Mode duel</button><button id="duelResume" hidden></button></div>
-    <p class="small">Outil d’auto-évaluation, pas un diagnostic médical. Les planches sont générées par calcul : ce ne sont pas les planches originales d’Ishihara.</p>
-  </div>
-  <div class="pic"><canvas id="hero" role="img" aria-label="Exemple de planche : le nombre 44 en points bleu foncé sur des points ocre"></canvas></div>
-</div></main>
-
-<main id="setup" class="band" hidden><div class="in two">
-  <div class="stackv">
-    <h1>Mode duel</h1>
-    <p>Chacun passe le test à son tour, sur le même écran. Les résultats restent cachés jusqu’à la fin, puis un comparatif désigne la personne la plus daltonienne et l’œil le plus fin.</p>
-    <div class="row"><strong id="nLab">Nombre de participants</strong><button id="less" class="sq" aria-label="Retirer un participant">−</button><span id="nb" class="score" aria-live="polite" aria-labelledby="nLab"></span><button id="more" class="sq" aria-label="Ajouter un participant">+</button></div>
-    <div id="names" class="stackv" style="gap:10px"></div>
-    <p id="nameErr" role="alert" hidden></p>
-  </div>
-  <div class="stackv">
-    <h2>Épreuves</h2>
-    <label class="opt"><input type="radio" name="fmt" id="fmtQuick" checked> <span><strong>Rapide</strong> : 20 planches, plus 10 d’affinage au maximum</span></label>
-    <label class="opt"><input type="radio" name="fmt" id="fmtFull"> <span><strong>Complet</strong> : 44 planches, plus 15 d’affinage au maximum, et les 15 pastilles</span></label>
-    <label class="opt"><input type="checkbox" id="optFine" checked> <span><strong>Épreuve de finesse</strong> : 24 grilles où une case diffère de très peu, pour repérer les yeux au-dessus du lot</span></label>
-    <label class="opt"><input type="checkbox" id="optDTime"> <span>Masquer chaque planche après 5 secondes</span></label>
-    <p class="small">Pour un duel équitable, gardez le même écran, la même luminosité et la même distance pour tous. Les pseudos et les résultats restent dans ce navigateur.</p>
-    <div class="row"><button class="go" id="duelGo">Lancer le duel</button><button id="setupBack">Retour</button></div>
+    <p id="readyWarn" hidden></p>
+    <div class="row"><button class="go" id="readyGo">C’est parti</button><button data-go="">Retour</button></div>
   </div>
 </div></main>
 
-<main id="turn" class="band" hidden><div class="in stackv" style="min-height:70vh;align-content:center">
-  <h1 id="turnTitle" tabindex="-1" style="outline:0"></h1><p id="turnText"></p>
-  <div id="turnList" class="stackv" style="gap:6px"></div>
-  <div class="row"><button class="go" id="turnGo">Je suis prêt</button><button id="turnQuit">Quitter</button></div>
+<main id="test" class="band" hidden>
+  <div class="in" style="margin-bottom:20px">
+    <div class="row split" style="margin-bottom:8px"><strong id="count"></strong><button id="quit" class="slim">Quitter</button></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <div class="in duoTest">
+    <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>Planche masquée. Donnez votre réponse.</div></div>
+    <div class="stackv">
+      <h2 id="ask"></h2>
+      <div id="entry" aria-live="polite"></div>
+      <div id="pad"></div>
+      <button class="go wide" id="ok">Valider</button>
+      <button class="wide" id="none"></button>
+      <div class="row"><button id="erase">Effacer</button><button id="back">Planche précédente</button></div>
+      <p class="small" id="padNote"></p>
+      <div id="live" class="stackv tight"><div><span class="score" id="score"></span><div class="small" id="scoreNote"></div></div><div id="liveProb"></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="sort" class="band" hidden><div class="in stackv">
+  <h1 style="font-size:clamp(28px,4vw,40px)">Rangez les pastilles par teinte</h1>
+  <p>La première est fixée. Touchez la pastille dont la couleur en est la plus proche, puis la plus proche de celle-ci, et ainsi de suite. Touchez une pastille déjà placée pour la retirer : la suivante prendra sa place.</p>
+  <div class="tray"><h3>Votre rangement</h3><div id="slots" class="caps"></div><h3>Pastilles à placer</h3><div id="pool" class="caps"></div></div>
+  <div class="row"><button class="go" id="sortOk">Voir mon bilan</button><button id="sortClear">Tout retirer</button><button id="sortSkip">Passer cette étape</button><button id="sortQuit">Quitter</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
 </div></main>
 
 <main id="fine" class="band" hidden><div class="in">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" style="min-height:44px;padding:4px 16px">Quitter</button></div>
+  <div class="row split" style="margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" class="slim">Quitter</button></div>
   <div class="bar" style="margin-bottom:20px"><i id="fProg"></i></div>
-  <div class="fgrid"><div id="tiles"></div>
+  <div class="duoTest"><div id="tiles"></div>
     <div class="stackv"><h2>Quelle case est différente ?</h2><p>Une seule des neuf cases n’a pas tout à fait la même teinte. L’écart rétrécit quand vous réussissez.</p>
       <div><div class="bar"><i id="fTime"></i></div><p class="small" id="fLeft"></p></div>
       <button class="wide" id="fNone">Je ne vois pas de différence</button>
-      <p class="small">Au clavier : 1 à 9, de gauche à droite et de haut en bas, N pour « je ne vois pas ».</p></div></div>
+      <p class="small byKeys">Au clavier : 1 à 9, de gauche à droite et de haut en bas, N pour « je ne vois pas ».</p></div></div>
+</div></main>
+
+<main id="result" hidden>
+  <section id="verdict" class="band"><div class="in">
+    <div class="stackv"><h1 id="vTitle" tabindex="-1"></h1><p id="vText"></p>
+      <div id="vDeg"><p style="margin-bottom:8px"><span class="big" id="dNum"></span> <span id="dTxt"></span></p>
+        <div class="deg"><i id="dInt"></i><b id="dPos"></b></div>
+        <div class="zones"><span>Léger</span><span>Modéré</span><span>Sévère</span><span>Total</span></div></div>
+    </div>
+    <div class="stackv"><div><span class="big" id="rScore"></span><div id="rNote"></div></div><div id="rProb"></div>
+      <div class="row"><button id="toVersus" hidden>Retour au comparatif</button><button id="seeEyes" hidden>Montrer ce que je vois</button><button id="copy">Copier le bilan</button><button id="again">Refaire le test</button><button id="rHome">Accueil</button></div></div>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>Ce que cela signifie</h2><div id="meaning" class="stackv"></div></div>
+    <div class="stackv"><h2>Limites de ce test</h2>
+      <p>Un écran non calibré décale les couleurs. L’axe bleu-jaune (tritan) est le plus sensible aux réglages d’écran.</p>
+      <p>Le degré est un indice propre à ce test : il place votre seuil entre celui d’une vision normale (0 %) et le contraste maximal des planches (100 %). Les seuils normaux retenus sont proches des médianes mesurées en laboratoire par <a href="https://doi.org/10.1364/JOSAA.31.00A375">Paramei et Oakley (2014)</a>, mais ce n’est pas une mesure clinique.</p>
+      <p>Seul un anomaloscope, chez un ophtalmologiste, distingue avec certitude une anomalie forte d’une dichromatie. Consultez si votre vision des couleurs a changé récemment, si un œil diffère de l’autre, ou si un métier exige un certificat.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>Jusqu’où vous lisez sur chaque axe</h2>
+    <p>Pour chaque type de cône, des planches de contraste décroissant. Une personne à vision normale les lit presque toutes, en manquant parfois les plus pâles.</p>
+    <div id="axes"></div>
+  </div></section>
+  <section id="sorted" class="band"><div class="in two">
+    <div class="stackv"><h2 id="sTitle"></h2><div id="sText" class="stackv"></div></div>
+    <svg id="sMap" viewBox="-60 -56 120 112" role="img"></svg>
+  </div></section>
+  <section id="fineBox" class="band sun"><div class="in stackv">
+    <h2>Votre finesse</h2>
+    <div id="fineOut"></div>
+    <div class="row"><button class="go" id="fineGo"></button></div>
+  </div></section>
+  <section id="review" class="band grey"><div class="in stackv">
+    <h2>Toutes les planches</h2>
+    <div class="row chips" id="sims" role="group" aria-label="Changer la façon de voir les planches"></div>
+    <p class="small" id="simNote"></p>
+    <div id="grid"></div>
+  </div></section>
+</main>
+
+<!-- ==================== Duel ==================== -->
+<main id="setup" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">Duel</h1>
+    <p>Chacun passe le test à son tour, sur le même écran. Les résultats restent cachés jusqu’à la fin, puis un palmarès désigne la personne la plus daltonienne, l’œil le plus fin et d’autres titres.</p>
+    <div class="row" id="lastDuel" hidden><button id="duelSee">Revoir le dernier duel</button></div>
+    <div class="row"><strong id="nLab">Participants</strong><button id="less" class="sq" aria-label="Retirer un participant">−</button><span id="nb" class="score" aria-live="polite" aria-labelledby="nLab"></span><button id="more" class="sq" aria-label="Ajouter un participant">+</button></div>
+    <div id="names" class="stackv tight"></div>
+    <p class="small">Touchez une forme pour changer d’emblème.</p>
+    <p id="nameErr" role="alert" hidden></p>
+    <label class="opt"><input type="checkbox" id="optOld"> <span>Quelqu’un a 70 ans ou plus (pour ne pas confondre l’âge et le daltonisme)</span></label>
+  </div>
+  <div class="stackv">
+    <h2>Épreuves</h2>
+    <fieldset class="seg"><legend>Sur les planches</legend>
+      <label><input type="radio" name="dset" id="dDigits" checked><b>8</b> Des chiffres</label>
+      <label><input type="radio" name="dset" id="dShapes"><span id="dIcon"></span> Des formes</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="radio" name="fmt" id="fmtQuick" checked> <span><strong>Rapide</strong> : 20 planches, plus 10 d’affinage au maximum</span></label>
+      <label class="opt"><input type="radio" name="fmt" id="fmtFull"> <span><strong>Complet</strong> : 44 planches, plus 15 d’affinage au maximum, et les 15 pastilles</span></label>
+    </div>
+    <div>
+      <label class="opt"><input type="checkbox" id="optBets" checked> <span><strong>Pronostics</strong> : chacun parie sur le plus daltonien avant de commencer</span></label>
+      <label class="opt"><input type="checkbox" id="optFine" checked> <span><strong>Épreuve de finesse</strong> : 24 grilles où une case diffère de très peu, pour repérer les yeux au-dessus du lot</span></label>
+      <label class="opt"><input type="checkbox" id="optDTime"> <span>Masquer chaque planche après 5 secondes</span></label>
+    </div>
+    <p class="small">Pour un duel équitable, gardez le même écran, la même luminosité et la même distance pour tous. Les pseudos et les résultats restent dans ce navigateur.</p>
+    <div class="row"><button class="go" id="duelGo">Lancer le duel</button><button data-go="">Retour</button></div>
+  </div>
+</div></main>
+
+<main id="bets" class="band" hidden><div class="in stackv">
+  <h1 tabindex="-1">Vos pronostics</h1>
+  <p>À votre avis, qui sera le plus daltonien du groupe ? Chacun choisit une réponse, puis le duel commence.</p>
+  <div id="betRows"></div>
+  <div class="row"><button class="go" id="betsGo">Commencer le duel</button></div>
+</div></main>
+
+<main id="turn" class="band" hidden><div class="in">
+  <div class="stackv">
+    <h1 id="turnTitle" tabindex="-1"></h1><p id="turnText"></p>
+    <div id="turnList" class="stackv tight"></div>
+    <div class="row"><button class="go" id="turnGo">Je suis prêt</button><button data-go="">Quitter</button><button id="turnNew">Nouveau duel</button></div>
+  </div>
+  <canvas id="turnCv"></canvas>
 </div></main>
 
 <main id="versus" hidden>
-  <section class="band" style="background:var(--hot)"><div class="in stackv">
-    <h1 id="xTitle" tabindex="-1" style="outline:0"></h1><div id="xSub" class="stackv" style="gap:6px"></div>
-    <div class="row"><button id="xCopy">Copier le comparatif</button><button id="xAgain">Revanche</button><button id="xNew">Nouveau duel</button><button id="xHome">Accueil</button></div>
+  <section class="band play"><div class="in stackv">
+    <h1 id="xTitle" tabindex="-1"></h1><div id="xSub" class="stackv tight"></div>
+    <div id="xStars" class="stars"></div>
+    <div class="row"><button id="xCopy">Copier le comparatif</button><button id="xAgain">Revanche</button><button id="xNew">Nouveau duel</button><button data-go="">Accueil</button></div>
   </div></section>
   <section class="band"><div class="in stackv"><h2>Du plus au moins daltonien</h2><p class="small">Degré d’atteinte estimé. La zone grise montre la marge d’incertitude.</p><div id="xDal"></div></div></section>
-  <section class="band" id="xFineBox" style="background:var(--soft)"><div class="in stackv"><h2>De l’œil le plus fin au moins fin</h2><p class="small">Plus petit écart de couleur repéré, en ΔE2000. Plus le chiffre est petit, plus l’œil est fin ; un écart de 1 est à peine visible pour la plupart des gens.</p><div id="xFine"></div></div></section>
+  <section class="band grey" id="xFineBox"><div class="in stackv"><h2>De l’œil le plus fin au moins fin</h2><p class="small">Plus petit écart de couleur repéré, en ΔE2000. Plus le chiffre est petit, plus l’œil est fin ; un écart de 1 est à peine visible pour la plupart des gens.</p><div id="xFine"></div></div></section>
   <section class="band"><div class="in two">
     <div class="stackv"><h2>Une vision supérieure, ça existe ?</h2>
       <p>Oui, en partie. La capacité à distinguer des teintes voisines varie beaucoup d’une personne à l’autre. Elle culmine vers 19 ans, puis baisse avec l’âge. C’est ce que mesure l’épreuve de finesse.</p>
@@ -181,474 +219,99 @@ input[type=text]{font:inherit;width:100%;min-height:46px;padding:8px 16px;border
   </div></section>
 </main>
 
-<main id="test" hidden><div class="band">
-  <div class="in" style="display:block;margin-bottom:20px">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px"><strong id="count"></strong><button id="quit" style="min-height:44px;padding:4px 16px">Quitter</button></div>
-    <div class="bar"><i id="prog"></i></div>
+<!-- ==================== Rafale ==================== -->
+<main id="rafale" class="band sun" hidden style="min-height:100dvh"><div class="in stackv">
+  <h1 tabindex="-1">Rafale</h1>
+  <p class="lead">Les mini-jeux s’enchaînent. À chaque manche, les couleurs pâlissent et le temps raccourcit. À la troisième erreur, c’est fini.</p>
+  <ul class="rules">
+    <li><strong>Quelle figure ?</strong>Reconnaissez le chiffre ou la forme.</li>
+    <li><strong>Cache-cache</strong>Touchez l’endroit où la forme se cache.</li>
+    <li><strong>Combien ?</strong>Comptez les formes de la planche.</li>
+    <li><strong>L’intrus</strong>Une case n’a pas la même teinte.</li>
+    <li><strong>La jumelle</strong>Retrouvez la pastille identique.</li>
+  </ul>
+  <p>10 points par manche, jusqu’à 10 de plus si vous êtes rapide. Cinq réussites d’affilée rendent une vie.</p>
+  <div>
+    <label class="opt"><input type="checkbox" id="rFair"> <span>Jouable à égalité par un daltonien rouge-vert (contrastes bleu-jaune seulement)</span></label>
+    <label class="opt"><input type="checkbox" id="rSnd"> Sons</label>
   </div>
-  <div class="in">
-    <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>Planche masquée. Donnez votre réponse.</div></div>
-    <div class="stackv">
-      <h2>Quel nombre voyez-vous ?</h2>
-      <div id="entry" aria-live="polite"></div>
-      <div id="pad"></div>
-      <button class="go wide" id="ok">Valider</button>
-      <button class="wide" id="none">Je ne vois aucun nombre</button>
-      <div class="row"><button id="erase">Effacer</button><button id="back">Planche précédente</button></div>
-      <p class="small">Un ou deux chiffres. Si vous n’en distinguez qu’un sur deux, tapez seulement celui-là. Au clavier : chiffres, Entrée pour valider, N pour «&nbsp;aucun&nbsp;».</p>
-      <div id="live" class="stackv" style="gap:10px"><div><span class="score" id="score"></span><div class="small" id="scoreNote"></div></div><div id="liveProb"></div></div>
-    </div>
-  </div>
+  <div class="row"><button class="go" id="rGo">Jouer</button><button data-go="">Retour</button></div>
+  <div id="rTable" class="stackv tight"></div>
 </div></main>
 
-<main id="sort" class="band" hidden><div class="in stackv">
-  <h1 style="font-size:clamp(28px,4vw,40px)">Rangez les pastilles par teinte</h1>
-  <p>La première est fixée. Touchez la pastille dont la couleur en est la plus proche, puis la plus proche de celle-ci, et ainsi de suite. Touchez une pastille déjà placée pour la retirer : la suivante prendra sa place.</p>
-  <div class="tray"><h3>Votre rangement</h3><div id="slots" class="caps"></div><h3>Pastilles à placer</h3><div id="pool" class="caps"></div></div>
-  <div class="row"><button class="go" id="sortOk">Voir mon bilan</button><button id="sortClear">Tout retirer</button><button id="sortSkip">Passer cette étape</button><button id="sortQuit">Quitter</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
-</div></main>
-
-<main id="result" hidden>
-  <section id="verdict" class="band"><div class="in">
-    <div class="stackv"><h1 id="vTitle" tabindex="-1" style="outline:0"></h1><p id="vText"></p>
-      <div id="vDeg"><p style="margin-bottom:8px"><span class="big" id="dNum"></span> <span id="dTxt"></span></p>
-        <div class="deg"><i id="dInt"></i><b id="dPos"></b></div>
-        <div class="zones"><span>Léger</span><span>Modéré</span><span>Sévère</span><span>Total</span></div></div>
-    </div>
-    <div class="stackv"><div><span class="big" id="rScore"></span><div id="rNote"></div></div><div id="rProb"></div>
-      <div class="row"><button id="copy">Copier le bilan</button><button id="again">Refaire le test</button><button id="toVersus" hidden>Retour au comparatif</button></div></div>
-  </div></section>
-  <section class="band"><div class="in stackv">
-    <h2>Jusqu’où vous lisez sur chaque axe</h2>
-    <p>Pour chaque type de cône, des planches de contraste décroissant. Une personne à vision normale les lit presque toutes, en manquant parfois les plus pâles.</p>
-    <div id="axes"></div>
-  </div></section>
-  <section id="sorted" class="band"><div class="in two">
-    <div class="stackv"><h2 id="sTitle"></h2><div id="sText" class="stackv"></div></div>
-    <svg id="sMap" viewBox="-60 -56 120 112" role="img"></svg>
-  </div></section>
-  <section id="review" class="band"><div class="in stackv">
-    <h2>Toutes vos planches</h2>
-    <div class="row chips" id="sims" role="group" aria-label="Simuler une vision"></div>
-    <p class="small" id="simNote"></p>
-    <div id="grid"></div>
-  </div></section>
-  <section class="band"><div class="in two">
-    <div class="stackv"><h2>Ce que cela signifie</h2><div id="meaning" class="stackv"></div></div>
-    <div class="stackv"><h2>Limites de ce test</h2>
-      <p>Un écran non calibré décale les couleurs. L’axe bleu-jaune (tritan) est le plus sensible aux réglages d’écran et au jaunissement du cristallin avec l’âge.</p>
-      <p>Le degré est un indice propre à ce test : il place votre seuil entre celui d’une vision normale (0 %) et le contraste maximal des planches (100 %). Ce n’est pas une mesure clinique.</p>
-      <p>Seul un anomaloscope, chez un ophtalmologiste, distingue avec certitude une anomalie forte d’une dichromatie. Consultez si votre vision des couleurs a changé récemment, si un œil diffère de l’autre, ou si un métier exige un certificat.</p>
-    </div>
-  </div></section>
+<main id="rafalePlay" class="arena sun" hidden>
+  <div class="hud"><span id="rLives" class="lives" role="img"></span><strong id="rPts" class="score"></strong><span class="row"><button id="rQuit" class="slim">Quitter</button></span></div>
+  <h2 id="rAsk" aria-live="polite"></h2>
+  <div class="bar"><i id="rTime"></i></div>
+  <div id="rBoard" class="board"></div>
+  <div id="rPick" class="pick"></div>
 </main>
 
-<script>
-{
-const $=i=>document.getElementById(i);
-const KEY='ishihara-v1';
+<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in two">
+  <div class="stackv">
+    <h1 id="eTitle" tabindex="-1"></h1>
+    <p><span class="big" id="ePts"></span> points en <span id="eRounds"></span></p>
+    <p id="eNote"></p>
+    <div id="eSave" class="stackv tight"><label for="eName"><strong>Votre pseudo pour le tableau des records</strong></label><div class="row" style="flex-wrap:nowrap"><input type="text" id="eName" maxlength="20" autocomplete="off"><button class="go" id="eOk">Inscrire</button></div></div>
+    <div class="row"><button class="go" id="eAgain">Rejouer</button><button id="eTest" hidden>Passer le test complet</button><button data-go="">Accueil</button></div>
+  </div>
+  <div id="eTable" class="stackv tight"></div>
+</div></main>
 
-/* ---------- Colorimétrie : RVB linéaire <-> cônes L, M, S ---------- */
-const A=[[17.8824,43.5161,4.11935],[3.45565,27.1554,3.86714],[.0299566,.184309,1.46709]];
-const XYZ=[[.4124,.3576,.1805],[.2126,.7152,.0722],[.0193,.1192,.9505]];
-const mul=(m,v)=>m.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
-const inv=m=>{const[[a,b,c],[d,e,f],[g,h,i]]=m,D=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
-  return[[e*i-f*h,c*h-b*i,b*f-c*e],[f*g-d*i,a*i-c*g,c*d-a*f],[d*h-e*g,b*g-a*h,a*e-b*d]].map(r=>r.map(x=>x/D))};
-const Ai=inv(A),W=mul(A,[1,1,1]);
-const toLin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
-const toS=c=>{c=Math.min(1,Math.max(0,c));return Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055))};
-const hex=h=>mul(A,[1,3,5].map(i=>toLin(parseInt(h.slice(i,i+2),16)/255)));
-const css=l=>{const c=mul(Ai,l).map(toS);return`rgb(${c})`};
-const uv=l=>{const[x,y,z]=mul(XYZ,mul(Ai,l)),d=x+15*y+3*z;return[4*x/d,9*y/d]};
-/* Déplacer une couleur sur un axe de confusion = ne changer que le signal d'un seul cône. */
-const move=(l,ax,t)=>{const e={p:[t,0,0],d:[0,-t,0],t:[0,0,t],rg:[t/2,-t/2,0]}[ax];return l.map((x,i)=>x*Math.exp(e[i]))};
-/* Deux couleurs centrées sur G, séparées de `amp` en chromaticité u'v'. */
-const pair=(G,ax,amp)=>{let a=0,b=8;for(let i=0;i<40;i++){const t=(a+b)/2,p=uv(move(G,ax,t/2)),q=uv(move(G,ax,-t/2));
-  Math.hypot(p[0]-q[0],p[1]-q[1])<amp?a=t:b=t}return[move(G,ax,a/2),move(G,ax,-a/2)]};
+<!-- ==================== Face-à-face ==================== -->
+<main id="face" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">Face-à-face</h1>
+    <p class="lead">Une figure se cache dans la planche. Le premier qui touche la bonne réponse marque. En cas d’erreur, on est bloqué jusqu’à la manche suivante.</p>
+    <p><strong>Sur téléphone</strong>, posez-le à plat entre vous : chacun a son côté. Tournez-le à l’horizontale pour jouer côte à côte.</p>
+    <p><strong>Sur ordinateur</strong>, le joueur de gauche utilise <span id="kA">A Z Q S</span>, celui de droite <span id="kB">O P L M</span>.</p>
+    <p>Une manche sur cinq est une <strong>planche inversée</strong> à 2 points : un daltonien rouge-vert peut y voir mieux que les autres.</p>
+  </div>
+  <div class="stackv">
+    <h2>Joueurs</h2>
+    <label class="stackv tight"><strong>Côté orange</strong><input type="text" id="fA" maxlength="14" autocomplete="off"></label>
+    <label class="stackv tight"><strong>Côté bleu</strong><input type="text" id="fB" maxlength="14" autocomplete="off"></label>
+    <fieldset class="seg"><legend>La partie se joue en</legend>
+      <label><input type="radio" name="goal" id="g5" checked> 5 points</label>
+      <label><input type="radio" name="goal" id="g10"> 10 points</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="checkbox" id="fFair"> <span>À égalité avec un daltonien rouge-vert (contrastes bleu-jaune seulement, sans planche inversée)</span></label>
+      <label class="opt"><input type="checkbox" id="fSnd"> Sons</label>
+    </div>
+    <div class="row"><button class="go" id="fGo">Jouer</button><button data-go="">Retour</button></div>
+  </div>
+</div></main>
 
-/* ---------- Observateur modèle ---------- */
-const TH_RG=.0167,TH_BY=.1,GMAX=24;            // seuils normaux ; GMAX = contraste max / seuil normal
-const signal=(l,type,q)=>{let[a,b,c]=l.map((x,i)=>x/W[i]);
-  if(type==='p')a=(1-q)*a+q*b;if(type==='d')b=(1-q)*b+q*a;
-  const y=.66*a+.34*b;if(type==='t')c=(1-q)*c+q*y;
-  return[Math.log(a/b),Math.log(c/y)]};
-const contrast=(F,B,noise,type,q)=>{const f=signal(F,type,q),b=signal(B,type,q);
-  return Math.hypot((f[0]-b[0])/TH_RG,(f[1]-b[1])/Math.hypot(TH_BY,.35*noise))};
-const phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-d:d};
-const pRead=c=>.03+.95*phi(Math.log(Math.max(c,1e-6))/.35);
+<main id="facePlay" class="ring" hidden>
+  <section class="side a" id="sideA"></section>
+  <div class="mid"><div class="disc"><canvas id="fPlate" role="img" aria-label="Planche à reconnaître"></canvas><p class="flash" id="fMsg" aria-live="polite"></p></div>
+    <div class="row"><button id="fStop" class="slim">Quitter</button><button id="fMute" class="slim"></button></div></div>
+  <section class="side b" id="sideB"></section>
+</main>
 
-/* Hypothèses : type x degré x sensibilité générale (écran, éclairage, fatigue). */
-const DEG=Array.from({length:21},(_,i)=>.15+i*.05),KS=[[.6,.1],[.8,.25],[1,.3],[1.3,.25],[1.8,.1]];
-const PRIOR={n:.7,p:.08,d:.11,t:.04,g:.07},HY=[];
-for(const[k,w]of KS){HY.push({type:'n',d:0,q:0,k,w:PRIOR.n*w});
-  for(const type of['p','d','t'])for(const d of DEG)HY.push({type,d,q:1-GMAX**-d,k,w:PRIOR[type]*w/DEG.length})}
-for(const k of[3,4.5,7,11,18,40])HY.push({type:'g',d:0,q:0,k,w:PRIOR.g/6});
+<main id="faceEnd" class="win" hidden><div class="stackv">
+  <h1 id="wTitle" tabindex="-1"></h1><p class="lead" id="wText"></p>
+  <div class="row"><button class="go" id="wAgain">Revanche</button><button id="wSet">Changer les réglages</button><button data-go="">Accueil</button></div>
+</div></main>
 
-const readParts=(p,ans)=>p.parts.map((q,i)=>ans.length===p.parts.length?ans[i]===q.digit:ans.includes(q.digit));
-const outcome=(p,ans)=>ans===p.answer;
-function infer(plates,answers){
-  const logs=HY.map(h=>Math.log(h.w));
-  plates.forEach((p,n)=>{const ans=answers[n];if(ans===undefined||p.kind==='demo'||p.kind==='blank')return;
-    const memo={},r=readParts(p,ans);
-    HY.forEach((h,j)=>{const key=h.type+h.d,c=memo[key]??=(p.kind==='trans'?[[p.E,p.B],[p.C,p.B]]:p.parts.map(q=>[q.F,p.B])).map(([F,B])=>contrast(F,B,p.noise,h.type,h.q));
-      const P=c.map(x=>pRead(x/h.k));
-      if(p.kind==='trans'){const full=P[0]*P[1],alt=(1-P[0])*P[1];
-        logs[j]+=Math.log(ans===p.answer?full:ans===p.alt?alt:Math.max(.02,1-full-alt))}
-      else r.forEach((ok,i)=>logs[j]+=Math.log(ok?P[i]:1-P[i]))})});
-  const m=Math.max(...logs),w=logs.map(x=>Math.exp(x-m)),s=w.reduce((a,b)=>a+b);
-  const prob={n:0,p:0,d:0,t:0,g:0};HY.forEach((h,i)=>prob[h.type]+=w[i]/s);
-  const degree=types=>{const by=DEG.map(()=>0);HY.forEach((h,i)=>{if(types.includes(h.type))by[Math.round((h.d-.15)/.05)]+=w[i]});
-    const T=by.reduce((a,b)=>a+b)||1;let cum=0,lo=null,hi=null,mean=0;
-    by.forEach((x,i)=>{mean+=Math.min(1,DEG[i])*x/T;cum+=x/T;if(lo===null&&cum>=.1)lo=DEG[i];if(hi===null&&cum>=.9)hi=DEG[i]});
-    return{mean,lo:Math.min(1,lo??0),hi:Math.min(1,hi??1)}};
-  return{prob,degree,w:w.map(x=>x/s)};
-}
+<!-- ==================== Dans ses yeux ==================== -->
+<main id="eyes" class="band" hidden><div class="in stackv">
+  <h1 id="yTitle" tabindex="-1">Dans ses yeux</h1>
+  <p class="lead">Faites glisser la séparation : à gauche, une vision normale ; à droite, une vision daltonienne.</p>
+  <div class="row chips" id="yScenes" role="group" aria-label="Choisir une image"></div>
+  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">Vision normale</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="Position de la séparation"></div>
+  <p id="yNote"></p>
+  <div class="panel">
+    <div class="stackv tight"><strong>Type de daltonisme</strong><div class="row chips" id="yTypes" role="group" aria-label="Type de daltonisme"></div></div>
+    <label class="stackv tight" for="yDeg"><strong>Degré d’atteinte : <span id="yOut"></span></strong><input type="range" id="yDeg" min="0" max="100" step="5"></label>
+  </div>
+  <p class="small">Votre photo n’est envoyée nulle part : tout est calculé sur votre appareil. La simulation est approximative (modèles de Brettel, Viénot et Mollon, 1997 et 1999). Elle montre quelles couleurs se confondent, pas ce que la personne ressent.</p>
+  <div class="row"><button id="yBack">Retour</button></div>
+</div></main>
 
-/* ---------- Génération des planches (reproductible par graine) ---------- */
-const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const shuffle=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const arc=(cy,r,a,b)=>Array.from({length:19},(_,i)=>{const t=(a+(b-a)*i/18)*Math.PI/180;return[r*Math.cos(t),cy+r*Math.sin(t)]});
-/* Le 8 contient exactement 3, 5, 6 et 9 : c'est ce qui permet les planches « à transformation ». */
-const top=(a,b)=>arc(-.4,.4,a,b),bot=(a,b)=>arc(.42,.42,a,b);
-const GLYPH={2:[[...arc(-.36,.44,195,390),[-.44,.84],[.46,.84]]],3:[top(200,450),bot(-90,160)],4:[[[.18,.84],[.18,-.8],[-.5,.36],[.52,.36]]],
-  5:[[...top(330,90)],bot(-90,160)],6:[top(330,90),bot(0,360)],7:[[[-.46,-.8],[.46,-.8],[-.12,.84]]],8:[top(0,360),bot(0,360)],9:[top(0,360),bot(-90,160)]};
-const FIVE=[[[.4,-.8],[-.32,-.8],[-.38,-.06],...arc(.3,.5,-125,150)]];
-const near=(strokes,x,y)=>{let m=9;for(const s of strokes)for(let i=1;i<s.length;i++){const[a,b]=s[i-1],[c,d]=s[i],u=c-a,v=d-b,L=u*u+v*v||1e-9,
-  t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/L));m=Math.min(m,Math.hypot(x-a-t*u,y-b-t*v))}return m};
-const packs=[];
-function pack(seed){const R=rng(seed),dots=[],N=40,cell=new Map(),gap=.005;
-  for(const r of[.041,.037,.033,.029,.025,.021,.018,.015,.012])for(let k=0;k<3500;k++){
-    const a=R()*6.2832,q=Math.sqrt(R())*(1-r),x=q*Math.cos(a),y=q*Math.sin(a),cx=(x+1)*N/2|0,cy=(y+1)*N/2|0;let ok=true;
-    for(let i=cx-3;i<=cx+3&&ok;i++)for(let j=cy-3;j<=cy+3&&ok;j++)for(const d of cell.get(i*99+j)||[])if(Math.hypot(d[0]-x,d[1]-y)<d[2]+r+gap){ok=false;break}
-    if(ok){const d=[x,y,r],key=cx*99+cy;dots.push(d);cell.has(key)?cell.get(key).push(d):cell.set(key,[d])}}
-  return dots}
-const getPack=i=>packs[i]??=pack(101+i*7);
-
-const WARM=['#a09a90','#b0a080','#b8a878','#a89c94','#c0a890'],COOL=['#a09a90','#b09c98','#a8a0a0'];
-const LEVELS={p:[.12,.081,.0545,.0367,.0247,.0166,.0112,.0075],t:[.24,.156,.102,.0666,.0434,.0283,.0184,.012]};LEVELS.d=LEVELS.p;
-/* Couleur à distance `amp` de G, d'un seul côté de l'axe. */
-const side=(G,ax,amp)=>{let a=0,b=2;for(let k=0;k<30;k++){const m=(a+b)/2,p=uv(move(G,ax,m)),q=uv(G);Math.hypot(p[0]-q[0],p[1]-q[1])<amp?a=m:b=m}return move(G,ax,a)};
-function build(seed,quick){const R=rng(seed),pick=a=>a[R()*a.length|0],dig=()=>pick('23456789'),out=[];
-  const two=()=>{const a=dig();let b=dig();while(b===a)b=dig();return[a,b]};
-  const add=o=>out.push({noise:0,seed:R()*1e9|0,...o});
-  const DB=hex('#e3b34d'),DF=hex('#2b3a67');
-  const demo=()=>{const d=two();return{kind:'demo',B:DB,parts:d.map(digit=>({digit,F:DF})),answer:d.join('')}};
-  for(const[a,b]of[['8','3'],['8','6'],['8','9'],['8','5'],['9','3'],['6','5']]){const G=hex(pick(WARM)),[E,B]=pair(G,'rg',.06);
-    add({kind:'trans',B,E,C:move(E,'t',.6),parts:[{digit:a}],answer:a,alt:b,noise:.3})}
-  [.065,.06,.052,.045,.038,.03].forEach((amp,i)=>{let[F,B]=pair(hex(pick(WARM)),'rg',amp);if(i%2)[F,B]=[B,F];const d=i%3?[dig()]:two();
-    add({kind:'vanish',B,parts:d.map(digit=>({digit,F})),answer:d.join(''),noise:.3})});
-  [.12,.12,.105,.09].forEach((amp,i)=>{const G=hex(['#a09a90','#a89c94','#a8a080','#a0a0a0'][i]);   // rouge = axe L, pourpre = axe M, même fond
-    const c=i%2?['d','p']:['p','d'],d=two();add({kind:'class',B:G,parts:c.map((ax,k)=>({digit:d[k],ax,F:side(G,ax,amp)})),answer:d.join('')})});
-  for(const ax of['p','d','t'])LEVELS[ax].forEach((amp,level)=>{let[F,B]=pair(hex(pick(ax==='t'?COOL:WARM)),ax,amp);if(R()<.5)[F,B]=[B,F];const digit=dig();
-    add({kind:'axis',ax,level,B,parts:[{digit,F}],answer:digit})});
-  for(let i=0;i<2;i++)add({kind:'blank',B:pair(hex(pick(WARM)),'rg',.05)[i],parts:[],answer:'',noise:.3});
-  add(demo());shuffle(out,R);
-  const first={noise:0,seed:R()*1e9|0,...demo()};out.unshift(first);
-  /* Format rapide : 20 planches tirées des 44, mêmes difficultés pour tous. */
-  let left={trans:3,vanish:2,class:2};const keep=p=>isCheck(p)||(p.kind==='axis'?[1,4,6].includes(p.level):left[p.kind]-->0);
-  const list=quick?out.filter(keep):out;list.base=list.length;list.extra=quick?10:15;return list}
-
-/* ---------- Affinage adaptatif ----------
-   Tant que le type ou le degré reste incertain, on choisit la planche dont la réponse
-   devrait réduire le plus l'incertitude (gain d'information attendu). */
-const BASE=44,isCheck=p=>p.kind==='demo'||p.kind==='blank';
-const failed=(ps,a)=>ps.filter((p,i)=>i<a.length&&isCheck(p)&&!outcome(p,a[i])).length;
-const zone=d=>d<.35?0:d<.65?1:d<.92?2:3,CELL=HY.map(h=>h.type==='n'?0:h.type==='g'?1:2+'pdt'.indexOf(h.type)*4+zone(h.d));
-const ent=(m,T)=>{let e=0;for(const x of m)if(x>0)e-=x/T*Math.log(x/T);return e};
-function unsure(inf){const k=Object.keys(inf.prob).reduce((a,b)=>inf.prob[b]>inf.prob[a]?b:a);if(inf.prob[k]<.92)return true;
-  if(!'pdt'.includes(k))return false;const d=inf.degree([k]);return d.hi-d.lo>.26}
-let cands=null;
-function candidates(){if(cands)return cands;const amps=ax=>Array.from({length:11},(_,i)=>(ax==='t'?.012:.0075)*(ax==='t'?20:16)**(i/10)),table=(F,B)=>{const memo={};return HY.map(h=>pRead((memo[h.type+h.d]??=contrast(F,B,0,h.type,h.q))/h.k))};
-  const G=hex('#a0a0a0'),one=ax=>amps(ax).map(amp=>({ax,amp,P:table(side(G,ax,amp),G)})),p=one('p'),d=one('d');
-  const t=amps('t').map(amp=>{const[F,B]=pair(hex('#a09a90'),'t',amp);return[{ax:'t',amp,P:table(F,B)}]});
-  return cands=[...p.flatMap(x=>d.map(y=>[x,y])),...t]}
-function refine(plates,answers,seed){const n=answers.length-plates.base;if(n>=plates.extra||failed(plates,answers)>=2)return null;
-  const inf=infer(plates,answers);if(!unsure(inf))return null;
-  let best=null,low=9;for(const c of candidates()){const N=1<<c.length,m=Array.from({length:N},()=>new Float64Array(14)),T=new Float64Array(N);
-    for(let i=0;i<HY.length;i++){const w=inf.w[i];if(w<1e-7)continue;for(let o=0;o<N;o++){let x=w;c.forEach((q,k)=>x*=o>>k&1?q.P[i]:1-q.P[i]);m[o][CELL[i]]+=x;T[o]+=x}}
-    let e=0;for(let o=0;o<N;o++)if(T[o]>0)e+=T[o]*ent(m[o],T[o]);if(e<low-1e-9){low=e;best=c}}
-  const R=rng((seed^(n+1)*7919)|0),D=shuffle([...'23456789'],R),base={noise:0,seed:R()*1e9|0,kind:'refine'};
-  if(best.length===1){const[F,B]=pair(hex('#a09a90'),'t',best[0].amp);return{...base,B,parts:[{digit:D[0],ax:'t',F}],answer:D[0]}}
-  const G=hex('#a0a0a0'),q=R()<.5?best:[...best].reverse();
-  return{...base,B:G,parts:q.map((x,k)=>({digit:D[k],ax:x.ax,F:side(G,x.ax,x.amp)})),answer:D[0]+D[1]}}
-
-/* ---------- Classement des pastilles : principe du Farnsworth D-15 ----------
-   Coordonnées u*, v* des pastilles et cotation de Vingrys et King-Smith (1988). */
-const CAPS=[[-21.54,-38.39],[-23.26,-25.56],[-22.41,-15.53],[-23.11,-7.45],[-22.45,1.1],[-21.67,7.35],[-14.08,18.74],[-2.72,28.13],[14.84,31.13],[23.87,26.35],[31.82,14.76],[31.42,6.99],[29.79,.1],[26.64,-9.38],[22.92,-18.65],[11.2,-24.61]];
-const Xi=inv(XYZ),CAPL=CAPS.map(([u,v])=>{const w=uv(W),a=u/(13*51.57)+w[0],b=v/(13*51.57)+w[1],Y=.3;return mul(A,mul(Xi,[Y*9*a/(4*b),Y,Y*(12-3*a-20*b)/(4*b)]))});
-function scoreSort(order){const seq=[0,...order],du=[],dv=[];for(let i=1;i<seq.length;i++){du.push(CAPS[seq[i]][0]-CAPS[seq[i-1]][0]);dv.push(CAPS[seq[i]][1]-CAPS[seq[i-1]][1])}
-  let a=0,b=0;du.forEach((u,i)=>{a+=2*u*dv[i];b+=u*u-dv[i]**2});const rad=t=>Math.sqrt(du.reduce((x,u,i)=>x+(dv[i]*Math.cos(t)-u*Math.sin(t))**2,0)/du.length);
-  let t=Math.atan2(a,b)/2,lo=rad(t),hi=rad(t+Math.PI/2);if(lo>hi){[lo,hi]=[hi,lo];t+=Math.PI/2}
-  let angle=t*180/Math.PI;while(angle>90)angle-=180;while(angle<=-90)angle+=180;
-  const C=hi/9.234668,S=hi/lo;
-  return{angle,C,S,type:C<1.78?'ok':S<1.8?'mix':angle>.7&&angle<60?'p':angle<=.7&&angle>-45?'d':'t'}}
-
-function paint(p){                       // -> liste de points [x,y,r,LMS]
-  if(p.dots)return p.dots;
-  const R=rng(p.seed),rot=R()*6.2832,co=Math.cos(rot),si=Math.sin(rot),n=p.parts.length,sc=n===2?.5:.62;
-  const cols=p.kind==='trans'?[p.B,p.E,p.C]:[p.B,...p.parts.map(q=>q.F)];
-  let mx=0;for(const c of cols)for(const s of[-1,1])mx=Math.max(mx,...mul(Ai,move(c,'t',s*p.noise)));
-  const k=.86/mx,lo=p.kind==='demo'?.75:.5;
-  return p.dots=getPack(p.seed%4).map(([a,b,r])=>{const x=a*co-b*si,y=a*si+b*co;let c=p.B;
-    p.parts.forEach((q,i)=>{const X=(x-(n===2?(i?.38:-.38):0))/sc,Y=y/sc;
-      const g=q.digit==='5'?FIVE:GLYPH[q.digit];
-      if(near(g,X,Y)<.17)c=p.kind==='trans'?(near(GLYPH[p.alt],X,Y)<.17?p.C:p.E):q.F});
-    const f=k*(lo+(1-lo)*R()),s=Math.exp(p.noise*(2*R()-1));return[x,y,r,[c[0]*f,c[1]*f,c[2]*f*s]]})}
-/* Simulation de dichromatie (Viénot, Brettel et Mollon, 1999, pour p et d ; approximation pour t). */
-const SIM={n:l=>l,p:([,m,s])=>[2.02344*m-2.52581*s,m,s],d:([l,,s])=>[l,.494207*l+1.24827*s,s],t:([l,m])=>[l,m,-.395913*l+.801109*m]};
-function draw(cv,p,sim='n'){const w=Math.max(120,Math.round((cv.clientWidth||300)*Math.min(2,devicePixelRatio||1)));cv.width=cv.height=w;
-  const g=cv.getContext('2d'),h=w/2;for(const[x,y,r,l]of paint(p)){g.fillStyle=css(SIM[sim](l));g.beginPath();g.arc(h+x*h*.99,h+y*h*.99,r*h,0,7);g.fill()}}
-
-/* ---------- État et interface ---------- */
-const NAMES={n:'Vision normale',p:'Protan (rouge)',d:'Deutan (vert)',t:'Tritan (bleu)',g:'Autre / général'};
-let st=null,plates=[],entry='',timer=0,shownAt=-1;
-const DKEY='ishihara-duel-v1';
-let duel=null,inDuel=false,solo=null;       // duel : {players:[{name,st,fine}],cur,...} ; solo : test individuel, jamais écrasé par un duel
-const me=()=>duel.players[duel.cur];
-const save=()=>{try{if(inDuel)localStorage.setItem(DKEY,JSON.stringify(duel));else{solo=st;st?localStorage.setItem(KEY,JSON.stringify(st)):localStorage.removeItem(KEY)}}catch{}};
-window.claude?.hot?.snapshot(()=>({solo,duel,inDuel,draft:$('setup').hidden?null:readSetup()}));
-const pct=x=>Math.round(x*100)+'\u00a0%';
-const probs=pr=>Object.keys(NAMES).map(k=>`<div class="prob"><span>${NAMES[k]}</span><div class="bar"><i style="width:${(pr[k]*100).toFixed(1)}%"></i></div><b>${pct(pr[k])}</b></div>`).join('');
-const show=id=>{for(const s of['home','setup','turn','test','sort','fine','result','versus'])$(s).hidden=s!==id;scrollTo(0,0)};
-
-/* st.v absent : bilan enregistré avant l'affinage et les pastilles, à rouvrir tel quel. */
-const sync=()=>{if(!st.v)return;while(st.answers.length>=plates.length){const p=refine(plates,st.answers.slice(0,plates.length),st.seed);if(!p)break;plates.push(p)}};
-const load=state=>{st=state;if(!st.v&&st.answers.length<BASE)st.v=2;plates=build(st.seed,st.quick);sync()};
-const phase=()=>st.answers.length<plates.length?'test':st.v&&!st.quick&&!st.caps?.done?'sort':'result';
-function begin(state){load(state);entry='';shownAt=-1;save();step()}
-function step(){sync();const f=phase();if(f==='result')return inDuel?afterPlates():finish();clearTimeout(timer);show(f);f==='test'?render():renderSort()}
-const score=()=>st.answers.slice(0,plates.base).filter((a,j)=>outcome(plates[j],a)).length;
-function render(){const i=st.answers.length;
-  const{base,extra}=plates,x=i-base;$('count').textContent=(inDuel?me().name+' · ':'')+(x<0?`Planche ${i+1} sur ${base}`:`Planche d’affinage ${x+1} (${extra} au maximum)`);$('prog').style.width=(x<0?i/base:x/extra)*100+'%';
-  if(shownAt!==i){shownAt=i;$('plate').setAttribute('aria-label',`Planche ${i+1}, points colorés`);draw($('plate'),plates[i]);
-    clearTimeout(timer);$('cover').hidden=true;if(st.time)timer=setTimeout(()=>$('cover').hidden=false,5000)}
-  $('entry').textContent=entry||'Tapez votre réponse';$('entry').className=entry?'':'empty';
-  $('ok').disabled=$('erase').disabled=!entry;$('back').hidden=!!st.live;$('back').disabled=!i;
-  $('live').hidden=!st.live;
-  if(st.live){    $('score').textContent=`${score()} / ${Math.min(i,base)}`;$('scoreNote').textContent=i<8?`Planches réussies. L’estimation du type s’affiche après 8 réponses.`:x<0?'Planches réussies. Estimation provisoire :':'Planches réussies. L’affinage, réglé près de votre seuil, ne compte pas dans le score. Estimation provisoire :';
-    $('liveProb').innerHTML=i<8?'':probs(infer(plates,st.answers).prob)}}
-function type(d){if(entry.length<2){entry+=d;render()}}
-function answer(a){st.answers.push(a);entry='';save();step()}
-function back(){if(!st.live&&st.answers.length){entry='';st.answers.pop();plates.length=Math.max(plates.base,st.answers.length+1);save();render()}}
-
-/* ---------- Rangement des pastilles ---------- */
-const poolOrder=()=>shuffle(Array.from({length:15},(_,i)=>i+1),rng(st.seed^0x5bd1));
-function renderSort(){st.caps??={order:Array(15).fill(null),done:false};const o=st.caps.order,all=poolOrder(),name=c=>'Pastille '+String.fromCharCode(65+all.indexOf(c)),left=o.filter(x=>x===null).length;
-  $('slots').innerHTML=`<div class="ref" role="img" aria-label="Pastille de départ" style="background:${css(CAPL[0])}"></div>`+o.map((c,i)=>c===null?`<div class="hole"></div>`:`<button data-i="${i}" aria-label="Retirer ${name(c)}, position ${i+1}" style="background:${css(CAPL[c])}"></button>`).join('');
-  $('pool').innerHTML=all.map(c=>o.includes(c)?'<div></div>':`<button data-c="${c}" aria-label="Placer ${name(c)}" style="background:${css(CAPL[c])}"></button>`).join('');
-  $('sortOk').disabled=left>0;$('sortLeft').textContent=left?`Encore ${left} à placer`:'Toutes les pastilles sont placées'}
-const setCap=(i,c)=>{st.caps.order[i]=c;save();renderSort()};
-$('pool').addEventListener('click',e=>{const c=+e.target.dataset.c,i=st.caps.order.indexOf(null);if(c&&i>=0){setCap(i,c);($('pool').querySelector('button')||$('sortOk')).focus({preventScroll:true})}});
-$('slots').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!==undefined){const c=st.caps.order[i];setCap(+i,null);$('pool').querySelector(`[data-c="${c}"]`).focus({preventScroll:true})}});
-$('sortClear').addEventListener('click',()=>{st.caps=null;renderSort();save()});
-$('sortOk').addEventListener('click',()=>{st.caps.done=true;save();step()});
-$('sortSkip').addEventListener('click',()=>{st.caps={order:null,done:true};save();step()});
-$('sortQuit').addEventListener('click',()=>home());
-
-const MEAN={
- n:['Vos réponses correspondent à une vision des couleurs normale.','Manquer quelques planches très pâles est courant : elles sont placées près du seuil de perception.'],
- p:['L’axe protan concerne les cônes L, sensibles aux grandes longueurs d’onde (rouge).','Confusions fréquentes : rouge et brun, rouge sombre et noir, rose et gris, vert et beige. Les rouges paraissent plus sombres.'],
- d:['L’axe deutan concerne les cônes M, sensibles aux longueurs d’onde moyennes (vert). C’est la forme la plus courante de daltonisme.','Confusions fréquentes : vert et brun, vert et orange, rose et gris, violet et bleu. La luminosité des rouges reste normale.'],
- t:['L’axe tritan concerne les cônes S, sensibles au bleu. La forme héréditaire est très rare.','Confusions fréquentes : bleu et vert, jaune et rose pâle. Vérifiez d’abord qu’aucun filtre de lumière bleue n’est actif. Si le résultat se répète, parlez-en à un ophtalmologiste, car cette atteinte est souvent acquise.'],
- rg:['Les axes protan (cônes L) et deutan (cônes M) sont voisins, et vos réponses ne suffisent pas à les départager.','C’est fréquent pour une atteinte légère. Un anomaloscope tranche avec certitude.'],
- g:['Vous avez manqué des planches sur tous les axes à la fois, ce qui ne ressemble pas à un daltonisme classique.','Causes possibles : écran trop sombre ou trop loin, filtre de couleur actif, correction visuelle inadaptée ou, plus rarement, une atteinte globale de la vision des couleurs.'],
- bad:['Des planches de contrôle, lisibles par tous ou volontairement vides, ont reçu une réponse inattendue.','Vérifiez l’écran et la distance, puis recommencez en choisissant « Je ne vois aucun nombre » dès que vous hésitez.']};
-function verdict(plates,answers,caps){const{prob,degree}=infer(plates,answers),bad=failed(plates,answers);let settled=false;
-  const topT=Object.keys(prob).reduce((a,b)=>prob[b]>prob[a]?b:a),rg=prob.p+prob.d;let key=topT;
-  if(bad>=2)key='bad';else if(rg>.5&&Math.max(prob.p,prob.d)/rg<.75){key='rg';if(caps&&(caps.type==='p'||caps.type==='d')){key=caps.type;settled=true}}
-  const deg='pdt'.includes(key)?degree([key]):key==='rg'?degree(['p','d']):null;
-  const lvl=deg&&(deg.mean<.35?'légère':deg.mean<.65?'modérée':deg.mean<.92?'sévère':'totale');
-  const sure=key==='rg'||settled?rg:prob[key]??0;
-  const stem={p:'Protan',d:'Deutan',t:'Tritan'}[key],title=key==='n'?'Vision des couleurs normale':key==='g'?'Difficulté sur tous les axes':key==='bad'?'Résultat non interprétable':
-    key==='rg'?'Déficience rouge-vert, type indéterminé':lvl==='totale'?`${stem}opie probable`:`${stem}omalie probable, ${lvl}`;
-  return{key,prob,deg,lvl,sure,title,bad,settled,caps}}
-let last=null;
-function finish(){clearTimeout(timer);show('result');$('again').hidden=inDuel;$('toVersus').hidden=!inDuel;const a=st.answers,caps=st.caps?.done&&st.caps.order?scoreSort(st.caps.order):null,v=last=verdict(plates,a,caps),extra=plates.length-plates.base;
-  $('vTitle').textContent=v.title;
-  $('vText').textContent=v.key==='bad'?`${v.bad} planches de contrôle sur 4 ont échoué : le type et le degré ne seraient pas fiables.`:
-    v.settled?`Déficience rouge-vert à ${pct(v.sure)} d’après les planches, qui hésitent entre protan et deutan. Le rangement des pastilles penche pour ${v.key==='p'?'protan':'deutan'}.`:
-    v.sure<.7?`Tendance à ${pct(v.sure)} seulement : vous êtes proche de la limite. Refaites le test pour confirmer.`:
-    `Probabilité estimée d’après les planches : ${v.sure>.99?'plus de 99 %':pct(v.sure)}.${v.bad?' Une planche de contrôle a échoué : résultat à confirmer.':''}`;
-  $('vDeg').hidden=!v.deg;
-  if(v.deg){$('dNum').textContent=pct(v.deg.mean);$('dTxt').textContent=`degré d’atteinte estimé (entre ${pct(v.deg.lo)} et ${pct(v.deg.hi)})`;
-    $('dInt').style.cssText=`left:${v.deg.lo*100}%;right:${100-v.deg.hi*100}%`;$('dPos').style.left=Math.min(99,v.deg.mean*100)+'%'}
-  $('rScore').textContent=`${score()} / ${plates.base}`;$('rNote').textContent='planches réussies'+(extra?`, plus ${extra} planche${extra>1?'s':''} d’affinage hors score`:'');showSort(v);$('rProb').innerHTML=v.key==='bad'?'':probs(v.prob);
-  $('axes').innerHTML=['p','d','t'].map(ax=>{const c=plates.map((p,i)=>({p,ok:outcome(p,a[i])})).filter(x=>x.p.kind==='axis'&&x.p.ax===ax).sort((x,y)=>x.p.level-y.p.level),n=c.filter(x=>x.ok).length;
-    return`<div class="axis"><div><h3>${NAMES[ax]}</h3><span class="small">${n} lue${n>1?'s':''} sur ${c.length}</span></div><div class="cells" style="grid-template-columns:repeat(${c.length},minmax(0,1fr))">${c.map(x=>`<div class="${x.ok?'ok':''}"><strong>${x.ok?'✓':'✕'}</strong>${Math.round(LEVELS[ax][x.p.level]/LEVELS[ax][0]*100)}\u00a0%</div>`).join('')}</div></div>`}).join('');
-  $('meaning').innerHTML=MEAN[v.key].map(t=>`<p>${t}</p>`).join('');
-  const KIND={demo:'Contrôle, lisible par tous',blank:'Contrôle, sans nombre',vanish:'Dépistage rouge-vert',class:'Classement protan / deutan',refine:'Affinage près de votre seuil'};
-  $('grid').innerHTML=plates.map((p,i)=>{const ok=outcome(p,a[i]);
-    const k=p.kind==='trans'?`Transformation : ${p.alt} si déficience rouge-vert`:p.kind==='axis'?`Axe ${{p:'protan',d:'deutan',t:'tritan'}[p.ax]}, contraste ${Math.round(LEVELS[p.ax][p.level]/LEVELS[p.ax][0]*100)}\u00a0%`:
-      p.kind==='class'?`Classement : ${p.parts.find(q=>q.ax==='d').digit} si protan, ${p.parts.find(q=>q.ax==='p').digit} si deutan`:KIND[p.kind];
-    return`<figure><canvas role="img" aria-label="Planche ${i+1}"></canvas><figcaption><strong>${i+1}. ${p.answer||'Aucun nombre'}</strong><br><span class="${ok?'':'no'}">${ok?'✓ réussie':'✕ vous : '+(a[i]||'aucun')}</span><br><span class="small">${k}</span></figcaption></figure>`}).join('');
-  simulate('n');$('vTitle').focus({preventScroll:true})}
-/* Schéma : pastilles à leur place dans l'espace u*v*, reliées dans l'ordre choisi. */
-function showSort(v){const c=v.caps;$('sorted').hidden=!c;if(!c)return;const T={p:'protan',d:'deutan',t:'tritan'},same=c.type===v.key,num=x=>x.toFixed(2).replace('.',',');
-  $('sTitle').textContent=c.type==='ok'?'Pastilles : rangement dans la norme':c.type==='mix'?'Pastilles : erreurs sans axe net':`Pastilles : confusions sur l’axe ${T[c.type]}`;
-  const say=v.key==='bad'?'Ce rangement ne suffit pas, seul, à conclure : refaites le test complet.':
-    c.type==='ok'?(v.key==='n'?'Cela concorde avec les planches.':!v.deg?'Les planches montrent pourtant une difficulté générale : vérifiez l’écran et recommencez.':v.deg.mean<.65?'C’est compatible avec les planches : ce test ne repère en général que les atteintes marquées.':'C’est inattendu pour une atteinte forte : refaites le test pour confirmer.'):
-    c.type==='mix'?'Les erreurs partent dans plusieurs directions. Cela vient souvent d’un rangement trop rapide ou d’un écran mal réglé.':
-    v.settled?'Les planches seules ne départageaient pas protan et deutan. Ce rangement fait pencher le bilan.':same?'Les deux mesures concordent, ce qui renforce le résultat.':'Les deux mesures ne concordent pas : refaites le test, si possible sur un autre écran.';
-  $('sText').innerHTML=[say,`Indice de confusion : ${num(c.C)} (1 pour un rangement parfait, anormal ici à partir de 1,78). Sélectivité : ${num(c.S)}.`,'Le trait suit votre ordre. Une vision normale fait à peu près le tour du cercle ; des allers-retours parallèles à une ligne pointillée révèlent l’axe de confusion.'].map(t=>`<p>${t}</p>`).join('');
-  const seq=[0,...st.caps.order],P=i=>[CAPS[i][0]-3,-CAPS[i][1]-3];
-  $('sMap').setAttribute('aria-label',$('sTitle').textContent+'. Ordre choisi : '+st.caps.order.join(', '));
-  $('sMap').innerHTML=[['p',8.8,'Protan'],['d',-7.4,'Deutan'],['t',-82.8,'Tritan']].map(([k,g,n])=>{const a=g*Math.PI/180,x=Math.cos(a),y=-Math.sin(a),R=k==='t'?46:42;
-    return`<line x1="${-x*R}" y1="${-y*R}" x2="${x*R}" y2="${y*R}" stroke="#595959" stroke-width=".35" stroke-dasharray="1.4 1.4"/><text x="${x*(R+1.5)}" y="${y*(R+1.5)+(k==='t'?3.4:1.2)}" text-anchor="${k==='t'?'middle':'start'}" fill="#161616">${n}</text>`}).join('')+
-    `<polyline points="${seq.map(i=>P(i).join()).join(' ')}" fill="none" stroke="#161616" stroke-width=".9" stroke-linejoin="round"/>`+
-    seq.map(i=>`<circle cx="${P(i)[0]}" cy="${P(i)[1]}" r="3" fill="${css(CAPL[i])}" stroke="#161616" stroke-width=".4"/><text x="${P(i)[0]}" y="${P(i)[1]+1.2}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#161616">${i||'D'}</text>`).join('')}
-const SN={n:'Couleurs réelles',p:'Vue par un protanope',d:'Vue par un deutéranope',t:'Vue par un tritanope'};
-let simRun=0;
-function simulate(s){$('sims').innerHTML=Object.keys(SN).map(k=>`<button data-s="${k}" aria-pressed="${k===s}">${SN[k]}</button>`).join('');
-  $('simNote').textContent=s==='n'?'Choisissez une vision simulée pour voir quels nombres disparaissent.':'Simulation approximative, pour comprendre le principe : les nombres de l’axe concerné se fondent dans le disque.';
-  const cv=[...document.querySelectorAll('#grid canvas')],run=++simRun;let i=0;
-  const go=()=>{if(run!==simRun)return;for(let k=0;k<6&&i<cv.length;k++,i++)draw(cv[i],plates[i],s);if(i<cv.length)requestAnimationFrame(go)};go()}
-
-/* ---------- Épreuve de finesse : trouver la case différente ----------
-   Couleurs entières sur 8 bits, à clarté égale, écart mesuré en CIEDE2000. Escalier bayésien par axe. */
-const lab=l=>{const n=mul(XYZ,mul(Ai,W)),[x,y,z]=mul(XYZ,mul(Ai,l)).map((v,i)=>{v/=n[i];return v>.008856?Math.cbrt(v):7.787*v+16/116});return[116*y-16,500*(x-y),200*(y-z)]};
-function dE([L1,a1,b1],[L2,a2,b2]){const D=Math.PI/180,p7=x=>x**7,Cm=(Math.hypot(a1,b1)+Math.hypot(a2,b2))/2,G=.5*(1-Math.sqrt(p7(Cm)/(p7(Cm)+25**7))),x1=a1*(1+G),x2=a2*(1+G),C1=Math.hypot(x1,b1),C2=Math.hypot(x2,b2);
-  const an=(b,a)=>a||b?(Math.atan2(b,a)/D+360)%360:0,h1=an(b1,x1),h2=an(b2,x2);let dh=C1*C2?h2-h1:0;if(dh>180)dh-=360;if(dh<-180)dh+=360;
-  let H=h1+h2;if(C1*C2)H=Math.abs(h1-h2)<=180?H/2:H<360?H/2+180:H/2-180;const L=(L1+L2)/2-50,C=(C1+C2)/2,cos=x=>Math.cos(x*D);
-  const T=1-.17*cos(H-30)+.24*cos(2*H)+.32*cos(3*H+6)-.2*cos(4*H-63),SL=1+.015*L*L/Math.sqrt(20+L*L),SC=1+.045*C,SH=1+.015*C*T,RT=-Math.sin(60*Math.exp(-(((H-275)/25)**2))*D)*2*Math.sqrt(p7(C)/(p7(C)+25**7));
-  const l=(L2-L1)/SL,c=(C2-C1)/SC,h=2*Math.sqrt(C1*C2)*Math.sin(dh/2*D)/SH;return Math.sqrt(l*l+c*c+h*h+RT*c*h)}
-const FINE=24,LIMIT=12,fromRgb=c=>mul(A,c.map(v=>toLin(v/255))),lum=l=>mul(XYZ,mul(Ai,l))[1];
-const GROUND=[[150,150,150],[168,148,128],[128,152,160],[152,140,160]];
-let sets=null;
-function fineSets(){return sets??=GROUND.map(g=>{const G=fromRgb(g),Lg=lab(G),Y=lum(G),o={};
-  for(const ax of['rg','t'])for(const sg of[1,-1]){const seen=new Map();
-    for(let k=0;k<90;k++){const t=sg*(ax==='t'?.012:.0025)*1.055**k,m=move(G,ax,t),f=Y/lum(m),c=mul(Ai,m.map(x=>x*f));if(c.some(x=>x<0||x>1))break;
-      const e=c.map(v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));let best=null,low=1e9;
-      for(let b=0;b<8;b++){const q=e.map((v,i)=>b>>i&1?Math.ceil(v):Math.floor(v));if(q.join()===g.join())continue;const l=lab(fromRgb(q)),z=Math.hypot(...q.map((v,i)=>v-e[i]))+12*Math.max(0,Math.abs(l[0]-Lg[0])-.15);if(z<low&&Math.abs(l[0]-Lg[0])<.25){low=z;best={rgb:q,e:dE(Lg,l)}}}
-      if(best)seen.set(best.rgb.join(),best)}
-    o[ax+sg]=[...seen.values()].sort((a,b)=>a.e-b.e)}
-  return o})}
-const TAU=Array.from({length:46},(_,i)=>.25*1.095**i);        // seuils envisagés, de 0,25 à 15 ΔE
-const pFind=(e,t)=>1/9+(1-1/9-.03)*phi(Math.log(e/t)/.4);
-/* Loi a posteriori du seuil sur chaque axe, d'après les cases touchées. */
-function finePost(seed,picks){const post={rg:TAU.map(t=>Math.exp(-(Math.log(t/1.3)**2)/3)),t:TAU.map(t=>Math.exp(-(Math.log(t/1.6)**2)/3))};
-  picks.forEach((pick,i)=>{const q=trialFrom(seed,i,post),ok=pick===q.pos;post[q.ax]=post[q.ax].map((w,j)=>w*(ok?pFind(q.e,TAU[j]):1-pFind(q.e,TAU[j])));const s=post[q.ax].reduce((a,b)=>a+b);post[q.ax]=post[q.ax].map(w=>w/s)});
-  const st1=p=>{const s=p.reduce((a,b)=>a+b),m=p.reduce((a,w,j)=>a+w*Math.log(TAU[j]),0)/s;return{m,v:p.reduce((a,w,j)=>a+w*(Math.log(TAU[j])-m)**2,0)/s}};
-  const a=st1(post.rg),b=st1(post.t);return{post,rg:Math.exp(a.m),t:Math.exp(b.m),m:(a.m+b.m)/2,sd:Math.sqrt(a.v+b.v)/2,tau:Math.exp((a.m+b.m)/2)}}
-function trialFrom(seed,i,post){const R=rng(seed^(i+1)*104729),ax=i%2?'t':'rg',g=(i>>1)%4,p=post[ax],s=p.reduce((a,b)=>a+b),m=p.reduce((a,w,j)=>a+w*Math.log(TAU[j]),0)/s;
-  const want=i<2?6:Math.exp(m)*1.25,list=fineSets()[g][ax+(R()<.5?1:-1)],c=list.reduce((a,b)=>Math.abs(Math.log(b.e/want))<Math.abs(Math.log(a.e/want))?b:a);
-  return{ax,g,rgb:c.rgb,e:c.e,pos:R()*9|0}}
-const fineTrial=(seed,picks)=>trialFrom(seed,picks.length,finePost(seed,picks).post);
-const fineFloor=()=>Math.min(...fineSets().flatMap(o=>Object.values(o).map(l=>l[0].e)));
-const grade=({tau:t,rg,t:by})=>rg>2.5&&rg>2*by?'Limité sur le rouge-vert':by>2.5&&by>2*rg?'Limité sur le bleu-jaune':t<=.7?'Œil très fin':t<=1.2?'Œil fin':t<=2.5?'Dans la moyenne attendue':'Distingue mal les teintes proches';
-
-let fTimer=0,fEnd=0;
-const stopFine=()=>{clearInterval(fTimer);fTimer=0};
-function renderFine(){const p=me(),i=p.fine.length,q=fineTrial(p.st.seed,p.fine),css3=c=>`rgb(${c})`;show('fine');stopFine();
-  $('fCount').textContent=`${p.name} · Grille ${i+1} sur ${FINE}`;$('fProg').style.width=i/FINE*100+'%';
-  $('tiles').innerHTML=Array.from({length:9},(_,k)=>`<button data-k="${k}" aria-label="Case ${k+1}" style="background:${css3(k===q.pos?q.rgb:GROUND[q.g])}"></button>`).join('');
-  fEnd=Date.now()+LIMIT*1000;const tick=()=>{const l=Math.max(0,fEnd-Date.now());$('fTime').style.width=l/LIMIT/10+'%';$('fLeft').textContent=`${Math.ceil(l/1000)} s`;if(!l)pickTile(-1)};
-  fTimer=setInterval(tick,200);tick()}
-function pickTile(k){stopFine();const p=me();p.fine.push(k);save();duelStep()}
-
-/* ---------- Duel : tours, puis comparatif ---------- */
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const DEF=()=>({names:['',''],quick:true,fine:true,time:false});
-let draft=DEF();
-const readSetup=()=>({names:[...document.querySelectorAll('#names input')].map(e=>e.value),quick:$('fmtQuick').checked,fine:$('optFine').checked,time:$('optDTime').checked});
-function drawNames(){$('nb').textContent=draft.names.length;$('less').disabled=draft.names.length<=2;$('more').disabled=draft.names.length>=8;
-  $('names').innerHTML=draft.names.map((n,i)=>`<label class="name"><strong>${i+1}</strong><input type="text" id="player${i+1}" maxlength="20" autocomplete="off" aria-label="Pseudo du participant ${i+1}" placeholder="Joueur ${i+1}" value="${esc(n)}"></label>`).join('')}
-function openSetup(d){draft=d;$('fmtQuick').checked=d.quick;$('fmtFull').checked=!d.quick;$('optFine').checked=d.fine;$('optDTime').checked=d.time;$('nameErr').hidden=true;drawNames();show('setup')}
-const newSeed=()=>Math.random()*2**31|0;
-function startDuel(d){const names=d.names.map((n,i)=>n.trim()||`Joueur ${i+1}`),low=names.map(n=>n.toLocaleLowerCase('fr')),dup=names.find((n,i)=>low.indexOf(low[i])!==i);
-  if(dup){$('nameErr').textContent=`Deux participants s’appellent « ${dup} ». Changez l’un des pseudos.`;$('nameErr').hidden=false;return}
-  duel={quick:d.quick,fine:d.fine,time:d.time,cur:0,players:names.map(name=>({name,fine:[],st:{v:2,seed:newSeed(),answers:[],live:false,time:d.time,quick:d.quick}}))};inDuel=true;save();duelStep()}
-function duelStep(){inDuel=true;if(duel.cur>=duel.players.length)return versus();const p=me();
-  load(p.st);if(phase()!=='result'){return p.st.answers.length||p.st.caps?begin(p.st):handOver()}
-  if(duel.fine&&p.fine.length<FINE){if(!p.fine.length&&!p.go)return handOver(true);return renderFine()}
-  duel.cur++;save();duelStep()}
-const afterPlates=()=>duelStep();
-function handOver(fine){clearTimeout(timer);const p=me(),n=duel.players.length;show('turn');
-  $('turnTitle').textContent=fine?`${p.name}, place à la finesse`:`Au tour de ${p.name}`;
-  $('turnText').textContent=fine?`${FINE} grilles de neuf cases. Touchez celle dont la teinte diffère, en ${LIMIT} secondes au plus. Quand vous ne voyez plus rien, c’est normal : on cherche votre limite.`:
-    `${duel.cur?`Terminé pour ${duel.players[duel.cur-1].name}. `:''}Passez l’écran à ${p.name}. Les autres ne regardent pas et ne soufflent pas.`;
-  $('turnList').innerHTML=duel.players.map((q,i)=>`<div>${i<duel.cur?'✓':i===duel.cur?'→':'·'} ${i===duel.cur?`<strong>${esc(q.name)}</strong>`:esc(q.name)}</div>`).join('');
-  $('turnTitle').focus({preventScroll:true})}
-$('turnGo').addEventListener('click',()=>{const p=me();load(p.st);if(phase()==='result'){p.go=true;save();renderFine()}else begin(p.st)});
-
-/* Classement : distribution du degré de chaque joueur (0 = vision normale), puis probabilité que l'un dépasse l'autre. */
-function compare(players,withFine){const rows=players.map(p=>{const ps=build(p.st.seed,p.st.quick);while(p.st.answers.length>=ps.length){const x=refine(ps,p.st.answers.slice(0,ps.length),p.st.seed);if(!x)break;ps.push(x)}
-    const v=verdict(ps,p.st.answers,p.st.caps?.order?scoreSort(p.st.caps.order):null),w=infer(ps,p.st.answers).w,bin=Array(22).fill(0);
-    HY.forEach((h,i)=>{if(h.type!=='g')bin[h.type==='n'?0:1+Math.round((Math.min(1,h.d)-.15)/.05)]+=w[i]});const T=bin.reduce((a,b)=>a+b)||1;
-    const valid=v.key!=='bad'&&v.key!=='g',hit=valid&&v.key!=='n';
-    return{name:p.name,p,v,valid,hit,bin:bin.map(x=>x/T),mean:hit?v.deg.mean:0,score:p.st.answers.slice(0,ps.base).filter((a,i)=>outcome(ps[i],a)).length,base:ps.base,fine:withFine?finePost(p.st.seed,p.fine):null}});
-  const over=(a,b)=>{let s=0;a.bin.forEach((x,i)=>b.bin.forEach((y,j)=>s+=x*y*(i>j?1:i===j?.5:0)));return s};
-  const finer=(a,b)=>phi((b.fine.m-a.fine.m)/Math.hypot(a.fine.sd,b.fine.sd));
-  const dal=[...rows].sort((a,b)=>b.valid-a.valid||b.hit-a.hit||b.mean-a.mean),hits=dal.filter(x=>x.hit);
-  const topD=hits.filter((x,i)=>!i||over(hits[0],x)<.75);
-  const fin=withFine?[...rows].sort((a,b)=>a.fine.m-b.fine.m):[],topF=fin.filter((x,i)=>!i||finer(fin[0],x)<.75);
-  return{rows,dal,hits,topD,fin,topF,sure:hits.length>1&&topD.length===1?over(hits[0],hits[1]):null}}
-const num1=(x,n=1)=>x.toFixed(n).replace('.',','),listed=a=>new Intl.ListFormat('fr').format(a.map(x=>x.name));
-let lastX=null;
-function versus(){clearTimeout(timer);stopFine();const c=lastX=compare(duel.players,duel.fine),bad=c.rows.filter(x=>!x.valid);show('versus');
-  $('xTitle').textContent=!c.hits.length?(bad.length===c.rows.length?'Aucun résultat exploitable':'Aucun daltonien détecté dans le groupe'):c.topD.length>1?`Égalité en daltonisme : ${listed(c.topD)}`:`Le plus daltonien du groupe : ${c.topD[0].name}`;
-  const sub=[];if(c.hits.length)sub.push(c.topD.map(x=>`${x.name} : ${x.v.title.toLowerCase()}, degré ${pct(x.mean)}`).join('. ')+'.'+(c.sure?` Écart avec ${c.hits[1].name} réel à ${c.sure>.99?'plus de 99 %':pct(c.sure)}.`:''));
-  if(duel.fine)sub.push(c.topF.length>1?(c.topF.length===c.fin.length?'Finesse : personne ne se détache nettement.':`Œil le plus fin : égalité entre ${listed(c.topF)}.`):`Œil le plus fin : ${c.topF[0].name}, qui repère un écart de ${num1(c.topF[0].fine.tau,2)} ΔE.`);
-  if(bad.length)sub.push(`Hors classement daltonisme : ${listed(bad)} (résultat non interprétable, à refaire).`);
-  $('xSub').innerHTML=sub.map(t=>`<p>${esc(t)}</p>`).join('');
-  $('xDal').innerHTML=c.dal.map(x=>`<div class="duo"><div><h3>${esc(x.name)}</h3><span class="small">${x.v.title}<br>${x.score} planches réussies sur ${x.base}</span></div>
-    <div>${!x.valid?'<span class="small">Pas de degré : le résultat n’est pas fiable.</span>':`<span class="fig">${x.hit?pct(x.mean):pct(0)}</span><div class="deg" style="margin-top:4px">${x.hit?`<i style="left:${x.v.deg.lo*100}%;right:${100-x.v.deg.hi*100}%"></i>`:''}<b style="left:${Math.min(99,Math.max(1,x.mean*100))}%"></b></div>`}</div>
-    <div><button data-p="${c.rows.indexOf(x)}" aria-label="Voir le bilan de ${esc(x.name)}">Son bilan</button></div></div>`).join('');
-  $('xFineBox').hidden=!duel.fine;const pos=t=>Math.min(99,Math.max(1,Math.log(t/.3)/Math.log(12/.3)*100)),fl=duel.fine?fineFloor():0;
-  $('xFine').innerHTML=c.fin.map(x=>{const f=x.fine;return`<div class="duo"><div><h3>${esc(x.name)}</h3><span class="small">${grade(f)}${f.tau<=fl*1.25?'<br>Limite de l’écran atteinte':''}</span></div>
-    <div><span class="fig">${num1(f.tau,2)}</span><div class="deg" style="margin-top:4px"><i style="left:${pos(Math.exp(f.m-1.28*f.sd))}%;right:${100-pos(Math.exp(f.m+1.28*f.sd))}%"></i><b style="left:${pos(f.tau)}%"></b></div></div>
-    <div class="small">Rouge-vert ${num1(f.rg,2)}<br>Bleu-jaune ${num1(f.t,2)}</div></div>`}).join('');
-  $('xTitle').focus({preventScroll:true})}
-$('xDal').addEventListener('click',e=>{const i=e.target.dataset.p;if(i!==undefined){load(duel.players[i].st);finish();$('vTitle').textContent=`${duel.players[i].name} : ${last.title.toLowerCase()}`}});
-$('toVersus').addEventListener('click',versus);
-$('toDuel').addEventListener('click',()=>openSetup(duel?{names:duel.players.map(p=>p.name),quick:duel.quick,fine:duel.fine,time:duel.time}:DEF()));
-$('duelResume').addEventListener('click',duelStep);
-$('less').addEventListener('click',()=>{draft=readSetup();draft.names.pop();drawNames()});
-$('more').addEventListener('click',()=>{draft=readSetup();draft.names.push('');drawNames();$('player'+draft.names.length).focus()});
-$('duelGo').addEventListener('click',()=>startDuel(readSetup()));
-$('names').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=e.target.closest('label').nextElementSibling;n?n.querySelector('input').focus():$('duelGo').focus()}});
-for(const i of['setupBack','turnQuit','fQuit','xHome'])$(i).addEventListener('click',()=>home());
-$('tiles').addEventListener('click',e=>{const k=e.target.dataset.k;if(k!==undefined)pickTile(+k)});
-$('fNone').addEventListener('click',()=>pickTile(-1));
-$('xNew').addEventListener('click',()=>openSetup(DEF()));
-$('xAgain').addEventListener('click',()=>startDuel({names:duel.players.map(p=>p.name),quick:duel.quick,fine:duel.fine,time:duel.time}));
-$('xCopy').addEventListener('click',async()=>{const c=lastX,t=[$('xTitle').textContent,...[...$('xSub').children].map(p=>p.textContent),'',...c.dal.map(x=>`${x.name} : ${x.v.title}${x.hit?`, degré ${pct(x.mean)}`:''}, ${x.score}/${x.base}${x.fine?`, finesse ${num1(x.fine.tau,2)} ΔE`:''}`),'','Jeu sur écran, sans valeur de diagnostic.'].join('\n');
-  try{await navigator.clipboard.writeText(t);$('xCopy').textContent='Comparatif copié'}catch{$('xCopy').textContent='Copie refusée par le navigateur'}
-  setTimeout(()=>$('xCopy').textContent='Copier le comparatif',2500)});
-addEventListener('keydown',e=>{if($('fine').hidden||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(/^[1-9]$/.test(e.key))pickTile(e.key-1);else if(/^n$/i.test(e.key))pickTile(-1)});
-
-$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('');
-$('pad').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)type(d)});
-$('ok').addEventListener('click',()=>entry&&answer(entry));
-$('none').addEventListener('click',()=>answer(''));
-$('back').addEventListener('click',back);$('erase').addEventListener('click',()=>{entry='';render()});
-$('sims').addEventListener('click',e=>{const s=e.target.dataset.s;if(s){simulate(s);$('sims').querySelector(`[data-s=${s}]`).focus()}});
-const fresh=()=>{inDuel=false;begin({v:2,seed:Math.random()*2**31|0,answers:[],time:$('optTime').checked,live:$('optLive').checked})};
-const home=()=>{clearTimeout(timer);stopFine();inDuel=false;st=solo;show('home');draw($('hero'),HERO);
-  $('duelResume').hidden=!duel;if(duel)$('duelResume').textContent=duel.cur>=duel.players.length?'Revoir le dernier duel':`Reprendre le duel (${me().name})`;
-  const mid=st&&st.answers.length>0;$('resume').hidden=!mid;
-  if(mid){load(st);const f=phase();$('resume').textContent=f==='result'?'Revoir mon dernier bilan':f==='sort'?'Reprendre au rangement':st.answers.length<plates.base?`Reprendre à la planche ${st.answers.length+1}`:'Reprendre l’affinage'}};
-$('start').addEventListener('click',fresh);
-$('resume').addEventListener('click',()=>begin(st));
-$('quit').addEventListener('click',home);$('again').addEventListener('click',home);
-$('copy').addEventListener('click',async()=>{const v=last,t=[`Test d’Ishihara : ${v.title}`,$('vText').textContent,v.deg?`Degré : ${pct(v.deg.mean)} (${pct(v.deg.lo)} à ${pct(v.deg.hi)})`:'',`Score : ${$('rScore').textContent}`,v.caps?`${$('sTitle').textContent} (indice ${v.caps.C.toFixed(2).replace('.',',')})`:'',
-  v.key==='bad'?'':Object.keys(NAMES).map(k=>`${NAMES[k]} : ${pct(v.prob[k])}`).join('\n'),'Auto-évaluation sur écran, sans valeur de diagnostic.'].filter(Boolean).join('\n');
-  try{await navigator.clipboard.writeText(t);$('copy').textContent='Bilan copié'}catch{$('copy').textContent='Copie refusée par le navigateur'}
-  setTimeout(()=>$('copy').textContent='Copier le bilan',2500)});
-addEventListener('keydown',e=>{if($('test').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(/^[0-9]$/.test(e.key))type(e.key);else if(e.key==='Backspace'){e.preventDefault();entry=entry.slice(0,-1);render()}
-  else if(e.key==='Enter'&&entry){e.preventDefault();answer(entry)}else if(/^n$/i.test(e.key))answer('')});
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('home').hidden)draw($('hero'),HERO);if(!$('test').hidden)draw($('plate'),plates[st.answers.length])},150)});
-
-const HERO={kind:'demo',noise:0,seed:4244,B:hex('#e3b34d'),parts:[{digit:'4',F:hex('#2b3a67')},{digit:'4',F:hex('#2b3a67')}]};
-const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const okSt=x=>x&&Number.isInteger(x.seed)&&Array.isArray(x.answers)?x:null;
-const okDuel=x=>x&&Array.isArray(x.players)&&x.players.length>1&&x.players.every(p=>okSt(p.st)&&Array.isArray(p.fine))?x:null;
-const boot=d=>{const old=okSt(d);solo=old||okSt(d?.solo)||okSt(read(KEY));duel=okDuel(d?.duel)||okDuel(read(DKEY));
-  if(solo){$('optTime').checked=!!solo.time;$('optLive').checked=!!solo.live}
-  home();if(d?.draft)openSetup(d.draft);else if(d?.inDuel&&duel)duelStep();else if(old||(d?.solo&&!d.inDuel&&d.solo.answers.length))begin(solo)};
-window.testVision={fineTrial,finePost,fineSets,dE,compare,refine,scoreSort,signal,CAPL,TH_RG,TH_BY,BASE,build,infer,verdict,contrast,pRead,paint,rng,SIM,GMAX,KS};   // pour les tests automatiques
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-}
-</script>
+<script src="vision.js"></script>
+<script src="app.js"></script>
+<script src="jeux.js"></script>
 </body>
 </html>
