@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About This Color Blind Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, playful website for testing your color vision, created by a color-blind person. How the plates are made, how the result is worked out, and its limits.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://locopy.github.io/ishihara/en/about.html">
+<link rel="alternate" hreflang="fr" href="https://locopy.github.io/ishihara/a-propos.html">
+<link rel="alternate" hreflang="en" href="https://locopy.github.io/ishihara/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://locopy.github.io/ishihara/en/about.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="About This Color Blind Test">
+<meta property="og:description" content="A free, playful website for testing your color vision, created by a color-blind person.">
+<meta property="og:url" content="https://locopy.github.io/ishihara/en/about.html">
+<meta property="og:image" content="https://locopy.github.io/ishihara/en/apercu.jpg">
+<link rel="stylesheet" href="../style.css?v=d9067a28">
+</head>
+<body>
+<main>
+  <nav class="langs"><a href="../a-propos.html" lang="fr" hreflang="fr">Français</a></nav>
+  <section class="band play"><div class="in stackv">
+    <p><a href="index.html">Back to the test</a></p>
+    <h1>A website created by a color-blind person</h1>
+    <p class="lead">I’m color blind, deutan type. I was fed up with sites that put you through a test, then ask you to pay to see the result. I wanted a free test that explains what it does.</p>
+    <p class="lead">I also wanted to make color blindness fun: you can challenge your family, compare your eyes and show others what you really see.</p>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>How a plate is made</h2>
+    <p>No image is copied: your browser draws the plates during the test, and every new test creates a different set. Here is a real plate, step by step.</p>
+    <ol class="steps">
+      <li><canvas role="img" aria-label="Disc of gray dots, with no figure"></canvas><h3>1. The dots</h3><p>A disc fills with dots of various sizes, placed without regard to the figure. So no outline can give it away.</p></li>
+      <li><canvas role="img" aria-label="The dots of the figure, a heart, in black"></canvas><h3>2. The figure</h3><p>The dots that fall inside a number or a shape are picked out, here a heart.</p></li>
+      <li><canvas role="img" aria-label="The heart and the background, in two flat colors"></canvas><h3>3. The colors</h3><p>The figure and the background get two colors that differ for only one type of cone in the eye: red, green or blue.</p></li>
+      <li><canvas role="img" aria-label="The finished plate, with lighter and darker dots"></canvas><h3>4. The brightness</h3><p>Each dot is randomly lightened or darkened, so the figure can’t be guessed from light and dark. The plate is ready.</p></li>
+      <li><canvas role="img" aria-label="The same plate simulated for a deuteranope: the heart disappears"></canvas><h3>Without green cones</h3><p>The same plate, simulated for a deuteranope: the heart melts into the disc.</p></li>
+    </ol>
+  </div></section>
+  <section class="band grey"><div class="in stackv">
+    <h2>How the 44 plates work together</h2>
+    <p>Each family of plates answers a different question. They come in random order, after an easy first plate.</p>
+    <ul class="kinds">
+      <li><canvas role="img" aria-label="Control plate, very easy to read"></canvas><div><h3>4 control plates</h3><p>Two can be read by everyone, two are blank. They check that the screen is suitable and that answers aren’t random.</p></div></li>
+      <li><canvas role="img" aria-label="Transformation plate"></canvas><div><h3>6 transformation plates</h3><p>For example, normal vision reads an 8. With a red-green deficiency, part of it is lost and you read a 3.</p></div></li>
+      <li><canvas role="img" aria-label="Vanishing plate"></canvas><div><h3>6 vanishing plates</h3><p>The figure becomes hard or impossible to see with a red-green deficiency.</p></div></li>
+      <li><canvas role="img" aria-label="Classification plate, with two digits"></canvas><div><h3>4 classification plates</h3><p>Two figures side by side, each tuned to one cone. The missing one helps tell protan from deutan.</p></div></li>
+      <li><canvas role="img" aria-label="Measurement plate, medium contrast"></canvas><div><h3>24 measurement plates</h3><p>Eight contrast levels for each of the three cones, from the strongest down to about 5% of it. They give the severity.</p></div></li>
+    </ul>
+    <p>The contrasts are evenly spaced, each level being about two thirds of the one before. The palest are close to the limit of normal vision: missing a few is common.</p>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>How the result is worked out</h2>
+      <p>The plates go from strong to very faint contrast, for each of the three types of cones. Your answers are compared with more than 300 vision profiles, from normal to most affected.</p>
+      <p>If there is still doubt, the test adds plates tuned close to your threshold. It then shows the most likely type and a severity, with its margin of uncertainty.</p>
+      <p>The full test ends with caps to arrange by hue, based on the Farnsworth D-15.</p></div>
+    <div class="stackv"><h2>What the test doesn’t do</h2>
+      <p>It doesn’t give a diagnosis. It was tuned on simulated observers based on published studies, then tried by a few color-blind people, but it has not been medically validated. To be certain, see an eye doctor.</p>
+      <p>These are not the original plates by Dr. Shinobu Ishihara, published in 1917. The site uses the same principle.</p>
+      <p>Your answers, names and photos stay in your browser.</p></div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>Studies used</h2>
+    <p>The colors, thresholds and calculations are based on published work.</p>
+    <ul>
+      <li>Color blindness simulation: Brettel, Viénot and Mollon (1997), Viénot, Brettel and Mollon (1999)</li>
+      <li>Normal vision thresholds by age: <a href="https://doi.org/10.1364/JOSAA.31.00A375">Paramei and Oakley (2014)</a></li>
+      <li>Cap arrangement: Vingrys and King-Smith (1988)</li>
+      <li>Reverse plates: <a href="https://pubmed.ncbi.nlm.nih.gov/1354367/">Morgan, Adam and Mollon (1992)</a></li>
+    </ul>
+    <p><a class="btn" href="index.html#test">Start the test</a></p>
+  </div></section>
+</main>
+<script src="../vision.js?v=3eb42225"></script>
+<script>
+const plate = gamePlate(rng(12), 'd', 15, [{ digit: 'e' }]), flat = [plate.B, plate.parts[0].F].map(c => c.map(x => x * .8 / Math.max(...mul(TO_RGB, c))));
+const steps = [
+  [{ dots: paint(plate).map(([x, y, r, l]) => [x, y, r, l, 0]) }, 'x'], [plate, 'x'],
+  [{ dots: paint(plate).map(([x, y, r, , fig]) => [x, y, r, flat[fig], fig]) }, 'n'], [plate, 'n'], [plate, 'd']
+];
+const list = build(5), one = test => list.find(test);
+const kinds = [one(p => p.kind === 'demo'), one(p => p.kind === 'trans' && p.alt === '3' && p.answer === '8'), one(p => p.kind === 'vanish'), one(p => p.kind === 'class'), one(p => p.kind === 'axis' && p.ax === 't' && p.level === 2)];
+const all = () => {
+  document.querySelectorAll('.steps canvas').forEach((cv, i) => draw(cv, ...steps[i]));
+  document.querySelectorAll('.kinds canvas').forEach((cv, i) => draw(cv, kinds[i]));
+};
+all(); addEventListener('resize', all);
+</script>
+</body>
+</html>

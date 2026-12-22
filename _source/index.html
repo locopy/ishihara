@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{page.title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{page.description}}">
+<meta name="theme-color" content="#ffffff">
+{{@liens}}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{@region}}">
+<meta property="og:title" content="{{share.title}}">
+<meta property="og:description" content="{{share.text}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e3b34d'%3E%3Ccircle cx='16' cy='4' r='3.4'/%3E%3Ccircle cx='25' cy='8' r='3.4'/%3E%3Ccircle cx='28' cy='17' r='3.4'/%3E%3Ccircle cx='24' cy='25' r='3.4'/%3E%3Ccircle cx='16' cy='28' r='3.4'/%3E%3Ccircle cx='7.500' cy='25' r='3.4'/%3E%3Ccircle cx='4' cy='17' r='3.4'/%3E%3Ccircle cx='7' cy='8' r='3.4'/%3E%3C/g%3E%3Cg fill='%232b3a67'%3E%3Ccircle cx='12' cy='13' r='3.300'/%3E%3Ccircle cx='20' cy='13' r='3.300'/%3E%3Ccircle cx='16' cy='20' r='3.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{@fichier:style.css}}">
+</head>
+<body>
+
+<!-- ==================== Accueil ==================== -->
+<main id="home">
+  <nav class="langs">{{@langues}}</nav>
+  <section class="band"><div class="in hero">
+    <div class="stackv">
+      <h1>{{home.title}}</h1>
+      <p class="lead">{{home.lead}}</p>
+      <div class="row"><button class="go" id="start">{{start.new}}</button><button id="resume" hidden></button><a class="btn" href="{{@apropos}}">{{about}}</a></div>
+      <p class="small">{{home.note}}</p>
+    </div>
+    <div class="pic"><button id="hero" aria-label="{{home.hero}}"><canvas id="heroCv"></canvas></button></div>
+  </div></section>
+  <section class="band play"><div class="in stackv">
+    <h2>{{home.games}}</h2>
+    <div class="cards">
+      <button class="card" data-go="duel"><span class="dish"><canvas id="cDuel"></canvas></span><strong>{{duel.name}}</strong><em id="duelResume" hidden></em><span>{{duel.card}}</span></button>
+      <button class="card" data-go="face-a-face"><span class="dish"><canvas id="cFace"></canvas></span><strong>{{face.name}}</strong><span>{{face.card}}</span></button>
+      <button class="card" data-go="rafale"><span class="dish"><canvas id="cRafale"></canvas></span><strong>{{rafale.name}}</strong><span>{{rafale.card}}</span></button>
+      <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>{{eyes.name}}</strong><span>{{eyes.card}}</span></button>
+    </div>
+  </div></section>
+</main>
+
+<!-- ==================== Test individuel ==================== -->
+<main id="ready" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">{{ready.title}}</h1>
+    <ul>
+      <li>{{ready.filter}}</li>
+      <li>{{ready.light}}</li>
+      <li>{{ready.glasses}}</li>
+      <li>{{ready.distance}}</li>
+    </ul>
+    <h3>{{ready.screen}}</h3>
+    <div class="stackv tight"><div class="ramp" id="rampDark" role="img" aria-label="{{ready.dark}}"></div><div class="ramp" id="rampLight" role="img" aria-label="{{ready.pale}}"></div></div>
+    <p class="small">{{ready.ramps}}</p>
+  </div>
+  <div class="stackv">
+    <h2>{{settings}}</h2>
+    <fieldset class="seg"><legend>{{set.legend}}</legend>
+      <label><input type="radio" name="set" id="setDigits" checked><b>8</b> {{set.digits}}</label>
+      <label><input type="radio" name="set" id="setShapes"><span id="setIcon"></span> {{set.shapes}}</label>
+    </fieldset>
+    <p class="small">{{set.note}}</p>
+    <div class="row"><label for="age"><strong>{{age.label}}</strong></label><select id="age"><option value="0">{{age.0}}</option><option value="70">{{age.70}}</option><option value="80">{{age.80}}</option></select></div>
+    <p class="small">{{age.note}}</p>
+    <div>
+      <label class="opt"><input type="checkbox" id="optTime"> {{opt.hide}}</label>
+      <label class="opt"><input type="checkbox" id="optLive" checked> {{opt.live}}</label>
+    </div>
+    <p id="readyWarn" hidden></p>
+    <div class="row"><button class="go" id="readyGo">{{ready.go}}</button><button data-go="">{{back}}</button></div>
+  </div>
+</div></main>
+
+<main id="test" class="band" hidden>
+  <div class="in" style="margin-bottom:20px">
+    <div class="row split" style="margin-bottom:8px"><strong id="count"></strong><button id="quit" class="slim">{{quit}}</button></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <div class="in duoTest">
+    <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>{{test.cover}}</div></div>
+    <div class="stackv">
+      <h2 id="ask"></h2>
+      <div id="entry" aria-live="polite"></div>
+      <div id="pad"></div>
+      <button class="go wide" id="ok">{{test.ok}}</button>
+      <button class="wide" id="none"></button>
+      <div class="row"><button id="erase">{{test.erase}}</button><button id="back">{{test.back}}</button></div>
+      <p class="small" id="padNote"></p>
+      <div id="live" class="stackv tight"><div><span class="score" id="score"></span><div class="small" id="scoreNote"></div></div><div id="liveProb"></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="sort" class="band" hidden><div class="in stackv">
+  <h1 style="font-size:clamp(28px,4vw,40px)">{{caps.title}}</h1>
+  <p>{{caps.how}}</p>
+  <div class="tray"><h3>{{caps.yours}}</h3><div id="slots" class="caps"></div><h3>{{caps.pool}}</h3><div id="pool" class="caps"></div></div>
+  <div class="row"><button class="go" id="sortOk">{{sort.see}}</button><button id="sortClear">{{caps.clear}}</button><button id="sortSkip">{{caps.skip}}</button><button id="sortQuit">{{quit}}</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
+</div></main>
+
+<main id="fine" class="band" hidden><div class="in">
+  <div class="row split" style="margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" class="slim">{{quit}}</button></div>
+  <div class="bar" style="margin-bottom:20px"><i id="fProg"></i></div>
+  <div class="duoTest"><div id="tiles"></div>
+    <div class="stackv"><h2>{{fine.which}}</h2><p>{{fine.how}}</p>
+      <div><div class="bar"><i id="fTime"></i></div><p class="small" id="fLeft"></p></div>
+      <button class="wide" id="fNone">{{fine.none}}</button>
+      <p class="small byKeys">{{fine.keys}}</p></div></div>
+</div></main>
+
+<main id="result" hidden>
+  <section id="verdict" class="band"><div class="in">
+    <div class="stackv"><h1 id="vTitle" tabindex="-1"></h1><p id="vText"></p>
+      <div id="vDeg"><p style="margin-bottom:8px"><span class="big" id="dNum"></span> <span id="dTxt"></span></p>
+        <div class="deg"><i id="dInt"></i><b id="dPos"></b></div>
+        <div class="zones"><span>{{zone.mild}}</span><span>{{zone.moderate}}</span><span>{{zone.severe}}</span><span>{{zone.total}}</span></div></div>
+    </div>
+    <div class="stackv"><div><span class="big" id="rScore"></span><div id="rNote"></div></div><div id="rProb"></div>
+      <div class="row"><button id="toVersus" hidden>{{result.toVersus}}</button><button id="seeEyes" hidden>{{eyes.show}}</button><button id="copy">{{result.copy}}</button><button id="again">{{start.redo}}</button><button id="rHome">{{home}}</button></div></div>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>{{result.meaning}}</h2><div id="meaning" class="stackv"></div></div>
+    <div class="stackv"><h2>{{result.limits}}</h2>
+      <p>{{result.limit1}}</p>
+      <p>{{result.limit2}}</p>
+      <p>{{result.limit3}}</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{result.axes}}</h2>
+    <p>{{result.axesNote}}</p>
+    <div id="axes"></div>
+  </div></section>
+  <section id="sorted" class="band"><div class="in two">
+    <div class="stackv"><h2 id="sTitle"></h2><div id="sText" class="stackv"></div></div>
+    <svg id="sMap" viewBox="-60 -56 120 112" role="img"></svg>
+  </div></section>
+  <section id="fineBox" class="band sun"><div class="in stackv">
+    <h2>{{result.fine}}</h2>
+    <div id="fineOut"></div>
+    <div class="row"><button class="go" id="fineGo"></button></div>
+  </div></section>
+  <section id="review" class="band grey"><div class="in stackv">
+    <h2>{{result.plates}}</h2>
+    <div class="row chips" id="sims" role="group" aria-label="{{result.sims}}"></div>
+    <p class="small" id="simNote"></p>
+    <div id="grid"></div>
+  </div></section>
+</main>
+
+<!-- ==================== Duel ==================== -->
+<main id="setup" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">{{duel.name}}</h1>
+    <p>{{duel.how}}</p>
+    <div class="row" id="lastDuel" hidden><button id="duelSee">{{duel.last}}</button></div>
+    <div class="row"><strong id="nLab">{{duel.players}}</strong><button id="less" class="sq" aria-label="{{duel.less}}">−</button><span id="nb" class="score" aria-live="polite" aria-labelledby="nLab"></span><button id="more" class="sq" aria-label="{{duel.more}}">+</button></div>
+    <div id="names" class="stackv tight"></div>
+    <p class="small">{{duel.emblem}}</p>
+    <p id="nameErr" role="alert" hidden></p>
+    <label class="opt"><input type="checkbox" id="optOld"> <span>{{duel.old}}</span></label>
+  </div>
+  <div class="stackv">
+    <h2>{{duel.events}}</h2>
+    <fieldset class="seg"><legend>{{set.legend}}</legend>
+      <label><input type="radio" name="dset" id="dDigits" checked><b>8</b> {{set.digits}}</label>
+      <label><input type="radio" name="dset" id="dShapes"><span id="dIcon"></span> {{set.shapes}}</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="radio" name="fmt" id="fmtQuick" checked> <span>{{duel.quick}}</span></label>
+      <label class="opt"><input type="radio" name="fmt" id="fmtFull"> <span>{{duel.full}}</span></label>
+    </div>
+    <div>
+      <label class="opt"><input type="checkbox" id="optBets" checked> <span>{{duel.bets}}</span></label>
+      <label class="opt"><input type="checkbox" id="optFine" checked> <span>{{duel.fine}}</span></label>
+      <label class="opt"><input type="checkbox" id="optDTime"> <span>{{opt.hide}}</span></label>
+    </div>
+    <p class="small">{{duel.fair}}</p>
+    <div class="row"><button class="go" id="duelGo">{{duel.go}}</button><button data-go="">{{back}}</button></div>
+  </div>
+</div></main>
+
+<main id="bets" class="band" hidden><div class="in stackv">
+  <h1 tabindex="-1">{{bets.title}}</h1>
+  <p>{{bets.how}}</p>
+  <div id="betRows"></div>
+  <div class="row"><button class="go" id="betsGo">{{bets.go}}</button></div>
+</div></main>
+
+<main id="turn" class="band" hidden><div class="in">
+  <div class="stackv">
+    <h1 id="turnTitle" tabindex="-1"></h1><p id="turnText"></p>
+    <div id="turnList" class="stackv tight"></div>
+    <div class="row"><button class="go" id="turnGo">{{turn.go}}</button><button data-go="">{{quit}}</button><button id="turnNew">{{duel.new}}</button></div>
+  </div>
+  <canvas id="turnCv"></canvas>
+</div></main>
+
+<main id="versus" hidden>
+  <section class="band play"><div class="in stackv">
+    <h1 id="xTitle" tabindex="-1"></h1><div id="xSub" class="stackv tight"></div>
+    <div id="xStars" class="stars"></div>
+    <div class="row"><button id="xCopy">{{versus.copy}}</button><button id="xAgain">{{again}}</button><button id="xNew">{{duel.new}}</button><button data-go="">{{home}}</button></div>
+  </div></section>
+  <section class="band"><div class="in stackv"><h2>{{versus.dal}}</h2><p class="small">{{versus.dalNote}}</p><div id="xDal"></div></div></section>
+  <section class="band grey" id="xFineBox"><div class="in stackv"><h2>{{versus.fine}}</h2><p class="small">{{versus.fineNote}}</p><div id="xFine"></div></div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>{{versus.super}}</h2>
+      <p>{{versus.super1}}</p>
+      <p>{{versus.super2}}</p></div>
+    <div class="stackv"><h2>{{versus.read}}</h2>
+      <p>{{versus.read1}}</p>
+      <p>{{versus.read2}}</p>
+      <p>{{versus.read3}}</p></div>
+  </div></section>
+</main>
+
+<!-- ==================== Rafale ==================== -->
+<main id="rafale" class="band sun" hidden style="min-height:100dvh"><div class="in stackv">
+  <h1 tabindex="-1">{{rafale.name}}</h1>
+  <p class="lead">{{rafale.how}}</p>
+  <ul class="rules">
+    <li>{{rafale.what}}</li>
+    <li>{{rafale.where}}</li>
+    <li>{{rafale.count}}</li>
+    <li>{{rafale.odd}}</li>
+    <li>{{rafale.twin}}</li>
+  </ul>
+  <p>{{rafale.points}}</p>
+  <div>
+    <label class="opt"><input type="checkbox" id="rFair"> <span>{{fair.rafale}}</span></label>
+    <label class="opt"><input type="checkbox" id="rSnd"> {{sounds}}</label>
+  </div>
+  <div class="row"><button class="go" id="rGo">{{play}}</button><button data-go="">{{back}}</button></div>
+  <div id="rTable" class="stackv tight"></div>
+</div></main>
+
+<main id="rafalePlay" class="arena sun" hidden>
+  <div class="hud"><span id="rLives" class="lives" role="img"></span><strong id="rPts" class="score"></strong><span class="row"><button id="rQuit" class="slim">{{quit}}</button></span></div>
+  <h2 id="rAsk" aria-live="polite"></h2>
+  <div class="bar"><i id="rTime"></i></div>
+  <div id="rBoard" class="board"></div>
+  <div id="rPick" class="pick"></div>
+</main>
+
+<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in two">
+  <div class="stackv">
+    <h1 id="eTitle" tabindex="-1"></h1>
+    <p>{{end.points}}</p>
+    <p id="eNote"></p>
+    <div id="eSave" class="stackv tight"><label for="eName"><strong>{{end.pseudo}}</strong></label><div class="row" style="flex-wrap:nowrap"><input type="text" id="eName" maxlength="20" autocomplete="off"><button class="go" id="eOk">{{end.save}}</button></div></div>
+    <div class="row"><button class="go" id="eAgain">{{end.again}}</button><button id="eTest" hidden>{{end.test}}</button><button data-go="">{{home}}</button></div>
+  </div>
+  <div id="eTable" class="stackv tight"></div>
+</div></main>
+
+<!-- ==================== Face-à-face ==================== -->
+<main id="face" class="band" hidden><div class="in two">
+  <div class="stackv">
+    <h1 tabindex="-1">{{face.name}}</h1>
+    <p class="lead">{{face.how}}</p>
+    <p>{{face.phone}}</p>
+    <p>{{face.computer}}</p>
+    <p>{{face.camoNote}}</p>
+  </div>
+  <div class="stackv">
+    <h2>{{face.players}}</h2>
+    <label class="stackv tight"><strong>{{face.a}}</strong><input type="text" id="fA" maxlength="14" autocomplete="off"></label>
+    <label class="stackv tight"><strong>{{face.b}}</strong><input type="text" id="fB" maxlength="14" autocomplete="off"></label>
+    <fieldset class="seg"><legend>{{face.goal}}</legend>
+      <label><input type="radio" name="goal" id="g5" checked> {{face.5}}</label>
+      <label><input type="radio" name="goal" id="g10"> {{face.10}}</label>
+    </fieldset>
+    <div>
+      <label class="opt"><input type="checkbox" id="fFair"> <span>{{fair.face}}</span></label>
+      <label class="opt"><input type="checkbox" id="fSnd"> {{sounds}}</label>
+    </div>
+    <div class="row"><button class="go" id="fGo">{{play}}</button><button data-go="">{{back}}</button></div>
+  </div>
+</div></main>
+
+<main id="facePlay" class="ring" hidden>
+  <section class="side a" id="sideA"></section>
+  <div class="mid"><div class="disc"><canvas id="fPlate" role="img" aria-label="{{face.plate}}"></canvas><p class="flash" id="fMsg" aria-live="polite"></p></div>
+    <div class="row"><button id="fStop" class="slim">{{quit}}</button><button id="fMute" class="slim"></button></div></div>
+  <section class="side b" id="sideB"></section>
+</main>
+
+<main id="faceEnd" class="win" hidden><div class="stackv">
+  <h1 id="wTitle" tabindex="-1"></h1><p class="lead" id="wText"></p>
+  <div class="row"><button class="go" id="wAgain">{{again}}</button><button id="wSet">{{face.settings}}</button><button data-go="">{{home}}</button></div>
+</div></main>
+
+<!-- ==================== Dans ses yeux ==================== -->
+<main id="eyes" class="band" hidden><div class="in stackv">
+  <h1 id="yTitle" tabindex="-1">{{eyes.name}}</h1>
+  <p class="lead">{{eyes.how}}</p>
+  <div class="row chips" id="yScenes" role="group" aria-label="{{eyes.choice}}"></div>
+  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">{{eyes.normal}}</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="{{eyes.cut}}"></div>
+  <p id="yNote"></p>
+  <div class="panel">
+    <div class="stackv tight"><strong>{{eyes.type}}</strong><div class="row chips" id="yTypes" role="group" aria-label="{{eyes.type}}"></div></div>
+    <label class="stackv tight" for="yDeg"><strong>{{eyes.degree}}</strong><input type="range" id="yDeg" min="0" max="100" step="5"></label>
+  </div>
+  <p class="small">{{eyes.note}}</p>
+  <div class="row"><button id="yBack">{{back}}</button></div>
+</div></main>
+
+<script>const LANG = "{{@lang}}", T = {{@textes}};</script>
+<script src="{{@fichier:vision.js}}"></script>
+<script src="{{@fichier:app.js}}"></script>
+<script src="{{@fichier:jeux.js}}"></script>
+</body>
+</html>

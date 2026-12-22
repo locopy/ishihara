@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Assemble les pages du site : un modèle + un fichier de textes par langue.
+
+    python3 _source/construire.py
+
+Pour corriger un texte : modifier _source/textes/fr.json (ou une autre langue), puis relancer.
+Pour ajouter une langue : copier textes/en.json, le traduire, ajouter une ligne à LANGUES, relancer.
+
+Ne jamais modifier à la main les pages produites (index.html, a-propos.html, en/...) : elles sont réécrites.
+Dans les textes, garder tels quels les {n}, {name}... et les balises <...>. Une entrée à plusieurs formes
+({"one": ..., "other": ...}) s'accorde avec le nombre {n}.
+Si un texte manque ou diffère par ses {…} ou ses balises, rien n'est écrit et l'erreur est affichée.
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+SITE = 'https://locopy.github.io/ishihara/'          # à changer ici quand le site aura son propre domaine
+REFERENCE = 'fr'
+AILLEURS = 'en'                                      # langue proposée à ceux qui n'en ont aucune de la liste
+LANGUES = {
+    'fr': dict(nom='Français', dossier='', apropos='a-propos.html', region='fr_FR'),
+    'en': dict(nom='English', dossier='en/', apropos='about.html', region='en_US'),
+}
+FORMES = {'zero', 'one', 'two', 'few', 'many', 'other'}
+SOURCE = Path(__file__).resolve().parent
+RACINE = SOURCE.parent
+SCRIPTS = ('app.js', 'jeux.js')
+erreurs = []
+
+
+def lire(chemin):
+    return chemin.read_text(encoding='utf8')
+
+
+def textes(code):
+    try:
+        sections = json.loads(lire(SOURCE / 'textes' / f'{code}.json'))
+    except (OSError, json.JSONDecodeError) as e:
+        sys.exit(f'{code}.json illisible : {e}')
+    tout = {}
+    for section in sections.values():
+        for cle in section.keys() & tout.keys():
+            erreurs.append(f'{code} : « {cle} » est écrit deux fois')
+        tout.update(section)
+    return tout
+
+
+def pluriel(x):
+    return isinstance(x, dict) and 'other' in x and x.keys() <= FORMES
+
+
+def marques(t):
+    """Ce qu'une traduction doit garder : les {…} et les balises."""
+    return sorted(set(re.findall(r'\{\w+\}', t))), sorted(re.findall(r'<[^>]+>', t))
+
+
+def comparer(code, cle, ref, x):
+    if pluriel(ref) or pluriel(x):
+        if not pluriel(x) or not pluriel(ref):
+            erreurs.append(f'{code} : « {cle} » doit avoir une forme "other"')
+        else:
+            for forme, t in x.items():
+                comparer(code, f'{cle}.{forme}', ref['other'], t)
+    elif type(ref) is not type(x):
+        erreurs.append(f'{code} : « {cle} » n’a pas la même structure')
+    elif isinstance(ref, dict):
+        for k in ref.keys() | x.keys():
+            if k not in ref or k not in x:
+                if not (k == 'was' or cle.startswith('shapes')):
+                    erreurs.append(f'{code} : « {cle}.{k} » {"en trop" if k not in ref else "manque"}')
+            else:
+                comparer(code, f'{cle}.{k}', ref[k], x[k])
+    elif isinstance(ref, list):
+        if len(ref) != len(x):
+            erreurs.append(f'{code} : « {cle} » a {len(x)} éléments au lieu de {len(ref)}')
+        for i, (a, b) in enumerate(zip(ref, x)):
+            comparer(code, f'{cle}.{i}', a, b)
+    elif not x.strip():
+        erreurs.append(f'{code} : « {cle} » est vide')
+    elif marques(ref) != marques(x):
+        erreurs.append(f'{code} : « {cle} » n’a pas les mêmes {{…}} ou balises que {REFERENCE}')
+
+
+def cles_du_code(connues):
+    """Les textes dont le code a besoin : ils sont joints à la page, les autres sont déjà dans le HTML."""
+    code = '\n'.join(lire(RACINE / f) for f in SCRIPTS)
+    cites = set(re.findall(r"'([\w.]+)'", code)) | set(re.findall(r'\bT\.(\w+)', code))
+    debuts = tuple(re.findall(r"'(\w+\.)' \+", code))
+    for cle in set(re.findall(r"\b(?:tr\(|T\[)'([\w.]+)'", code)) | set(re.findall(r'\bT\.(\w+)', code)):
+        if cle not in connues and cle not in debuts:
+            erreurs.append(f'le code demande « {cle} », absent de {REFERENCE}.json')
+    return {c for c in connues if c in cites or c.startswith(debuts)}
+
+
+def version(fichier):
+    """Change avec le contenu : après une mise à jour, le navigateur ne garde pas l'ancien fichier."""
+    return hashlib.sha256((RACINE / fichier).read_bytes()).hexdigest()[:8]
+
+
+def page(modele, code, tout, du_code, langues):
+    moi, accueil = LANGUES[code], modele == 'index.html'
+    racine = '../' * moi['dossier'].count('/')
+    nom = lambda c: 'index.html' if accueil else LANGUES[c]['apropos']
+    url = lambda c: SITE + LANGUES[c]['dossier'] + ('' if accueil else nom(c))
+    liens = [f'<link rel="canonical" href="{url(code)}">']
+    liens += [f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in langues]
+    liens += [f'<link rel="alternate" hreflang="x-default" href="{url(AILLEURS)}">']
+    autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{nom(c)}" lang="{c}" hreflang="{c}">{LANGUES[c]["nom"]}</a>' for c in langues if c != code)
+    fixes = {
+        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': autres,
+        '@image': SITE + moi['dossier'] + 'apercu.jpg', '@apropos': moi['apropos'],
+        '@textes': json.dumps({c: tout[c] for c in tout if c in du_code}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+    }
+
+    def remplir(m):
+        cle = m[1]
+        if cle.startswith('@fichier:'):
+            f = cle.split(':')[1]
+            return f'{racine}{f}?v={version(f)}'
+        if cle in fixes:
+            return fixes[cle]
+        t = tout.get(cle)
+        if not isinstance(t, str):
+            erreurs.append(f'{modele} demande « {cle} », absent de {code}.json')
+            return ''
+        if source[m.start() - 1] == '"' and '"' in t:
+            erreurs.append(f'{code} : « {cle} » ne peut pas contenir de guillemet droit "')
+        return t
+
+    source = lire(SOURCE / modele)
+    html = re.sub(r'\{\{([@\w.:-]+)\}\}', remplir, source)
+    return html.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->', 1)
+
+
+def main():
+    lus = {c: textes(c) for c in LANGUES}
+    ref = lus[REFERENCE]
+    for code, tout in lus.items():
+        for cle in ref.keys() - tout.keys():
+            erreurs.append(f'{code} : « {cle} » manque')
+        for cle in tout.keys() - ref.keys():
+            erreurs.append(f'{code} : « {cle} » en trop')
+        for cle in ref.keys() & tout.keys():
+            comparer(code, cle, ref[cle], tout[cle])
+    du_code = cles_du_code(ref.keys())
+    modeles = ('index.html', 'a-propos.html')
+    inutiles = {c for c in ref if c not in du_code and not any('{{' + c + '}}' in lire(SOURCE / m) for m in modeles)}
+    for cle in sorted(inutiles):
+        erreurs.append(f'« {cle} » ne sert nulle part')
+    sorties, plan = {}, []
+    if not erreurs:
+        for m in modeles:
+            for code in LANGUES:
+                nom = 'index.html' if m == 'index.html' else LANGUES[code]['apropos']
+                sorties[LANGUES[code]['dossier'] + nom] = page(m, code, lus[code], du_code, list(LANGUES))
+                plan.append(SITE + LANGUES[code]['dossier'] + ('' if m == 'index.html' else nom))
+        sorties['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in plan) + '</urlset>\n'
+    if erreurs:
+        print('\n'.join(sorted(set(erreurs))))
+        sys.exit(f'{len(set(erreurs))} erreur(s) : rien n’a été écrit.')
+    for nom, contenu in sorties.items():
+        (RACINE / nom).parent.mkdir(exist_ok=True)
+        (RACINE / nom).write_text(contenu, encoding='utf8')
+    print(f'{len(ref)} textes, {len(LANGUES)} langues, {len(sorties)} fichiers écrits : ' + ', '.join(sorties))
+
+
+if __name__ == '__main__':
+    main()

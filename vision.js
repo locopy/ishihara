@@ -114,11 +114,8 @@ function verdict(plates, answers, caps) {
     if (caps && (caps.type === 'p' || caps.type === 'd')) { key = caps.type; settled = true; }
   }
   const deg = 'pdt'.includes(key) ? degree([key]) : key === 'rg' ? degree(['p', 'd']) : null;
-  const lvl = deg && (deg.mean < .35 ? 'légère' : deg.mean < .65 ? 'modérée' : deg.mean < .92 ? 'sévère' : 'totale');
-  const stem = { p: 'Protan', d: 'Deutéran', t: 'Tritan' }[key];
-  const title = key === 'n' ? 'Vision des couleurs normale' : key === 'g' ? 'Difficulté sur tous les axes' : key === 'bad' ? 'Résultat non interprétable' :
-    key === 'rg' ? 'Déficience rouge-vert, type indéterminé' : lvl === 'totale' ? `${stem}opie probable` : `${stem}omalie probable, ${lvl}`;
-  return { key, prob, deg, lvl, sure: key === 'rg' || settled ? rg : prob[key] ?? 0, title, bad, settled, caps };
+  const lvl = deg && (deg.mean < .35 ? 'mild' : deg.mean < .65 ? 'moderate' : deg.mean < .92 ? 'severe' : 'total');
+  return { key, prob, deg, lvl, sure: key === 'rg' || settled ? rg : prob[key] ?? 0, bad, settled, caps };
 }
 
 /* ---------- Hasard reproductible ---------- */
@@ -149,16 +146,16 @@ const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0
 const hole = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 const spin = (n, f) => Array.from({ length: n }, (_, i) => f((i * 360 / n - 90) * Math.PI / 180, i));
 const SHAPES = {
-  a: { name: 'cercle', the: 'le cercle', many: 'de cercles', path: disc(0, 0, 84) },
-  b: { name: 'carré', the: 'le carré', many: 'de carrés', path: 'M-76-76H76V76H-76Z' },
-  c: { name: 'triangle', the: 'le triangle', many: 'de triangles', path: 'M0-90L98 76H-98Z' },
-  d: { name: 'étoile', the: 'l’étoile', many: 'd’étoiles', path: 'M' + spin(10, (t, i) => { const r = i % 2 ? 44 : 102; return `${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t) + 6).toFixed(1)}`; }).join('L') + 'Z' },
-  e: { name: 'cœur', the: 'le cœur', many: 'de cœurs', path: 'M0 86C-58 44-98 12-98-28C-98-62-74-84-48-84C-25-84-8-72 0-46C8-72 25-84 48-84C74-84 98-62 98-28C98 12 58 44 0 86Z' },
-  f: { name: 'lune', the: 'la lune', many: 'de lunes', path: 'M24-86A88 88 0 1 0 82 32A70 70 0 1 1 24-86Z' },
-  g: { name: 'maison', the: 'la maison', many: 'de maisons', path: 'M0-98L92-20H66V88H-66V-20H-92Z' },
-  h: { name: 'poisson', the: 'le poisson', many: 'de poissons', path: disc(-32, 0, 60) + 'M14 0L100-62V62Z' },
-  i: { name: 'sablier', the: 'le sablier', many: 'de sabliers', path: 'M-76-92H76L12 0L76 92H-76L-12 0Z' },
-  j: { name: 'flèche', the: 'la flèche', many: 'de flèches', path: 'M0-98L94-6H27V92H-27V-6H-94Z' }
+  a: { path: disc(0, 0, 84) },
+  b: { path: 'M-76-76H76V76H-76Z' },
+  c: { path: 'M0-90L98 76H-98Z' },
+  d: { path: 'M' + spin(10, (t, i) => { const r = i % 2 ? 44 : 102; return `${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t) + 6).toFixed(1)}`; }).join('L') + 'Z' },
+  e: { path: 'M0 86C-58 44-98 12-98-28C-98-62-74-84-48-84C-25-84-8-72 0-46C8-72 25-84 48-84C74-84 98-62 98-28C98 12 58 44 0 86Z' },
+  f: { path: 'M24-86A88 88 0 1 0 82 32A70 70 0 1 1 24-86Z' },
+  g: { path: 'M0-98L92-20H66V88H-66V-20H-92Z' },
+  h: { path: disc(-32, 0, 60) + 'M14 0L100-62V62Z' },
+  i: { path: 'M-76-92H76L12 0L76 92H-76L-12 0Z' },
+  j: { path: 'M0-98L94-6H27V92H-27V-6H-94Z' }
 };
 const DIGITS = '23456789', FORMS = Object.keys(SHAPES).join('');
 /* Planches à transformation : [ce qu'on voit, ce que voit un daltonien rouge-vert, tracé de la partie qui lui reste]. */

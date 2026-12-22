@@ -85,31 +85,31 @@ const hues = (G, ax, amp) => { const [F, B] = pair(G, ax, amp), Y = lum(G); retu
 const GAMES = {
   what(R, ax, c) {
     const shapes = R() < .6, four = some(R, shapes ? FORMS : DIGITS, 4), right = R() * 4 | 0, it = four[right];
-    return { ask: shapes ? 'Quelle forme se cache ici ?' : 'Quel chiffre se cache ici ?', plate: gamePlate(R, ax, c, [{ digit: it }]), choices: four, right, told: `c’était ${shapes ? SHAPES[it].the : 'le ' + it}` };
+    return { ask: T[shapes ? 'game.whatShape' : 'game.whatDigit'], plate: gamePlate(R, ax, c, [{ digit: it }]), choices: four, right, told: tr('told.it', { it: shapes ? shape(it, 'was') : tr('theDigit', { n: it }) }) };
   },
   where(R, ax, c, n) {
     const [it, other] = some(R, 'abcdegh', 2), right = R() * 9 | 0, [x, y] = CELLS[right], at = (cell, s) => [...cell, s, (R() - .5) * .5];
     const parts = [{ digit: it, at: at(CELLS[right], .27) }];
     if (n >= 8) parts.push({ lure: true, digit: other, at: at(pickOf(R, CELLS.filter(q => Math.hypot(q[0] - x, q[1] - y) > .6)), .27) });
-    return { ask: `Touchez ${SHAPES[it].the}`, plate: gamePlate(R, ax, c * 1.15, parts), aim: true, right };
+    return { ask: tr('game.where', { it: shape(it, 'the') }), plate: gamePlate(R, ax, c * 1.15, parts), aim: true, right };
   },
   count(R, ax, c) {
     const it = pickOf(R, 'abcdefghij'), right = R() * 4 | 0;
-    return { ask: `Combien ${SHAPES[it].many} ?`, plate: gamePlate(R, ax, c * 1.15, some(R, CELLS, right + 2).map(q => ({ digit: it, at: [...q, .195, 0] }))), choices: [...'2345'], right, told: `il y en avait ${right + 2}` };
+    return { ask: tr('game.count', { it: shape(it, 'many') }), plate: gamePlate(R, ax, c * 1.15, some(R, CELLS, right + 2).map(q => ({ digit: it, at: [...q, .195, 0] }))), choices: [...'2345'], right, told: tr('told.count', { n: right + 2 }) };
   },
   odd(R, ax, c, n) {
     const size = n < 10 ? 3 : 4, right = R() * size * size | 0, G = fromRgb(pickOf(R, GROUND)), hue = hues(G, ax, Math.max(.0025, c * .45 * UNIT[ax])), sg = R() < .5 ? 1 : -1;
-    return { ask: 'Quelle case est différente ?', size, tiles: Array.from({ length: size * size }, (_, i) => hue(i === right ? sg : 0)), right };
+    return { ask: T['fine.which'], size, tiles: Array.from({ length: size * size }, (_, i) => hue(i === right ? sg : 0)), right };
   },
   twin(R, ax, c) {
     const G = fromRgb(pickOf(R, GROUND)), hue = hues(G, ax, Math.min(ax === 't' ? .028 : .014, c * .5 * UNIT[ax])), order = shuffle([0, 1, 2, 3], R), it = R() * 4 | 0;
-    return { ask: 'Quelle pastille est identique ?', swatch: hue(0), dots: order.map(k => hue(k - it)), right: order.indexOf(it) };
+    return { ask: T['game.twin'], swatch: hue(0), dots: order.map(k => hue(k - it)), right: order.indexOf(it) };
   }
 };
 let run = null;
 const board = (fair, mark) => {
   const l = prefs.top[+fair];
-  return l.length ? `<h2>${fair ? 'Records en bleu-jaune' : 'Records'}</h2><table class="records">${l.map((r, i) => `<tr${r === mark ? ' class="new"' : ''}><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.pts} points</td></tr>`).join('')}</table>` : '';
+  return l.length ? `<h2>${T[fair ? 'records.fair' : 'records']}</h2><table class="records">${l.map((r, i) => `<tr${r === mark ? ' class="new"' : ''}><td>${i + 1}</td><td>${esc(r.name)}</td><td>${tr('points', { n: r.pts })}</td></tr>`).join('')}</table>` : '';
 };
 function openRafale() {
   leave();
@@ -128,7 +128,7 @@ function startRun() {
 }
 function drawHud() {
   $('rLives').innerHTML = [0, 1, 2].map(i => icon('e', i < run.lives ? 'ic' : 'ic off')).join('');
-  $('rLives').setAttribute('aria-label', plural(run.lives, 'vie'));
+  $('rLives').setAttribute('aria-label', tr('lives', { n: run.lives }));
   $('rPts').textContent = run.pts;
 }
 function nextRound() {
@@ -137,11 +137,11 @@ function nextRound() {
   const kind = run.bag.pop(), q = run.q = { kind, ax, c, ...GAMES[kind](R, ax, c, n) };
   $('rAsk').textContent = q.ask;
   $('rBoard').className = 'board' + (q.tiles ? ' flat' : '') + (q.aim ? ' aim' : '');
-  $('rBoard').innerHTML = q.plate ? '<canvas role="img" aria-label="Planche de points colorés"></canvas>' : q.swatch ? `<div class="swatch" style="background:${q.swatch}"></div>` :
-    `<div class="grid9" style="grid-template-columns:repeat(${q.size},minmax(0,1fr))">${q.tiles.map((t, k) => `<button data-k="${k}" aria-label="Case ${k + 1}" style="background:${t}"></button>`).join('')}</div>`;
+  $('rBoard').innerHTML = q.plate ? `<canvas role="img" aria-label="${T['plate.dots']}"></canvas>` : q.swatch ? `<div class="swatch" style="background:${q.swatch}"></div>` :
+    `<div class="grid9" style="grid-template-columns:repeat(${q.size},minmax(0,1fr))">${q.tiles.map((t, k) => `<button data-k="${k}" aria-label="${tr('tile', { i: k + 1 })}" style="background:${t}"></button>`).join('')}</div>`;
   $('rPick').innerHTML = q.choices ? q.choices.map((x, k) => `<button data-k="${k}" aria-label="${say(x)}">${token(x)}</button>`).join('') :
-    q.dots ? q.dots.map((t, k) => `<button data-k="${k}" aria-label="Pastille ${k + 1}"><span class="dot" style="background:${t}"></span></button>`).join('') :
-      q.aim ? '<p>Touchez la planche là où se cache la forme<span class="byKeys">, ou tapez 1 à 9 selon la zone</span>.</p>' : '';
+    q.dots ? q.dots.map((t, k) => `<button data-k="${k}" aria-label="${tr('cap', { c: k + 1 })}"><span class="dot" style="background:${t}"></span></button>`).join('') :
+      q.aim ? `<p>${T['game.aim']}</p>` : '';
   if (q.plate) popIn($('rBoard').firstChild, q.plate);
   drawHud();
   run.open = true;
@@ -156,12 +156,12 @@ function tap(k) {
     const won = 10 + Math.round(10 * run.part);
     run.pts += won; run.best = Math.max(run.best, ++run.streak); text = `+${won}`;
     if (run.streak % 5) chime.good();
-    else { chime.bonus(); if (run.lives < 3) { run.lives++; text += ' et une vie'; } else { run.pts += 25; text += `, série de ${run.streak} : +25`; } }
+    else { chime.bonus(); if (run.lives < 3) { run.lives++; text = tr('flash.life', { n: won }); } else { run.pts += 25; text = tr('flash.streak', { n: won, k: run.streak }); } }
     if (cv) pulse(cv, q.plate);
   } else {
     run.lives--; run.streak = 0; chime.bad();
     if (q.ax !== 't' && q.c >= 5) run.rg++;
-    text = (k < 0 ? 'Trop tard' : 'Raté') + (q.told ? ` : ${q.told}` : '');
+    text = T[k < 0 ? 'flash.late' : 'flash.miss']; if (q.told) text = tr('pair', { a: text, b: q.told });
     if (cv) { playing.delete(cv); draw(cv, q.plate, 'x'); }
   }
   if (!q.aim) (q.tiles ? $('rBoard') : $('rPick')).querySelector(`[data-k="${q.right}"]`).classList.add('good');
@@ -182,18 +182,18 @@ let record = null;
 function endRun() {
   const list = prefs.top[+run.fair], first = !list.length, enters = run.pts > 0 && (list.length < 5 || run.pts > list.at(-1).pts);
   record = null;
-  if (enters) { record = { name: prefs.pseudo || 'Sans nom', pts: run.pts }; list.push(record); list.sort((a, b) => b.pts - a.pts); list.length = Math.min(5, list.length); keep({}); }
+  if (enters) { record = { name: prefs.pseudo || T.nameless, pts: run.pts }; list.push(record); list.sort((a, b) => b.pts - a.pts); list.length = Math.min(5, list.length); keep({}); }
   show('rafaleEnd');
   const best = record && list[0] === record && !first, doubt = run.rg >= 2 && !run.fair;
-  $('eTitle').textContent = best ? 'Nouveau record' : 'Partie terminée';
-  $('ePts').textContent = run.pts; $('eRounds').textContent = plural(run.n, 'manche');
-  $('eNote').textContent = doubt ? `${run.rg} manches rouge-vert vous ont échappé alors que leurs couleurs étaient bien marquées. Le test complet dira si cela vient de votre vision ou de la vitesse du jeu.` : run.best > 1 ? `Meilleure série : ${run.best} réussites d’affilée.` : '';
-  $('eTest').hidden = !doubt; $('eTest').textContent = solo?.answers.length ? 'Voir mon bilan' : 'Passer le test complet';
+  $('eTitle').textContent = T[best ? 'end.record' : 'end.over'];
+  $('ePts').textContent = run.pts; $('eRounds').textContent = tr('rounds', { n: run.n });
+  $('eNote').textContent = doubt ? tr('end.doubt', { n: run.rg }) : run.best > 1 ? tr('end.best', { n: run.best }) : '';
+  $('eTest').hidden = !doubt; $('eTest').textContent = T[solo?.answers.length ? 'sort.see' : 'end.test'];
   $('eSave').hidden = !record; $('eName').value = prefs.pseudo;
   $('eTable').innerHTML = board(run.fair, record);
   if (best) { party($('rafaleEnd'), ['#161616', '#fff', '#f08a4b', '#2f6fc0']); chime.end(); }
 }
-const sign = () => { record.name = prefs.pseudo || 'Sans nom'; keep({}); $('eTable').innerHTML = board(run.fair, record); $('eSave').hidden = true; $('eAgain').focus(); };
+const sign = () => { record.name = prefs.pseudo || T.nameless; keep({}); $('eTable').innerHTML = board(run.fair, record); $('eSave').hidden = true; $('eAgain').focus(); };
 on('eOk', sign);
 on('eName', e => { if (e.key === 'Enter') { e.preventDefault(); sign(); } }, 'keydown');
 on('eTest', () => go('test'));
@@ -201,11 +201,11 @@ on('eTest', () => go('test'));
 /* ---------- Face-à-face ----------
    La planche part d'un contraste invisible et se colore en huit secondes : l'œil le plus fin la voit donc le premier. */
 const CODES = [['KeyQ', 'KeyW', 'KeyA', 'KeyS'], ['KeyO', 'KeyP', 'KeyL', 'Semicolon']], PEAK = 14, RISE = 8, STOP = 11;
-let caps2 = [[...'AZQS'], [...'OPLM']], match = null;
+let caps2 = T.keys.map(k => [...k]), match = null;
 function openFace() {
   leave();
   $('fA').value = prefs.a; $('fB').value = prefs.b; $(prefs.goal === 10 ? 'g10' : 'g5').checked = true;
-  $('fA').placeholder = 'Orange'; $('fB').placeholder = 'Bleu';
+  $('fA').placeholder = T.sides[0]; $('fB').placeholder = T.sides[1];
   $('fFair').checked = fairStart(); $('fSnd').checked = prefs.sound;
   try {                                                                        // le nom des touches selon le clavier, quand le navigateur le donne
     navigator.keyboard?.getLayoutMap?.().then(m => { caps2 = CODES.map((l, i) => l.map((k, j) => m.get(k)?.toUpperCase() || caps2[i][j])); $('kA').textContent = caps2[0].join(' '); $('kB').textContent = caps2[1].join(' '); }).catch(() => { });
@@ -217,12 +217,12 @@ on('fGo', () => { keep({ goal: $('g10').checked ? 10 : 5 }); if ($('fFair').chec
 on('wAgain', () => startMatch());
 on('wSet', () => openFace());
 on('fStop', () => openFace());
-const muteLabel = () => $('fMute').textContent = prefs.sound ? 'Couper le son' : 'Activer le son';
+const muteLabel = () => $('fMute').textContent = T[prefs.sound ? 'sound.off' : 'sound.on'];
 on('fMute', () => { keep({ sound: !prefs.sound }); muteLabel(); });
 muteLabel();
 function startMatch() {
   leave();
-  match = { R: rng(newSeed()), n: 0, pts: [0, 0], inv: [0, 0], out: [false, false], open: false, goal: prefs.goal, fair: $('fFair').checked, names: [prefs.a || 'Orange', prefs.b || 'Bleu'] };
+  match = { R: rng(newSeed()), n: 0, pts: [0, 0], inv: [0, 0], out: [false, false], open: false, goal: prefs.goal, fair: $('fFair').checked, names: [prefs.a || T.sides[0], prefs.b || T.sides[1]] };
   muteLabel(); show('facePlay'); faceRound();
 }
 const sideOf = i => $(i ? 'sideB' : 'sideA');
@@ -230,8 +230,8 @@ const tell = (i, text) => sideOf(i).querySelector('.note').textContent = text;
 function drawSide(i) {
   const m = match;
   sideOf(i).className = `side ${'ab'[i]}`;
-  sideOf(i).innerHTML = `<div class="who"><div>${esc(m.names[i])}</div><div class="pips" role="img" aria-label="${plural(Math.min(m.pts[i], m.goal), 'point')} sur ${m.goal}">${Array.from({ length: m.goal }, (_, k) => `<i class="${k < m.pts[i] ? 'on' : ''}"></i>`).join('')}</div></div>
-    <div class="keys">${m.four.map((c, k) => `<button data-k="${k}" aria-label="${SHAPES[c].name}">${icon(c)}<kbd>${caps2[i][k]}</kbd></button>`).join('')}</div><p class="note" aria-live="polite"></p>`;
+  sideOf(i).innerHTML = `<div class="who"><div>${esc(m.names[i])}</div><div class="pips" role="img" aria-label="${tr('points.of', { n: Math.min(m.pts[i], m.goal), m: m.goal })}">${Array.from({ length: m.goal }, (_, k) => `<i class="${k < m.pts[i] ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="keys">${m.four.map((c, k) => `<button data-k="${k}" aria-label="${shape(c)}">${icon(c)}<kbd>${caps2[i][k]}</kbd></button>`).join('')}</div><p class="note" aria-live="polite"></p>`;
 }
 /* La planche p à la fraction s de son contraste. */
 function fade(p, s) {
@@ -248,7 +248,7 @@ function faceRound() {
   drawSide(0); drawSide(1);
   playing.delete(cv); draw(cv, { dots: [] });
   $('fMsg').hidden = false; $('fMsg').className = 'flash';
-  if (m.flip) { $('fMsg').textContent = '2 points'; tell(0, 'Planche inversée'); tell(1, 'Planche inversée'); }
+  if (m.flip) { $('fMsg').textContent = tr('points', { n: 2 }); tell(0, T['face.camo']); tell(1, T['face.camo']); }
   const launch = () => {
     $('fMsg').hidden = true; m.open = true; chime.start();
     let shown = -1;
@@ -262,12 +262,12 @@ function buzz(i, k) {
   const m = match;
   if (!m?.open || m.out[i] || $('facePlay').hidden) return;
   if (m.four[k] === m.it) return settle(i);
-  m.out[i] = true; sideOf(i).classList.add('out'); tell(i, 'Raté, à la prochaine'); chime.bad();
+  m.out[i] = true; sideOf(i).classList.add('out'); tell(i, T['face.miss']); chime.bad();
   if (m.out[1 - i]) settle(-1);
 }
 /* Fin de manche. i : gagnant, ou -1 si personne n'a trouvé. */
 function settle(i) {
-  const m = match, cv = $('fPlate'), was = `C’était ${SHAPES[m.it].the}`;
+  const m = match, cv = $('fPlate'), was = tr('face.was', { it: shape(m.it, 'was') });
   m.open = false; stopClock();
   if (i < 0) { draw(cv, m.plate, 'x'); tell(0, was); tell(1, was); if (!m.out[0] || !m.out[1]) chime.bad(); }
   else {
@@ -289,8 +289,8 @@ function endMatch() {
   const m = match, w = m.pts[1] > m.pts[0] ? 1 : 0;
   show('faceEnd');
   $('faceEnd').style.background = `var(--${w ? 'cool' : 'hot'})`;
-  $('wTitle').textContent = `${m.names[w]} gagne`;
-  $('wText').textContent = `${m.pts[w]} à ${m.pts[1 - w]} en ${plural(m.n, 'manche')}.` + (m.inv[0] + m.inv[1] ? ` Planches inversées : ${m.names[0]} ${m.inv[0]}, ${m.names[1]} ${m.inv[1]}.` : '');
+  $('wTitle').textContent = tr('win.title', { name: m.names[w] });
+  $('wText').textContent = tr('win.score', { a: m.pts[w], b: m.pts[1 - w], rounds: tr('rounds', { n: m.n }) }) + (m.inv[0] + m.inv[1] ? ' ' + tr('win.camo', { a: m.names[0], x: m.inv[0], b: m.names[1], y: m.inv[1] }) : '');
   party($('faceEnd'), ['#161616', '#fff', '#ffd24d', w ? '#2a5fa8' : '#a5401a']); chime.end();
 }
 
@@ -299,29 +299,29 @@ function endMatch() {
 const W = 900, H = 600;
 const blob = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 const box = (g, x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
-const label = (g, text, x, y, size, c, align = 'center') => { g.fillStyle = c; g.font = `700 ${size}px "Zen Maru Gothic", system-ui, sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, x, y); };
+/* Texte centré ; sur : couleur de l'étiquette dessinée dessous, élargie si le mot est long. */
+const label = (g, text, x, y, size, c, sur) => {
+  g.font = `700 ${size}px "Zen Maru Gothic", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (sur) { const w = Math.max(170, g.measureText(text).width + 24); box(g, x - w / 2, y - 22, w, 42, 10, sur); }
+  g.fillStyle = c; g.fillText(text, x, y);
+};
 const plateScene = p => g => { box(g, 0, 0, W, H, 0, '#fff'); for (const [x, y, r, l] of paint(p)) blob(g, W / 2 + x * 285, H / 2 + y * 285, r * 285, css(l)); };
 const SCENES = {
   marche: {
-    name: 'Marché', p: 'Les rouges s’assombrissent, ce qui est propre au type protan. Les oranges rejoignent les citrons verts, et les prunes les myrtilles.',
-    d: 'Tomates mûres ou vertes, pommes rouges ou vertes : les teintes se rejoignent. Les oranges ressemblent aux citrons verts, et les prunes aux myrtilles.',
-    t: 'Les oranges deviennent roses, les citrons verts gris, et les myrtilles tirent vers le vert. Le rouge reste rouge.',
     paint(g, R) {
       box(g, 0, 0, W, H, 0, '#f6ead6');
       const fruit = (x, y, r, c) => { blob(g, x, y, r, c); g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); blob(g, x - r * .16, y - r * .2, r * 1.02, '#ffffff1f'); g.restore(); blob(g, x - r * .34, y - r * .4, r * .17, '#ffffff8c'); };
-      [['Tomates', ['#cf3b25', '#8d9a35']], ['Oranges', ['#ee8a24', '#e97d1c']], ['Citrons verts', ['#a3bf3b', '#93b233']], ['Pommes', ['#b9423a', '#93a044']], ['Prunes', ['#6d3f86', '#7a4592']], ['Myrtilles', ['#4250a0', '#38478f']]].forEach(([name, colours], i) => {
+      [['#cf3b25', '#8d9a35'], ['#ee8a24', '#e97d1c'], ['#a3bf3b', '#93b233'], ['#b9423a', '#93a044'], ['#6d3f86', '#7a4592'], ['#4250a0', '#38478f']].forEach((colours, i) => {
         const x = 34 + i % 3 * 284, y = 178 + (i / 3 | 0) * 214, small = i === 5, r = small ? 14 : 27, cols = small ? 10 : 5;
         box(g, x, y + 8, 264, 158, 12, '#8f6237');
         for (let row = 0; row < (small ? 7 : 4); row++) for (let k = 0; k < cols - row % 2; k++) fruit(x + 132 + (k - (cols - row % 2 - 1) / 2) * r * 1.8 + (R() - .5) * 4, y + 12 + row * r * 1.12, r * (.94 + R() * .12), pickOf(R, colours));
         for (const h of [104, 138]) box(g, x - 4, y + h, 272, 30, 7, h > 110 ? '#b98550' : '#c79560');
-        box(g, x + 47, y + 106, 170, 42, 10, '#fffaf0'); label(g, name, x + 132, y + 128, 24, '#2b2118');
+        label(g, T.fruits[i], x + 132, y + 128, 24, '#2b2118', '#fffaf0');
       });
       for (let i = 0; i < 10; i++) { const c = i % 2 ? '#fffaf0' : '#b8443a'; box(g, i * 90, 0, 90, 92, 0, c); blob(g, i * 90 + 45, 92, 45, c); }
     }
   },
   prairie: {
-    name: 'Prairie', p: 'Les coquelicots deviennent des taches sombres : pour un œil protan, le rouge perd une grande partie de sa luminosité.', d: 'Les coquelicots disparaissent presque dans l’herbe, et l’arbre rouge se fond parmi les verts.',
-    t: 'L’herbe devient grise et les fleurs jaunes rosissent. Le ciel et les coquelicots changent peu.',
     paint(g, R) {
       const s = g.createLinearGradient(0, 0, 0, 260); s.addColorStop(0, '#a9d3ec'); s.addColorStop(1, '#e8f3f2');
       g.fillStyle = s; g.fillRect(0, 0, W, 280);
@@ -341,7 +341,6 @@ const SCENES = {
     }
   },
   metro: {
-    name: 'Plan de métro', rg: 'Les lignes 1, 3 et 5 se ressemblent, la 2 et la 6 aussi. Sans les numéros, le plan devient difficile à suivre.', t: 'La ligne 2 ressemble à la 3, la 4 à la 6, et le jaune de la 7 vire au rose.',
     paint(g) {
       box(g, 0, 0, W, H, 0, '#fbfaf5');
       g.lineWidth = 15; g.lineCap = g.lineJoin = 'round';
@@ -354,20 +353,19 @@ const SCENES = {
       });
     }
   },
-  planche: { name: 'Planche classique', rg: 'La figure disparaît : c’est ainsi que le test repère une déficience rouge-vert.', t: 'La figure reste visible : cette planche ne teste que le rouge et le vert.', paint: plateScene(gamePlate(rng(5), 'rg', 16, [{ digit: 'h' }])) },
-  camo: { name: 'Planche inversée', rg: 'Les points roses et verts brouillent la figure pour une vision normale. Privé de cette différence, l’œil daltonien la voit mieux.', t: 'La figure ne tient qu’à une nuance de bleu : elle disparaît ici.', paint: plateScene(camoPlate(rng(8), [{ digit: 'd' }], .24)) }
+  planche: { paint: plateScene(gamePlate(rng(5), 'rg', 16, [{ digit: 'h' }])) },
+  camo: { paint: plateScene(camoPlate(rng(8), [{ digit: 'd' }], .24)) }
 };
-const KINDS = { p: 'Protan (rouge)', d: 'Deutan (vert)', t: 'Tritan (bleu)' };
 const eye = { scene: 'marche', type: 'd', deg: 1, back: '' };
 let photo = null;
-$('yScenes').innerHTML = Object.keys(SCENES).map(k => `<button data-k="${k}">${SCENES[k].name}</button>`).join('') + '<label class="btn">Choisir une photo<input type="file" id="yFile" accept="image/*"></label>';
-$('yTypes').innerHTML = Object.keys(KINDS).map(k => `<button data-k="${k}">${KINDS[k]}</button>`).join('');
+$('yScenes').innerHTML = Object.keys(SCENES).map(k => `<button data-k="${k}">${T.scenes[k].name}</button>`).join('') + `<label class="btn">${T['eyes.choose']}<input type="file" id="yFile" accept="image/*"></label>`;
+$('yTypes').innerHTML = [...'pdt'].map(k => `<button data-k="${k}">${NAMES[k]}</button>`).join('');
 function openEyes() {
   const who = eyesFor;
   eyesFor = null;
   if (who) Object.assign(eye, { type: who.type, deg: Math.max(.05, Math.round(who.deg * 20) / 20) });
   eye.back = who?.back || '';
-  $('yTitle').textContent = !who ? 'Dans ses yeux' : who.name ? `Dans les yeux de ${who.name}` : 'Ce que vous voyez';
+  $('yTitle').textContent = !who ? T['eyes.name'] : who.name ? tr('eyes.of', { name: who.name }) : T['eyes.mine'];
   $('yDeg').value = eye.deg * 100; $('yCut').value = 50; $('viewer').style.setProperty('--cut', '50%');
   show('eyes'); setScene(eye.scene);
   document.fonts?.load('700 24px "Zen Maru Gothic"').then(() => { if (!$('eyes').hidden) setScene(eye.scene); }).catch(() => { });
@@ -384,12 +382,12 @@ function setScene(k) {
   drawEyes();
 }
 function drawEyes() {
-  const a = $('eA'), b = $('eB'), s = SCENES[eye.scene], shown = eye.scene === 'photo' ? 'votre photo' : s.name.toLowerCase();
+  const a = $('eA'), b = $('eB'), s = T.scenes[eye.scene], shown = s ? low(s.name) : T['eyes.yourPhoto'];
   b.width = a.width; b.height = a.height;
   b.getContext('2d').putImageData(simulateImage(a.getContext('2d').getImageData(0, 0, a.width, a.height), eye.type, eye.deg ? lossOf(eye.deg) : 0), 0, 0);
-  a.setAttribute('aria-label', `Vision normale : ${shown}`); b.setAttribute('aria-label', `Vision simulée : ${shown}`);
-  $('yTag').textContent = `${KINDS[eye.type].split(' ')[0]}, ${pct(eye.deg)}`; $('yOut').textContent = pct(eye.deg);
-  $('yNote').textContent = !s ? 'Repérez ce qui change : les rouges, les verts, les roses et les violets sont les plus touchés par un daltonisme rouge-vert.' : eye.deg < .35 ? 'À ce degré, la différence reste discrète : surtout les teintes pâles sont touchées.' : s[eye.type] || s.rg;
+  a.setAttribute('aria-label', tr('pair', { a: T['eyes.normal'], b: shown })); b.setAttribute('aria-label', tr('pair', { a: T['eyes.simulated'], b: shown }));
+  $('yTag').textContent = `${T.axisLabel[eye.type]}, ${pct(eye.deg)}`; $('yOut').textContent = pct(eye.deg);
+  $('yNote').textContent = !s ? T['eyes.photoNote'] : eye.deg < .35 ? T['eyes.mildNote'] : s[eye.type] || s.rg;
   for (const c of $('yTypes').children) c.setAttribute('aria-pressed', c.dataset.k === eye.type);
 }
 on('yCut', () => $('viewer').style.setProperty('--cut', $('yCut').value + '%'), 'input');
@@ -405,7 +403,7 @@ on('yFile', async e => {
     cv.width = Math.max(1, Math.round(bmp.width * k)); cv.height = Math.max(1, Math.round(bmp.height * k));
     g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(bmp, 0, 0, cv.width, cv.height);
     photo = cv; setScene('photo');
-  } catch { $('yNote').textContent = 'Cette image n’a pas pu être ouverte. Essayez avec un fichier JPEG ou PNG.'; }
+  } catch { $('yNote').textContent = T['eyes.badFile']; }
   e.target.value = '';
 }, 'change');
 on('yBack', () => go(eye.back));

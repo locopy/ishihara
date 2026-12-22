@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{about.title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{about.description}}">
+<meta name="theme-color" content="#ffffff">
+{{@liens}}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{@region}}">
+<meta property="og:title" content="{{about.title}}">
+<meta property="og:description" content="{{about.share}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@image}}">
+<link rel="stylesheet" href="{{@fichier:style.css}}">
+</head>
+<body>
+<main>
+  <nav class="langs">{{@langues}}</nav>
+  <section class="band play"><div class="in stackv">
+    <p><a href="index.html">{{about.back}}</a></p>
+    <h1>{{about.h1}}</h1>
+    <p class="lead">{{about.me1}}</p>
+    <p class="lead">{{about.me2}}</p>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{make.title}}</h2>
+    <p>{{make.intro}}</p>
+    <ol class="steps">
+      <li><canvas role="img" aria-label="{{make.aria1}}"></canvas><h3>{{make.1}}</h3><p>{{make.text1}}</p></li>
+      <li><canvas role="img" aria-label="{{make.aria2}}"></canvas><h3>{{make.2}}</h3><p>{{make.text2}}</p></li>
+      <li><canvas role="img" aria-label="{{make.aria3}}"></canvas><h3>{{make.3}}</h3><p>{{make.text3}}</p></li>
+      <li><canvas role="img" aria-label="{{make.aria4}}"></canvas><h3>{{make.4}}</h3><p>{{make.text4}}</p></li>
+      <li><canvas role="img" aria-label="{{make.aria5}}"></canvas><h3>{{make.5}}</h3><p>{{make.text5}}</p></li>
+    </ol>
+  </div></section>
+  <section class="band grey"><div class="in stackv">
+    <h2>{{kinds.title}}</h2>
+    <p>{{kinds.intro}}</p>
+    <ul class="kinds">
+      <li><canvas role="img" aria-label="{{kinds.aria1}}"></canvas><div><h3>{{kinds.1}}</h3><p>{{kinds.text1}}</p></div></li>
+      <li><canvas role="img" aria-label="{{kinds.aria2}}"></canvas><div><h3>{{kinds.2}}</h3><p>{{kinds.text2}}</p></div></li>
+      <li><canvas role="img" aria-label="{{kinds.aria3}}"></canvas><div><h3>{{kinds.3}}</h3><p>{{kinds.text3}}</p></div></li>
+      <li><canvas role="img" aria-label="{{kinds.aria4}}"></canvas><div><h3>{{kinds.4}}</h3><p>{{kinds.text4}}</p></div></li>
+      <li><canvas role="img" aria-label="{{kinds.aria5}}"></canvas><div><h3>{{kinds.5}}</h3><p>{{kinds.text5}}</p></div></li>
+    </ul>
+    <p>{{kinds.end}}</p>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>{{calc.title}}</h2>
+      <p>{{calc.1}}</p>
+      <p>{{calc.2}}</p>
+      <p>{{calc.3}}</p></div>
+    <div class="stackv"><h2>{{limits.title}}</h2>
+      <p>{{limits.1}}</p>
+      <p>{{limits.2}}</p>
+      <p>{{limits.3}}</p></div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{studies.title}}</h2>
+    <p>{{studies.intro}}</p>
+    <ul>
+      <li>{{studies.1}}</li>
+      <li>{{studies.2}}</li>
+      <li>{{studies.3}}</li>
+      <li>{{studies.4}}</li>
+    </ul>
+    <p><a class="btn" href="index.html#test">{{start.new}}</a></p>
+  </div></section>
+</main>
+<script src="{{@fichier:vision.js}}"></script>
+<script>
+const plate = gamePlate(rng(12), 'd', 15, [{ digit: 'e' }]), flat = [plate.B, plate.parts[0].F].map(c => c.map(x => x * .8 / Math.max(...mul(TO_RGB, c))));
+const steps = [
+  [{ dots: paint(plate).map(([x, y, r, l]) => [x, y, r, l, 0]) }, 'x'], [plate, 'x'],
+  [{ dots: paint(plate).map(([x, y, r, , fig]) => [x, y, r, flat[fig], fig]) }, 'n'], [plate, 'n'], [plate, 'd']
+];
+const list = build(5), one = test => list.find(test);
+const kinds = [one(p => p.kind === 'demo'), one(p => p.kind === 'trans' && p.alt === '3' && p.answer === '8'), one(p => p.kind === 'vanish'), one(p => p.kind === 'class'), one(p => p.kind === 'axis' && p.ax === 't' && p.level === 2)];
+const all = () => {
+  document.querySelectorAll('.steps canvas').forEach((cv, i) => draw(cv, ...steps[i]));
+  document.querySelectorAll('.kinds canvas').forEach((cv, i) => draw(cv, kinds[i]));
+};
+all(); addEventListener('resize', all);
+</script>
+</body>
+</html>
