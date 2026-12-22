@@ -218,6 +218,15 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--in
 .tag.r { right: 12px; }
 .panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); }
 
+/* À propos */
+a.btn { text-decoration: none; }
+footer.band { padding-block: 28px; }
+footer a { display: inline-block; padding: 10px 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 24px; }
+.steps h3 { margin: 12px 0 4px; }
+.kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; }
+.kinds li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; }
+
 @media (max-width: 1000px) {
   .caps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }

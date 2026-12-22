@@ -481,12 +481,9 @@ let rz = 0, wide = innerWidth;
 addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (!$('home').hidden) drawHome(); if (!$('test').hidden) draw($('plate'), plates[st.answers.length]); }, 150); });
 const okSt = x => x && Number.isInteger(x.seed) && Array.isArray(x.answers) ? x : null;
 const okDuel = x => x && Array.isArray(x.players) && x.players.length > 1 && x.players.every(p => okSt(p.st) && Array.isArray(p.fine)) ? x : null;
-window.claude?.hot?.snapshot(() => ({ solo, duel, view, draft: $('setup').hidden ? null : readSetup() }));
-function boot(d) {
-  solo = okSt(d) || okSt(d?.solo) || okSt(read(KEY));
-  duel = okDuel(d?.duel) || okDuel(read(DKEY));
+addEventListener('DOMContentLoaded', () => {
+  solo = okSt(read(KEY));
+  duel = okDuel(read(DKEY));
   duelDirect = true;
-  if (d?.view) go(d.view); else enter(hash());
-  if (d?.draft?.players) openSetup(d.draft);
-}
-addEventListener('DOMContentLoaded', () => window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data));
+  enter(hash());
+});

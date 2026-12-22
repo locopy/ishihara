@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>À propos du test de daltonisme</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Un test de daltonisme gratuit et ludique, imaginé par un daltonien. Comment les planches sont fabriquées, comment le résultat est calculé, et ses limites.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://locopy.github.io/ishihara/a-propos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="À propos du test de daltonisme">
+<meta property="og:description" content="Un test de daltonisme gratuit et ludique, imaginé par un daltonien.">
+<meta property="og:url" content="https://locopy.github.io/ishihara/a-propos.html">
+<meta property="og:image" content="https://locopy.github.io/ishihara/apercu.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="band play"><div class="in stackv">
+    <p><a href="index.html">Retour au test</a></p>
+    <h1>Un test imaginé par un daltonien</h1>
+    <p class="lead">Je suis daltonien, de type deutan. J’en avais marre des sites qui vous font passer un test, puis vous demandent de payer pour voir le résultat. Je voulais un test gratuit, qui explique ce qu’il fait.</p>
+    <p class="lead">Je voulais aussi rendre le daltonisme ludique : on peut se défier en famille, comparer ses yeux et montrer aux autres ce qu’on voit vraiment.</p>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>Comment une planche est fabriquée</h2>
+    <p>Aucune image n’est copiée : votre navigateur dessine les planches au moment du test, et chaque nouveau test en crée une série différente. Voici une vraie planche, étape par étape.</p>
+    <ol class="steps">
+      <li><canvas role="img" aria-label="Disque de points gris, sans figure"></canvas><h3>1. Les points</h3><p>Un disque se remplit de points de tailles variées, placés sans tenir compte de la figure. Aucun contour ne peut donc la trahir.</p></li>
+      <li><canvas role="img" aria-label="Les points de la figure, un cœur, en noir"></canvas><h3>2. La figure</h3><p>On repère les points qui tombent dans un chiffre ou une forme, ici un cœur.</p></li>
+      <li><canvas role="img" aria-label="Le cœur et le fond, en deux couleurs unies"></canvas><h3>3. Les couleurs</h3><p>La figure et le fond reçoivent deux couleurs qui ne diffèrent que pour un seul type de cône de l’œil : rouge, vert ou bleu.</p></li>
+      <li><canvas role="img" aria-label="La planche finie, aux points plus ou moins clairs"></canvas><h3>4. La luminosité</h3><p>Chaque point est éclairci ou assombri au hasard, pour qu’on ne devine pas la figure au clair ou au foncé. La planche est prête.</p></li>
+      <li><canvas role="img" aria-label="La même planche simulée pour un deutéranope : le cœur disparaît"></canvas><h3>Vue sans cônes verts</h3><p>La même planche, simulée pour un deutéranope : le cœur se fond dans le disque.</p></li>
+    </ol>
+  </div></section>
+  <section class="band grey"><div class="in stackv">
+    <h2>Le protocole des 44 planches</h2>
+    <p>Chaque famille de planches répond à une question différente. Leur ordre est tiré au hasard, après une première planche facile.</p>
+    <ul class="kinds">
+      <li><canvas role="img" aria-label="Planche de contrôle, très lisible"></canvas><div><h3>4 planches de contrôle</h3><p>Deux sont lisibles par tous, deux sont vides. Elles vérifient que l’écran convient et qu’on ne répond pas au hasard.</p></div></li>
+      <li><canvas role="img" aria-label="Planche à transformation"></canvas><div><h3>6 planches à transformation</h3><p>Par exemple, une vision normale lit un 8. Avec une déficience rouge-vert, on en perd une partie et on lit un 3.</p></div></li>
+      <li><canvas role="img" aria-label="Planche à disparition"></canvas><div><h3>6 planches à disparition</h3><p>La figure devient difficile ou impossible à voir avec une déficience rouge-vert.</p></div></li>
+      <li><canvas role="img" aria-label="Planche de classement, à deux chiffres"></canvas><div><h3>4 planches de classement</h3><p>Deux figures côte à côte, chacune réglée sur un cône. Celle qui manque aide à distinguer protan et deutan.</p></div></li>
+      <li><canvas role="img" aria-label="Planche de mesure, au contraste moyen"></canvas><div><h3>24 planches de mesure</h3><p>Huit niveaux de contraste pour chacun des trois cônes, du plus marqué à environ 5 % de ce contraste. Elles donnent le degré.</p></div></li>
+    </ul>
+    <p>Les contrastes sont espacés régulièrement, chaque niveau valant environ les deux tiers du précédent. Les plus pâles sont proches de la limite d’une vision normale : en manquer quelques-unes est courant.</p>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>Comment le résultat est calculé</h2>
+      <p>Les planches vont du contraste fort au contraste très pâle, pour chacun des trois types de cônes. Vos réponses sont comparées à plus de 300 profils de vision, du plus normal au plus atteint.</p>
+      <p>Si un doute reste, le test ajoute des planches réglées près de votre seuil. Il affiche ensuite le type le plus probable et un degré, avec sa marge d’incertitude.</p>
+      <p>Le test complet se termine par des pastilles à ranger par teinte, sur le principe du Farnsworth D-15.</p></div>
+    <div class="stackv"><h2>Ce que le test ne fait pas</h2>
+      <p>Il ne pose pas de diagnostic. Il a été réglé sur des observateurs simulés à partir d’études publiées, puis essayé par quelques daltoniens, mais il n’a pas été validé médicalement. Pour une certitude, consultez un ophtalmologiste.</p>
+      <p>Ce ne sont pas les planches originales du docteur Shinobu Ishihara, publiées en 1917. Le site en reprend le principe.</p>
+      <p>Vos réponses, vos pseudos et vos photos restent dans votre navigateur.</p></div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>Les études utilisées</h2>
+    <p>Les couleurs, les seuils et les calculs s’appuient sur des travaux publiés.</p>
+    <ul>
+      <li>Simulation du daltonisme : Brettel, Viénot et Mollon (1997), Viénot, Brettel et Mollon (1999)</li>
+      <li>Seuils d’une vision normale selon l’âge : <a href="https://doi.org/10.1364/JOSAA.31.00A375">Paramei et Oakley (2014)</a></li>
+      <li>Rangement des pastilles : Vingrys et King-Smith (1988)</li>
+      <li>Planches inversées : <a href="https://pubmed.ncbi.nlm.nih.gov/1354367/">Morgan, Adam et Mollon (1992)</a></li>
+    </ul>
+    <p><a class="btn" href="index.html#test">Commencer le test</a></p>
+  </div></section>
+</main>
+<script src="vision.js"></script>
+<script>
+const plate = gamePlate(rng(12), 'd', 15, [{ digit: 'e' }]), flat = [plate.B, plate.parts[0].F].map(c => c.map(x => x * .8 / Math.max(...mul(TO_RGB, c))));
+const steps = [
+  [{ dots: paint(plate).map(([x, y, r, l]) => [x, y, r, l, 0]) }, 'x'], [plate, 'x'],
+  [{ dots: paint(plate).map(([x, y, r, , fig]) => [x, y, r, flat[fig], fig]) }, 'n'], [plate, 'n'], [plate, 'd']
+];
+const list = build(5), one = test => list.find(test);
+const kinds = [one(p => p.kind === 'demo'), one(p => p.kind === 'trans' && p.alt === '3' && p.answer === '8'), one(p => p.kind === 'vanish'), one(p => p.kind === 'class'), one(p => p.kind === 'axis' && p.ax === 't' && p.level === 2)];
+const all = () => {
+  document.querySelectorAll('.steps canvas').forEach((cv, i) => draw(cv, ...steps[i]));
+  document.querySelectorAll('.kinds canvas').forEach((cv, i) => draw(cv, kinds[i]));
+};
+all(); addEventListener('resize', all);
+</script>
+</body>
+</html>
