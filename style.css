@@ -246,13 +246,12 @@ main:has(> .langs) { position: relative; }
 @media (prefers-reduced-motion: reduce) { #yNext.busy svg { animation: none; } }
 .panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); }
 
-/* Pages à lire : les types de daltonisme, comment voit un daltonien */
+/* Page à lire : les types de daltonisme */
 a.btn { text-decoration: none; }
-.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 40px; }
-.learn a { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; text-decoration: none; border-radius: 24px; }
+.learn { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; text-decoration: none; }
 .learn img { width: 100%; height: auto; border-radius: 50%; }
-.learn strong { display: block; font-size: 22px; line-height: 1.2; }
-.learn a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.learn strong { display: block; }
+.learn:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .play .small { color: inherit; }
 .play table { border-collapse: collapse; width: 100%; }
 .play caption { text-align: left; font-size: 18px; font-weight: 700; padding-bottom: 10px; }
@@ -260,33 +259,15 @@ a.btn { text-decoration: none; }
 .play thead th { border: 0; padding-top: 0; font-size: 14px; }
 .play th small { display: block; font-size: 14px; font-weight: 500; }
 .play tr > :last-child { padding-right: 0; }
-.level { align-items: center; }
-.two :is(h3, .h3) { text-wrap: balance; }
 li [lang=ja] { white-space: nowrap; }
 .families { display: grid; gap: clamp(40px, 6vw, 80px); }
 .families > [id] { scroll-margin-top: 24px; }
-.scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 24px; }
-.scenes .stackv { gap: 10px; }
-.scenes .viewer { aspect-ratio: 1; }
 .pairs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.pairs.large { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; font-size: 14px; line-height: 1.3; }
 .pairs i { aspect-ratio: 1; border-radius: 50%; background: linear-gradient(90deg, var(--a) 50%, var(--b, var(--a)) 50%); }
 .pairs span { grid-column: 1 / -1; }
-.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
-.shots.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shots figure { margin: 0; }
-.shots img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.shots figcaption { font-weight: 700; padding-top: 6px; }
-.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (min-width: 761px) {
-  .top { padding-top: 60px; }                                                 /* sous le menu des langues */
-  .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .pairs:not(.large) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scenes .tag { font-size: 12px; padding: 3px 10px; }
-}
+@media (min-width: 761px) { .top { padding-top: 60px; } }                        /* sous le menu des langues */
+@media (min-width: 761px) and (max-width: 1000px) { .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* À propos */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 24px; }
@@ -296,7 +277,6 @@ li [lang=ja] { white-space: nowrap; }
 
 @media (max-width: 1000px) {
   .caps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .play tbody :is(th, td) { font-size: 15px; }
   .play th small { font-size: 13px; }
 }
@@ -330,17 +310,13 @@ li [lang=ja] { white-space: nowrap; }
   .stars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pick button { height: 72px; }
   .viewer .grip { width: 40px; height: 40px; }
-  .pairs.large { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .shots, .shots.six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
-  .six > :is(:first-child, :last-child) { grid-column: 1 / -1; }
   /* Une seule ligne, à faire défiler du doigt : l'image et son bouton restent au premier écran. */
   #yScenes { position: relative; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -6px calc(-1 * max(5vw, 16px)); padding: 6px 44px 6px max(5vw, 16px); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000); }
   #yScenes > * { flex: none; padding: 6px 14px; }
 }
 @media (max-width: 480px) {
   .caps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  .four { grid-template-columns: minmax(0, 1fr); }
-  .pairs, .pairs.large { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .name.old { grid-template-columns: 56px minmax(0, 1fr); }
   .name.old select { grid-column: 2; }
 }

@@ -21,18 +21,17 @@ SITE = 'https://colorblindplay.com/'                 # adresse principale ; CNAM
 REFERENCE = 'fr'
 AILLEURS = 'en'                                      # langue proposée à ceux qui n'en ont aucune de la liste
 LANGUES = {
-    'en': dict(nom='English', dossier='', region='en_US', apropos='about.html', types='types-of-color-blindness.html', voir='what-do-color-blind-people-see.html'),
-    'fr': dict(nom='Français', dossier='fr/', region='fr_FR', apropos='a-propos.html', types='types-de-daltonisme.html', voir='comment-voit-un-daltonien.html'),
-    'de': dict(nom='Deutsch', dossier='de/', region='de_DE', apropos='ueber.html', types='arten-der-farbenblindheit.html', voir='wie-sehen-farbenblinde.html'),
-    'es': dict(nom='Español', dossier='es/', region='es_ES', apropos='acerca-de.html', types='tipos-de-daltonismo.html', voir='como-ve-un-daltonico.html'),
-    'it': dict(nom='Italiano', dossier='it/', region='it_IT', apropos='info.html', types='tipi-di-daltonismo.html', voir='come-vede-un-daltonico.html'),
-    'ja': dict(nom='日本語', dossier='ja/', region='ja_JP', apropos='about.html', types='types-of-color-blindness.html', voir='what-do-color-blind-people-see.html'),
+    'en': dict(nom='English', dossier='', region='en_US', apropos='about.html', types='types-of-color-blindness.html'),
+    'fr': dict(nom='Français', dossier='fr/', region='fr_FR', apropos='a-propos.html', types='types-de-daltonisme.html'),
+    'de': dict(nom='Deutsch', dossier='de/', region='de_DE', apropos='ueber.html', types='arten-der-farbenblindheit.html'),
+    'es': dict(nom='Español', dossier='es/', region='es_ES', apropos='acerca-de.html', types='tipos-de-daltonismo.html'),
+    'it': dict(nom='Italiano', dossier='it/', region='it_IT', apropos='info.html', types='tipi-di-daltonismo.html'),
+    'ja': dict(nom='日本語', dossier='ja/', region='ja_JP', apropos='about.html', types='types-of-color-blindness.html'),
 }
 # Modèle : (nom de la page dans LANGUES, image de partage ; à défaut, apercu.jpg du dossier de la langue).
 MODELES = {
     'index.html': (None, None),
     'types.html': ('types', 'images/share-types-of-color-blindness.jpg'),
-    'voir.html': ('voir', 'images/share-what-color-blind-people-see.jpg'),
     'a-propos.html': ('apropos', None),
 }
 BANDES = '<path fill="{}" d="M0 0h{l}v{h}H0z"/><path fill="{}" d="M{x} {y}h{l}v{h}H{x}z"/><path fill="{}" d="M{x2} {y2}h{l}v{h}H{x2}z"/>'

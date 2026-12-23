@@ -1,12 +1,2 @@
-Images des pages « Les types de daltonisme » et « Comment voit un daltonien », toutes libres de droits.
+Images de la page « Les types de daltonisme », tirées de la photo 6 (libre de droits, voir photos/SOURCES.txt).
 Les versions daltoniennes sont calculées avec vision.js, le même calcul que le simulateur.
-Titres, auteurs, licences et pages d’origine : photos/SOURCES.txt, au numéro indiqué.
-
-peppers-… : photo 4
-umbrellas-…, card-types, share-types-of-color-blindness : photo 6
-traffic-light-… : photo 12, recadrée
-strawberries-… : photo 18
-frog-…, card-vision : photo 28
-wildflowers-… : photo 33, recadrée
-poppies-monet-… : œuvre 36, recadrée
-share-what-color-blind-people-see : photo 4
