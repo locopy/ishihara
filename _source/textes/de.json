@@ -4,7 +4,7 @@
     "page.description": "44 Farbtafeln, um eine Farbenblindheit, ihren Typ und ihren Grad zu erkennen. Dazu Farbspiele, allein oder zu mehreren. Ohne Konto, und deine Ergebnisse bleiben auf deinem Gerät.",
     "share.title": "Kostenloser Farbenblind-Test",
     "share.text": "Siehst du die versteckte Zahl? 44 Tafeln, um eine Farbenblindheit zu erkennen, und Farbspiele für mehrere.",
-    "home.title": "Gratis Farbenblind-Test",
+    "home.title": "Kostenloser Farbenblind-Test",
     "home.lead": "44 Tafeln nach Ishihara-Art, um eine Farbenblindheit, ihren Typ und ihren Grad zu erkennen. Dazu vier Spiele, allein oder zu mehreren.",
     "start.new": "Test starten",
     "about": "Über die Seite",
@@ -18,7 +18,7 @@
     "rafale.name": "Schnellfeuer",
     "rafale.card": "Allein gegen den Rekord: Minispiele und drei Leben.",
     "eyes.name": "Mit anderen Augen",
-    "eyes.card": "Deine Fotos, wie Farbenblinde sie sehen.",
+    "eyes.card": "Die Welt, wie Farbenblinde sie sehen.",
     "ready.title": "Bevor du anfängst",
     "ready.filter": "Schalte Night Shift, True Tone, f.lux und jeden Blaulichtfilter aus.",
     "ready.light": "Stelle den Bildschirm heller und vermeide Spiegelungen.",
@@ -34,7 +34,7 @@
     "set.shapes": "Formen",
     "set.note": "Formen (Herz, Haus, Fisch …) eignen sich für Kinder, die noch keine Zahlen lesen können.",
     "age.label": "Dein Alter",
-    "age.0": "Unter 70 Jahre",
+    "age.0": "Unter 70 Jahren",
     "age.70": "70 bis 79 Jahre",
     "age.80": "80 Jahre oder älter",
     "age.note": "Mit dem Alter lassen sich Blautöne schlechter unterscheiden. Das ist keine Farbenblindheit. Ab 70 Jahren berücksichtigt der Test das.",
@@ -141,8 +141,10 @@
     "eyes.choice": "Bild auswählen",
     "eyes.normal": "Normales Farbensehen",
     "eyes.cut": "Position der Trennlinie",
+    "eyes.next": "Anderes Bild",
     "eyes.type": "Art der Farbenblindheit",
     "eyes.degree": "Grad: <span id=\"yOut\"></span>",
+    "eyes.credit": "Lizenzfreie Bilder: StockSnap, Wikimedia Commons und Art Institute of Chicago.",
     "eyes.note": "Dein Foto wird nirgendwohin gesendet: Alles wird auf deinem Gerät berechnet. Die Simulation ist eine Annäherung (Modelle von Brettel, Viénot und Mollon, 1997 und 1999). Sie zeigt, welche Farben verwechselt werden, nicht was die Person empfindet."
   },
 
@@ -180,7 +182,7 @@
     "kinds.2": "6 Verwandlungstafeln",
     "kinds.text2": "Mit normalem Farbensehen liest man zum Beispiel eine 8. Mit Rot-Grün-Schwäche fehlt ein Teil davon, und man liest eine 3.",
     "kinds.aria3": "Tafel mit verschwindender Figur",
-    "kinds.3": "6 Verschwindetafeln",
+    "kinds.3": "6 Tafeln mit verschwindender Figur",
     "kinds.text3": "Mit Rot-Grün-Schwäche ist die Figur nur schwer oder gar nicht zu sehen.",
     "kinds.aria4": "Unterscheidungstafel mit zwei Ziffern",
     "kinds.4": "4 Unterscheidungstafeln",
@@ -338,7 +340,7 @@
       ]
     },
     "text.bad": "{n} von 4 Kontrolltafeln wurden falsch beantwortet: Typ und Grad wären nicht zuverlässig.",
-    "text.settled": "Rot-Grün-Schwäche mit {p} laut den Tafeln, die zwischen Protan und Deutan schwanken. Die Anordnung der Plättchen spricht für {type}.",
+    "text.settled": "Rot-Grün-Schwäche mit {p} Wahrscheinlichkeit laut den Tafeln, die zwischen Protan und Deutan schwanken. Die Anordnung der Plättchen spricht für {type}.",
     "text.unsure": "Nur eine Tendenz von {p}: Du liegst nahe an der Grenze. Wiederhole den Test zur Bestätigung.",
     "text.sure": "Geschätzte Wahrscheinlichkeit laut den Tafeln: {p}.",
     "text.oneBad": "Eine Kontrolltafel wurde falsch beantwortet: Das Ergebnis sollte bestätigt werden.",
@@ -415,7 +417,7 @@
       "seer": "Hellsicht",
       "perfect": "Fehlerfrei",
       "riddle": "Rätsel",
-      "steady": "Ruhe selbst",
+      "steady": "Die Ruhe selbst",
       "blue": "Blau-Talent",
       "red": "Rot-Talent",
       "metronome": "Metronom"
@@ -492,7 +494,7 @@
       "prairie": {
         "name": "Wiese",
         "p": "Der Mohn wird zu dunklen Flecken: Für ein Protan-Auge verliert Rot einen großen Teil seiner Helligkeit.",
-        "d": "Der Mohn verschwindet fast im Gras, und der rote Baum fügt sich unter die grünen.",
+        "d": "Der Mohn verschwindet fast im Gras, und der rote Baum fällt zwischen den grünen kaum noch auf.",
         "t": "Das Gras wird grau, und die gelben Blumen werden rosa. Himmel und Mohn ändern sich kaum."
       },
       "metro": {
@@ -512,7 +514,11 @@
       }
     },
     "fruits": ["Tomaten", "Orangen", "Limetten", "Äpfel", "Pflaumen", "Heidelbeeren"],
-    "eyes.choose": "Foto auswählen",
+    "eyes.choose": "Eigenes Foto",
+    "eyes.random": "Zufallsbild",
+    "eyes.aPhoto": "ein Foto",
+    "eyes.artwork": "Kunstwerk von {name}.",
+    "eyes.photoNoteT": "Achte darauf, was sich ändert: Blau, Grün und Gelb sind bei einer Blau-Gelb-Schwäche am stärksten betroffen.",
     "eyes.of": "Mit den Augen von {name}",
     "eyes.mine": "Was du siehst",
     "eyes.yourPhoto": "dein Foto",

@@ -12,10 +12,11 @@ const low = t => LANG === 'de' ? t : t[0].toLocaleLowerCase(LANG) + t.slice(1); 
 const shape = (c, form = 'name') => T.shapes[c][form] ?? T.shapes[c].the;
 const titleOf = v => T.titles[v.key][v.lvl] ?? T.titles[v.key];                // « Deutéranomalie probable, légère »
 const pct = x => tr('percent', { n: Math.round(x * 100) });
+const odds = x => pct(Math.min(x, .99));                                       // une probabilité n'atteint jamais 100 %
 const sure = x => x > .99 ? T.over99 : pct(x);
 const num = (x, n = 2) => x.toFixed(n).replace('.', T.decimal);
 const listed = a => new Intl.ListFormat(LANG).format(a);
-const blank = LANG === 'ja' ? '' : ' ';                                         // entre deux phrases
+const blank = LANG === 'ja' ? '' : ' ', comma = LANG === 'ja' ? '、' : ', ';        // entre deux phrases, entre deux mots
 const icon = (c, cls = 'ic') => `<svg class="${cls}" viewBox="-108 -108 216 216" aria-hidden="true"><path d="${SHAPES[c].path}"/></svg>`;
 const token = c => isShape(c) ? icon(c) : c;                                   // chiffre ou dessin de la forme
 const say = s => isShape(s[0]) ? [...s].map(c => shape(c)).join(' + ') : s;   // la même chose en toutes lettres
@@ -75,7 +76,7 @@ const save = () => { if (inDuel) write(DKEY, duel); else { solo = st; write(KEY,
 const load = state => { st = state; if (!st.v && st.answers.length < BASE) st.v = 2; plates = replay(st); };
 const phase = () => st.answers.length < plates.length ? 'test' : st.v && !st.quick && !st.caps?.done ? 'sort' : 'result';
 const score = () => st.answers.slice(0, plates.base).filter((a, j) => outcome(plates[j], a)).length;
-const probs = pr => Object.keys(NAMES).map(k => `<div class="prob"><span>${NAMES[k]}</span><div class="bar"><i style="width:${(pr[k] * 100).toFixed(1)}%"></i></div><b>${pct(pr[k])}</b></div>`).join('');
+const probs = pr => Object.keys(NAMES).map(k => `<div class="prob"><span>${NAMES[k]}</span><div class="bar"><i style="width:${(pr[k] * 100).toFixed(1)}%"></i></div><b>${odds(pr[k])}</b></div>`).join('');
 
 /* ---------- Accueil ---------- */
 const HERO = [['4', '4'], ['e'], ['8'], ['h'], ['g'], ['2', '6'], ['d']].map((f, i) => deco(4244, '#e3b34d', '#2b3a67', f.map(digit => ({ digit }))));
@@ -294,7 +295,7 @@ function showSort(v) {
   const why = v.key === 'bad' ? 'bad' : c.type === 'ok' ? (v.key === 'n' ? 'okNormal' : !v.deg ? 'okGeneral' : v.deg.mean < .65 ? 'okMild' : 'okStrong') : c.type === 'mix' ? 'mix' : v.settled ? 'settled' : c.type === v.key ? 'agree' : 'disagree';
   $('sText').innerHTML = [T.capsWhy[why], tr('caps.index', { c: num(c.C), limit: num(1.78), s: num(c.S) }), T['caps.map']].map(t => `<p>${t}</p>`).join('');
   const seq = [0, ...st.caps.order], P = i => [CAPS[i][0] - 3, -CAPS[i][1] - 3];
-  $('sMap').setAttribute('aria-label', tr('caps.aria', { title: $('sTitle').textContent, list: st.caps.order.join(', ') }));
+  $('sMap').setAttribute('aria-label', tr('caps.aria', { title: $('sTitle').textContent, list: st.caps.order.join(comma) }));
   $('sMap').innerHTML = [['p', 8.8], ['d', -7.4], ['t', -82.8]].map(([k, g]) => {
     const a = g * Math.PI / 180, x = Math.cos(a), y = -Math.sin(a), R = k === 't' ? 46 : 42;
     return `<line x1="${-x * R}" y1="${-y * R}" x2="${x * R}" y2="${y * R}" stroke="#595959" stroke-width=".35" stroke-dasharray="1.4 1.4"/><text x="${x * (R + 1.5)}" y="${y * (R + 1.5) + (k === 't' ? 3.4 : 1.2)}" text-anchor="${k === 't' ? 'middle' : 'start'}" fill="#161616">${T.axisLabel[k]}</text>`;
@@ -319,7 +320,7 @@ on('seeEyes', () => lookAs(last, last.player?.name || ''));
 on('copy', () => {
   const v = last;
   copyText('copy', [tr('copy.title', { x: $('vTitle').textContent }), $('vText').textContent, v.deg ? tr('copy.degree', { p: pct(v.deg.mean), lo: pct(v.deg.lo), hi: pct(v.deg.hi) }) : '', tr('copy.score', { x: $('rScore').textContent }),
-  v.caps ? tr('copy.caps', { title: $('sTitle').textContent, x: num(v.caps.C) }) : '', v.key === 'bad' ? '' : Object.keys(NAMES).map(k => tr('pair', { a: NAMES[k], b: pct(v.prob[k]) })).join('\n'), T['copy.note']].filter(Boolean).join('\n'));
+  v.caps ? tr('copy.caps', { title: $('sTitle').textContent, x: num(v.caps.C) }) : '', v.key === 'bad' ? '' : Object.keys(NAMES).map(k => tr('pair', { a: NAMES[k], b: odds(v.prob[k]) })).join('\n'), T['copy.note']].filter(Boolean).join('\n'));
 });
 
 /* ---------- Duel : réglages ---------- */
@@ -467,7 +468,7 @@ on('xDal', e => {
 on('toVersus', () => versus());
 on('xNew', () => openSetup(DEF()));
 on('xAgain', () => startDuel(again()));
-on('xCopy', () => copyText('xCopy', [$('xTitle').textContent, ...[...$('xSub').children].map(p => p.textContent), '', ...lastX.dal.map(x => tr('copy.player', { name: x.name, star: lastX.stars.get(x).title, x: titleOf(x.v) }) + (x.hit ? tr('copy.playerDegree', { p: pct(x.mean) }) : '') + `, ${x.score}/${x.base}` + (x.fine ? tr('copy.playerFine', { x: num(x.fine.tau) }) : '')), '', T['copy.game']].join('\n')));
+on('xCopy', () => copyText('xCopy', [$('xTitle').textContent, ...[...$('xSub').children].map(p => p.textContent), '', ...lastX.dal.map(x => tr('copy.player', { name: x.name, star: lastX.stars.get(x).title, x: titleOf(x.v) }) + (x.hit ? tr('copy.playerDegree', { p: pct(x.mean) }) : '') + comma + `${x.score}/${x.base}` + (x.fine ? tr('copy.playerFine', { x: num(x.fine.tau) }) : '')), '', T['copy.game']].join('\n')));
 
 /* ---------- Démarrage ---------- */
 let rz = 0, wide = innerWidth;

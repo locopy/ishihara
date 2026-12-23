@@ -2,8 +2,8 @@
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(polices/zen-maru-gothic-500.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(polices/zen-maru-gothic-700.woff2) format("woff2"); }
 /* Japonais : seulement les caractères du site, téléchargés par les seules pages japonaises. */
-@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 500; font-display: swap; src: url(polices/zen-maru-gothic-ja-500.woff2) format("woff2"); }
-@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 700; font-display: swap; src: url(polices/zen-maru-gothic-ja-700.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 500; font-display: swap; src: url(polices/zen-maru-gothic-ja-500.woff2) format("woff2"); unicode-range: U+394, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: "Zen Maru Gothic JA"; font-weight: 700; font-display: swap; src: url(polices/zen-maru-gothic-ja-700.woff2) format("woff2"); unicode-range: U+394, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
 
 /* Palette fixe dans les deux thèmes. Le test se passe sur fond blanc neutre : un fond coloré ou sombre fausserait la lecture.
    Orange, bleu et jaune, réservés aux jeux, restent distincts pour tous les types de daltonisme. */
@@ -13,8 +13,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 500 16px/1.55 "Zen 
 [hidden] { display: none !important; }
 h1, h2, h3, p, ul, fieldset { margin: 0; }
 h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.08; text-wrap: balance; }
-h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; text-wrap: balance; }
-h3 { font-size: 18px; }
+h2, .h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; text-wrap: balance; }
+h3, .h3 { font-size: 18px; line-height: 1.55; }
 h1:focus { outline: 0; }
 :lang(ja) body { font-family: "Zen Maru Gothic", "Zen Maru Gothic JA", "Hiragino Maru Gothic ProN", system-ui, sans-serif; word-break: auto-phrase; line-break: strict; }
 :lang(de) :is(h1, h2, h3, strong, button) { hyphens: auto; }
@@ -92,7 +92,7 @@ main:has(> .langs) { position: relative; }
 
 /* Avant de commencer */
 #ready ul { padding-left: 1.2em; display: grid; gap: 6px; }
-.ramp { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 12px; overflow: hidden; }
+.ramp { display: grid; grid-template-columns: repeat(8, 1fr); border: 1px solid #b0b0b0; border-radius: 12px; overflow: hidden; }
 .ramp i { height: 46px; }
 
 /* Test */
@@ -187,7 +187,7 @@ main:has(> .langs) { position: relative; }
 .hud button { background: transparent; }
 .lives .ic { width: 26px; height: 26px; margin-right: 4px; }
 .lives .off { fill: none; stroke: var(--ink); stroke-width: 12; }
-.arena h2 { text-align: center; font-size: clamp(24px, 4.4vw, 38px); }
+.arena h1 { text-align: center; font-size: clamp(24px, 4.4vw, 38px); }
 .arena .bar { width: min(100%, 720px); background: #0002; height: 12px; }
 .board { position: relative; width: min(100%, 100dvh - 290px, 620px); aspect-ratio: 1; background: #fff; border-radius: 50%; padding: 4%; display: grid; place-items: center; }
 .board.flat { border-radius: 24px; background: #777; padding: 14px; }
@@ -203,6 +203,7 @@ main:has(> .langs) { position: relative; }
 .good { box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--ink); z-index: 1; }
 
 /* Face-à-face */
+#kA, #kB { white-space: nowrap; }
 .ring { height: 100dvh; min-height: 460px; display: grid; grid-template-columns: minmax(0, 1fr) min(44vw, 76dvh) minmax(0, 1fr); align-items: center; background: linear-gradient(90deg, var(--hot) 50%, var(--cool) 50%); user-select: none; -webkit-user-select: none; touch-action: none; overflow: hidden; }
 .side { display: grid; gap: 14px; justify-items: center; padding: 16px; }
 .side .who { display: grid; gap: 8px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
@@ -227,7 +228,7 @@ main:has(> .langs) { position: relative; }
 :is(.win, #rafaleEnd) > div { position: relative; z-index: 1; }
 
 /* Dans ses yeux */
-.viewer { position: relative; width: 100%; margin: 0 auto; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; background: var(--soft); --cut: 50%; }
+.viewer { position: relative; width: 100%; max-width: 96vh; margin: 0 auto; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; background: var(--soft); --cut: 50%; }
 .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
 #eB { clip-path: inset(0 0 0 var(--cut)); }
 .viewer::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
@@ -237,6 +238,11 @@ main:has(> .langs) { position: relative; }
 .tag { position: absolute; top: 12px; background: var(--ink); color: #fff; border-radius: 99px; padding: 4px 14px; font-size: 14px; font-weight: 700; pointer-events: none; max-width: 46%; }
 .tag.l { left: 12px; }
 .tag.r { right: 12px; }
+#yNext { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 12px; font-weight: 700; }
+#yNext svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#yNext.busy svg { animation: turn .8s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { #yNext.busy svg { animation: none; } }
 .panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); }
 
 /* À propos */
@@ -279,6 +285,9 @@ a.btn { text-decoration: none; }
   .stars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pick button { height: 72px; }
   .viewer .grip { width: 40px; height: 40px; }
+  /* Une seule ligne, à faire défiler du doigt : l'image et son bouton restent au premier écran. */
+  #yScenes { position: relative; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -6px calc(-1 * max(5vw, 16px)); padding: 6px 44px 6px max(5vw, 16px); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000); }
+  #yScenes > * { flex: none; padding: 6px 14px; }
 }
 @media (max-width: 480px) {
   .caps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
@@ -306,8 +315,8 @@ a.btn { text-decoration: none; }
 @media (orientation: landscape) and (max-height: 500px) {
   .arena { grid-template: auto auto auto minmax(0, 1fr) / auto minmax(0, 1fr); column-gap: 28px; padding: 10px 16px; }
   .board { grid-column: 1; grid-row: 1 / 5; width: min(50vw, 100dvh - 20px); }
-  .hud, .arena h2, .arena .bar, .pick { grid-column: 2; }
-  .arena h2 { font-size: 24px; }
+  .hud, .arena h1, .arena .bar, .pick { grid-column: 2; }
+  .arena h1 { font-size: 24px; }
   .ring { min-height: 0; grid-template-columns: minmax(0, 1fr) min(40vw, 100dvh - 84px) minmax(0, 1fr); }
   .side { gap: 6px; padding: 8px 12px; }
   .side .who { font-size: 17px; gap: 4px; }

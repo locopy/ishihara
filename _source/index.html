@@ -16,7 +16,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e3b34d'%3E%3Ccircle cx='16' cy='4' r='3.4'/%3E%3Ccircle cx='25' cy='8' r='3.4'/%3E%3Ccircle cx='28' cy='17' r='3.4'/%3E%3Ccircle cx='24' cy='25' r='3.4'/%3E%3Ccircle cx='16' cy='28' r='3.4'/%3E%3Ccircle cx='7.500' cy='25' r='3.4'/%3E%3Ccircle cx='4' cy='17' r='3.4'/%3E%3Ccircle cx='7' cy='8' r='3.4'/%3E%3C/g%3E%3Cg fill='%232b3a67'%3E%3Ccircle cx='12' cy='13' r='3.300'/%3E%3Ccircle cx='20' cy='13' r='3.300'/%3E%3Ccircle cx='16' cy='20' r='3.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="{{@fichier:favicon.ico}}" sizes="48x48">
+<link rel="icon" href="{{@fichier:icone.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{@fichier:icone-180.png}}">
 <link rel="stylesheet" href="{{@fichier:style.css}}">
 </head>
 <body>
@@ -54,7 +56,7 @@
       <li>{{ready.glasses}}</li>
       <li>{{ready.distance}}</li>
     </ul>
-    <h3>{{ready.screen}}</h3>
+    <h2 class="h3">{{ready.screen}}</h2>
     <div class="stackv tight"><div class="ramp" id="rampDark" role="img" aria-label="{{ready.dark}}"></div><div class="ramp" id="rampLight" role="img" aria-label="{{ready.pale}}"></div></div>
     <p class="small">{{ready.ramps}}</p>
   </div>
@@ -84,7 +86,7 @@
   <div class="in duoTest">
     <div id="plateBox"><canvas id="plate" role="img"></canvas><div id="cover" hidden>{{test.cover}}</div></div>
     <div class="stackv">
-      <h2 id="ask"></h2>
+      <h1 id="ask" class="h2"></h1>
       <div id="entry" aria-live="polite"></div>
       <div id="pad"></div>
       <button class="go wide" id="ok">{{test.ok}}</button>
@@ -99,7 +101,7 @@
 <main id="sort" class="band" hidden><div class="in stackv">
   <h1 style="font-size:clamp(28px,4vw,40px)">{{caps.title}}</h1>
   <p>{{caps.how}}</p>
-  <div class="tray"><h3>{{caps.yours}}</h3><div id="slots" class="caps"></div><h3>{{caps.pool}}</h3><div id="pool" class="caps"></div></div>
+  <div class="tray"><h2 class="h3">{{caps.yours}}</h2><div id="slots" class="caps"></div><h2 class="h3">{{caps.pool}}</h2><div id="pool" class="caps"></div></div>
   <div class="row"><button class="go" id="sortOk">{{sort.see}}</button><button id="sortClear">{{caps.clear}}</button><button id="sortSkip">{{caps.skip}}</button><button id="sortQuit">{{quit}}</button><span id="sortLeft" class="small" aria-live="polite"></span></div>
 </div></main>
 
@@ -107,7 +109,7 @@
   <div class="row split" style="margin-bottom:8px"><strong id="fCount"></strong><button id="fQuit" class="slim">{{quit}}</button></div>
   <div class="bar" style="margin-bottom:20px"><i id="fProg"></i></div>
   <div class="duoTest"><div id="tiles"></div>
-    <div class="stackv"><h2>{{fine.which}}</h2><p>{{fine.how}}</p>
+    <div class="stackv"><h1 class="h2">{{fine.which}}</h1><p>{{fine.how}}</p>
       <div><div class="bar"><i id="fTime"></i></div><p class="small" id="fLeft"></p></div>
       <button class="wide" id="fNone">{{fine.none}}</button>
       <p class="small byKeys">{{fine.keys}}</p></div></div>
@@ -145,7 +147,7 @@
     <div id="fineOut"></div>
     <div class="row"><button class="go" id="fineGo"></button></div>
   </div></section>
-  <section id="review" class="band grey"><div class="in stackv">
+  <section class="band grey"><div class="in stackv">
     <h2>{{result.plates}}</h2>
     <div class="row chips" id="sims" role="group" aria-label="{{result.sims}}"></div>
     <p class="small" id="simNote"></p>
@@ -242,7 +244,7 @@
 
 <main id="rafalePlay" class="arena sun" hidden>
   <div class="hud"><span id="rLives" class="lives" role="img"></span><strong id="rPts" class="score"></strong><span class="row"><button id="rQuit" class="slim">{{quit}}</button></span></div>
-  <h2 id="rAsk" aria-live="polite"></h2>
+  <h1 id="rAsk" aria-live="polite"></h1>
   <div class="bar"><i id="rTime"></i></div>
   <div id="rBoard" class="board"></div>
   <div id="rPick" class="pick"></div>
@@ -301,13 +303,15 @@
   <h1 id="yTitle" tabindex="-1">{{eyes.name}}</h1>
   <p class="lead">{{eyes.how}}</p>
   <div class="row chips" id="yScenes" role="group" aria-label="{{eyes.choice}}"></div>
-  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">{{eyes.normal}}</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="{{eyes.cut}}"></div>
+  <div class="viewer" id="viewer"><canvas id="eA" role="img"></canvas><canvas id="eB" role="img"></canvas><span class="tag l">{{eyes.normal}}</span><span class="tag r" id="yTag"></span><span class="grip" aria-hidden="true">↔</span><input type="range" id="yCut" min="0" max="100" value="50" aria-label="{{eyes.cut}}">
+    <button id="yNext" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3v5.5h-5.5"/></svg>{{eyes.next}}</button></div>
   <p id="yNote"></p>
   <div class="panel">
     <div class="stackv tight"><strong>{{eyes.type}}</strong><div class="row chips" id="yTypes" role="group" aria-label="{{eyes.type}}"></div></div>
     <label class="stackv tight" for="yDeg"><strong>{{eyes.degree}}</strong><input type="range" id="yDeg" min="0" max="100" step="5"></label>
   </div>
   <p class="small">{{eyes.note}}</p>
+  <p class="small">{{eyes.credit}}</p>
   <div class="row"><button id="yBack">{{back}}</button></div>
 </div></main>
 

@@ -295,13 +295,13 @@ function endMatch() {
 }
 
 /* ---------- Dans ses yeux ----------
-   Des scènes dessinées par le code, ou une photo de l'utilisateur, qui ne quitte pas la page. */
-const W = 900, H = 600;
+   Une image au hasard, une scène dessinée par le code, ou une photo de l'utilisateur, qui ne quitte pas la page. */
+const W = 900, H = 600, ROUND = '"Zen Maru Gothic", "Zen Maru Gothic JA"';
 const blob = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 const box = (g, x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
 /* Texte centré ; sur : couleur de l'étiquette dessinée dessous, élargie si le mot est long. */
 const label = (g, text, x, y, size, c, sur) => {
-  g.font = `700 ${size}px "Zen Maru Gothic", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `700 ${size}px ${ROUND}, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   if (sur) { const w = Math.max(170, g.measureText(text).width + 24); box(g, x - w / 2, y - 22, w, 42, 10, sur); }
   g.fillStyle = c; g.fillText(text, x, y);
 };
@@ -356,9 +356,35 @@ const SCENES = {
   planche: { paint: plateScene(gamePlate(rng(5), 'rg', 16, [{ digit: 'h' }])) },
   camo: { paint: plateScene(camoPlate(rng(8), [{ digit: 'd' }], .24)) }
 };
-const eye = { scene: 'marche', type: 'd', deg: 1, back: '' };
-let photo = null;
-$('yScenes').innerHTML = Object.keys(SCENES).map(k => `<button data-k="${k}">${T.scenes[k].name}</button>`).join('') + `<label class="btn">${T['eyes.choose']}<input type="file" id="yFile" accept="image/*"></label>`;
+/* Images libres de droits, dans photos/ : SHOTS photos, puis une œuvre par nom d'ART, dans cet ordre (voir photos/SOURCES.txt).
+   Ouverte depuis le disque, la page n'a pas le droit de lire leurs pixels : elle garde les dessins. */
+const SHOTS = 34, ART = ['Vincent van Gogh', 'Claude Monet', 'Nil Gogolinsky', 'August Macke', 'August Macke', 'August Macke',
+  'Vincent van Gogh', 'Vincent van Gogh', 'Vincent van Gogh', 'Paul Gauguin', 'Paul Signac', 'Tosa Mitsuoki', 'Wassily Kandinsky', 'Pierre-Auguste Renoir', 'Claude Monet',
+  'Severin Roesen', 'Utagawa Hiroshige', 'Paul Gauguin', 'Claude Monet', 'Vincent van Gogh', 'Claude Monet', 'Claude Monet', 'Wassily Kandinsky',
+  'Odilon Redon', 'Pierre-Auguste Renoir'];
+const DISK = location.protocol === 'file:', PLACE = new URL('photos/', document.currentScript.src);
+const eye = { scene: DISK ? 'marche' : 'hasard', type: 'd', deg: 1, back: '' };
+let photo = null, bag = [], coming = null, asked = 0, latest = 0;
+/* Toutes les images passent une fois avant qu'une ne revienne. */
+const nextPhoto = () => {
+  if (!bag.length) { bag = shuffle(Array.from({ length: SHOTS + ART.length }, (_, i) => i + 1), Math.random); if (bag.at(-1) === latest) bag.reverse(); }
+  const im = new Image();
+  im.n = latest = bag.pop();
+  im.src = new URL(im.n + '.webp', PLACE);
+  return im;
+};
+async function randomPhoto() {
+  const mine = ++asked, im = coming || nextPhoto();
+  coming = null;
+  eye.scene = 'hasard'; $('yNext').classList.add('busy'); tellEyes();          // l'image d'avant reste affichée en attendant
+  try {
+    await im.decode();
+    if (mine !== asked) return;
+    photo = im; setScene('hasard'); coming = nextPhoto();                      // la suivante se charge d'avance
+  } catch { if (mine === asked) setScene('marche'); }
+}
+$('yScenes').innerHTML = (DISK ? '' : `<button data-k="hasard">${T['eyes.random']}</button>`) + `<label class="btn">${T['eyes.choose']}<input type="file" id="yFile" accept="image/*"></label>` +
+  Object.keys(SCENES).map(k => `<button data-k="${k}">${T.scenes[k].name}</button>`).join('');
 $('yTypes').innerHTML = [...'pdt'].map(k => `<button data-k="${k}">${NAMES[k]}</button>`).join('');
 function openEyes() {
   const who = eyesFor;
@@ -367,31 +393,41 @@ function openEyes() {
   eye.back = who?.back || '';
   $('yTitle').textContent = !who ? T['eyes.name'] : who.name ? tr('eyes.of', { name: who.name }) : T['eyes.mine'];
   $('yDeg').value = eye.deg * 100; $('yCut').value = 50; $('viewer').style.setProperty('--cut', '50%');
-  show('eyes'); setScene(eye.scene);
-  document.fonts?.load('700 24px "Zen Maru Gothic"').then(() => { if (!$('eyes').hidden) setScene(eye.scene); }).catch(() => { });
+  show('eyes');
+  if (eye.scene === 'hasard') randomPhoto(); else setScene(eye.scene);
+  document.fonts?.load(`700 24px ${ROUND}`, T.fruits.join('')).then(() => { if (!$('eyes').hidden && SCENES[eye.scene]) setScene(eye.scene); }).catch(() => { });
+}
+/* Ce qui ne dépend pas de l'image, donc déjà juste pendant qu'elle se charge. */
+function tellEyes() {
+  $('yTag').textContent = T.axisLabel[eye.type] + comma + pct(eye.deg); $('yOut').textContent = pct(eye.deg);
+  $('yNext').hidden = eye.scene !== 'hasard';
+  for (const b of $('yScenes').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === eye.scene);
+  for (const b of $('yTypes').children) b.setAttribute('aria-pressed', b.dataset.k === eye.type);
 }
 function setScene(k) {
   const a = $('eA'), s = SCENES[k], z = Math.min(1600, Math.max(W, $('viewer').clientWidth * (devicePixelRatio || 1))) / W;
-  eye.scene = k;
+  eye.scene = k; asked++;
   a.width = s ? W * z : photo.width; a.height = s ? H * z : photo.height;
   const g = a.getContext('2d', { willReadFrequently: true });
   if (s) { g.scale(z, z); s.paint(g, rng(21)); } else g.drawImage(photo, 0, 0);
   $('viewer').style.aspectRatio = a.width + '/' + a.height;
   $('viewer').style.maxWidth = `calc(64vh * ${a.width / a.height})`;
-  for (const b of $('yScenes').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === k);
+  $('yNext').classList.remove('busy');
   drawEyes();
+  $('yScenes').scrollLeft = ($('yScenes').querySelector('[aria-pressed=true]')?.offsetLeft || 0) - 60;      // sur téléphone, garde le choix en vue
 }
 function drawEyes() {
-  const a = $('eA'), b = $('eB'), s = T.scenes[eye.scene], shown = s ? low(s.name) : T['eyes.yourPhoto'];
+  const a = $('eA'), b = $('eB'), s = T.scenes[eye.scene], artist = eye.scene === 'hasard' && ART[photo?.n - SHOTS - 1];
+  const shown = s ? low(s.name) : artist || T[eye.scene === 'photo' ? 'eyes.yourPhoto' : 'eyes.aPhoto'];
   b.width = a.width; b.height = a.height;
   b.getContext('2d').putImageData(simulateImage(a.getContext('2d').getImageData(0, 0, a.width, a.height), eye.type, eye.deg ? lossOf(eye.deg) : 0), 0, 0);
   a.setAttribute('aria-label', tr('pair', { a: T['eyes.normal'], b: shown })); b.setAttribute('aria-label', tr('pair', { a: T['eyes.simulated'], b: shown }));
-  $('yTag').textContent = `${T.axisLabel[eye.type]}, ${pct(eye.deg)}`; $('yOut').textContent = pct(eye.deg);
-  $('yNote').textContent = !s ? T['eyes.photoNote'] : eye.deg < .35 ? T['eyes.mildNote'] : s[eye.type] || s.rg;
-  for (const c of $('yTypes').children) c.setAttribute('aria-pressed', c.dataset.k === eye.type);
+  $('yNote').textContent = (artist ? tr('eyes.artwork', { name: artist }) + blank : '') + (eye.deg < .35 ? T['eyes.mildNote'] : !s ? T[eye.type === 't' ? 'eyes.photoNoteT' : 'eyes.photoNote'] : s[eye.type] || s.rg);
+  tellEyes();
 }
 on('yCut', () => $('viewer').style.setProperty('--cut', $('yCut').value + '%'), 'input');
-on('yScenes', e => { if (e.target.dataset.k) setScene(e.target.dataset.k); });
+on('yScenes', e => { const k = e.target.dataset.k; if (k === 'hasard') randomPhoto(); else if (k) setScene(k); });
+on('yNext', () => randomPhoto());
 on('yTypes', e => { if (e.target.dataset.k) { eye.type = e.target.dataset.k; drawEyes(); } });
 let drawing = 0;
 on('yDeg', () => { eye.deg = $('yDeg').value / 100; cancelAnimationFrame(drawing); drawing = requestAnimationFrame(drawEyes); }, 'input');

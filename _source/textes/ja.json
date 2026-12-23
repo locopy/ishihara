@@ -18,7 +18,7 @@
     "rafale.name": "ラッシュ",
     "rafale.card": "一人で記録に挑戦。ミニゲームとライフ3つ。",
     "eyes.name": "見え方体験",
-    "eyes.card": "色覚異常のある人の見え方で写真を見てみよう。",
+    "eyes.card": "色覚異常のある人の見え方で世界を見てみよう。",
     "ready.title": "始める前に",
     "ready.filter": "Night Shift、True Tone、f.luxなど、ブルーライトを減らす機能をオフにしてください。",
     "ready.light": "画面を明るくし、映り込みを避けてください。",
@@ -141,8 +141,10 @@
     "eyes.choice": "画像を選ぶ",
     "eyes.normal": "正常色覚",
     "eyes.cut": "境界線の位置",
+    "eyes.next": "別の画像",
     "eyes.type": "色覚異常の型",
     "eyes.degree": "程度：<span id=\"yOut\"></span>",
+    "eyes.credit": "著作権フリーの画像：StockSnap、Wikimedia Commons、シカゴ美術館",
     "eyes.note": "写真はどこにも送信されず、すべてお使いの端末で計算されます。シミュレーションは近似です（Brettel、Viénot、Mollon のモデル、1997年と1999年）。どの色が混同されるかを示すもので、本人の感じ方を再現するものではありません。"
   },
 
@@ -455,7 +457,11 @@
       "camo": {"name": "逆転プレート", "rg": "正常色覚では、ピンクと緑の点が図形を見えにくくします。その違いを感じない目には、図形がかえってよく見えます。", "t": "図形は青みのわずかな違いだけで描かれているので、ここでは消えます。"}
     },
     "fruits": ["トマト", "オレンジ", "ライム", "りんご", "プラム", "ブルーベリー"],
-    "eyes.choose": "写真を選ぶ",
+    "eyes.choose": "自分の写真を使う",
+    "eyes.random": "ランダム画像",
+    "eyes.aPhoto": "写真",
+    "eyes.artwork": "作品：{name}。",
+    "eyes.photoNoteT": "どこが変わるか見てみましょう。青黄色覚異常で最も影響を受けるのは、青、緑、黄色です。",
     "eyes.of": "{name}の見え方",
     "eyes.mine": "あなたの見え方",
     "eyes.yourPhoto": "あなたの写真",

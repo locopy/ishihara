@@ -18,7 +18,7 @@
     "rafale.name": "Raffica",
     "rafale.card": "Da soli contro il record: minigiochi e tre vite.",
     "eyes.name": "Con altri occhi",
-    "eyes.card": "Le tue foto come le vede chi è daltonico.",
+    "eyes.card": "Il mondo come lo vede chi è daltonico.",
     "ready.title": "Prima di iniziare",
     "ready.filter": "Disattiva Night Shift, True Tone, f.lux o qualsiasi filtro della luce blu.",
     "ready.light": "Aumenta la luminosità dello schermo ed evita i riflessi.",
@@ -66,7 +66,7 @@
     "eyes.show": "Mostra ciò che vedo",
     "result.copy": "Copia il risultato",
     "start.redo": "Rifai il test",
-    "home": "Inizio",
+    "home": "Home",
     "result.meaning": "Che cosa significa",
     "result.limits": "Limiti di questo test",
     "result.limit1": "Uno schermo non calibrato altera i colori. L’asse blu-giallo (tritan) è il più sensibile alle impostazioni dello schermo.",
@@ -141,8 +141,10 @@
     "eyes.choice": "Scegli un’immagine",
     "eyes.normal": "Visione normale",
     "eyes.cut": "Posizione della separazione",
+    "eyes.next": "Un’altra immagine",
     "eyes.type": "Tipo di daltonismo",
     "eyes.degree": "Grado: <span id=\"yOut\"></span>",
+    "eyes.credit": "Immagini libere da diritti: StockSnap, Wikimedia Commons e Art Institute of Chicago.",
     "eyes.note": "La tua foto non viene inviata da nessuna parte: tutto è calcolato sul tuo dispositivo. La simulazione è approssimativa (modelli di Brettel, Viénot e Mollon, 1997 e 1999). Mostra quali colori si confondono, non ciò che la persona prova."
   },
 
@@ -152,7 +154,7 @@
     "about.share": "Un sito gratuito e divertente per mettere alla prova la propria visione dei colori, creato da una persona daltonica.",
     "about.back": "Torna al test",
     "about.h1": "Un sito creato da una persona daltonica",
-    "about.me1": "Ho il daltonismo, di tipo deutan. Non ne potevo più dei siti che ti fanno fare un test e poi ti chiedono di pagare per vedere il risultato. Volevo un test gratuito, che spiegasse quello che fa.",
+    "about.me1": "Sono una persona daltonica, di tipo deutan. Non ne potevo più dei siti che ti fanno fare un test e poi ti chiedono di pagare per vedere il risultato. Volevo un test gratuito, che spiegasse quello che fa.",
     "about.me2": "Volevo anche rendere divertente il daltonismo: puoi sfidare la famiglia, confrontare gli occhi e mostrare agli altri quello che vedi davvero.",
     "make.title": "Come è fatta una tavola",
     "make.intro": "Nessuna immagine è copiata: il tuo browser disegna le tavole durante il test, e ogni nuovo test crea una serie diversa. Ecco una vera tavola, passo dopo passo.",
@@ -309,7 +311,7 @@
     "meaning": {
       "n": [
         "Le tue risposte corrispondono a una visione dei colori normale.",
-        "È comune perdere qualche tavola molto pallida: sono vicine alla soglia di percezione."
+        "È comune mancare alcune tavole molto pallide: sono vicine alla soglia di percezione."
       ],
       "p": [
         "L’asse protan riguarda i coni L, sensibili alle lunghezze d’onda lunghe (rosso).",
@@ -515,7 +517,11 @@
       }
     },
     "fruits": ["Pomodori", "Arance", "Lime", "Mele", "Prugne", "Mirtilli"],
-    "eyes.choose": "Scegli una foto",
+    "eyes.choose": "Usa la mia foto",
+    "eyes.random": "Immagine a caso",
+    "eyes.aPhoto": "una foto",
+    "eyes.artwork": "Opera di {name}.",
+    "eyes.photoNoteT": "Osserva che cosa cambia: blu, verdi e gialli sono i più toccati da un daltonismo blu-giallo.",
     "eyes.of": "Con gli occhi di {name}",
     "eyes.mine": "Quello che vedi",
     "eyes.yourPhoto": "la tua foto",
