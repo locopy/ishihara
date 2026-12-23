@@ -199,6 +199,7 @@
     "limits.1": "Er stellt keine Diagnose. Er wurde mit simulierten Personen auf Grundlage veröffentlichter Studien eingestellt und dann von einigen Farbenblinden ausprobiert, ist aber nicht medizinisch validiert. Gewissheit gibt es nur in einer Augenarztpraxis.",
     "limits.2": "Das sind nicht die Originaltafeln von Dr. Shinobu Ishihara, die 1917 erschienen. Die Website übernimmt das Prinzip.",
     "limits.3": "Deine Antworten, Namen und Fotos bleiben in deinem Browser.",
+    "limits.4": "Um ihre Besucherzahlen zu kennen, zählt die Website Besuche, Tests und Spiele mit <a href=\"https://www.goatcounter.com/help/privacy\">GoatCounter</a>, ohne Cookies: aufgerufene Seite, Land, Sprache, Browser, System, Bildschirmgröße und die Website, von der du kommst. Nie deine Ergebnisse.",
     "studies.title": "Verwendete Studien",
     "studies.intro": "Farben, Schwellen und Berechnungen stützen sich auf veröffentlichte Arbeiten.",
     "studies.1": "Simulation der Farbenblindheit: Brettel, Viénot und Mollon (1997), Viénot, Brettel und Mollon (1999)",

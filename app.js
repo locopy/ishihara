@@ -22,6 +22,12 @@ const token = c => isShape(c) ? icon(c) : c;                                   /
 const say = s => isShape(s[0]) ? [...s].map(c => shape(c)).join(' + ') : s;   // la même chose en toutes lettres
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+/* Compteur de visites (GoatCounter) : note qu'une partie du site est utilisée, jamais les réponses ni les résultats.
+   Le script peut manquer (bloqueur, hors ligne) ou finir de charger après nous. */
+const tally = (path, title) => {
+  const send = () => { try { window.goatcounter?.count?.({ path, title, event: true }); } catch { } };
+  if (document.readyState === 'complete') send(); else addEventListener('load', send, { once: true });
+};
 async function copyText(id, text) {
   const b = $(id);
   b.dataset.label ??= b.textContent;
@@ -124,7 +130,7 @@ function openTest() {
   if (warn) { load(solo); $('readyWarn').textContent = T[phase() === 'result' ? 'ready.loseResult' : 'ready.loseTest']; }
   show('ready');
 }
-on('readyGo', () => begin({ v: 2, seed: newSeed(), set: $('setShapes').checked ? 'shapes' : 'digits', age: +$('age').value, answers: [], ms: [], time: $('optTime').checked, live: $('optLive').checked }));
+on('readyGo', () => { tally('test-commence', 'Test commencé'); begin({ v: 2, seed: newSeed(), set: $('setShapes').checked ? 'shapes' : 'digits', age: +$('age').value, answers: [], ms: [], time: $('optTime').checked, live: $('optLive').checked }); });
 
 /* ---------- Planches ---------- */
 function begin(state) { load(state); entry = ''; shownAt = -1; save(); step(); }
@@ -206,8 +212,9 @@ const setCap = (i, c) => { st.caps.order[i] = c; save(); renderSort(); };
 on('pool', e => { const c = +e.target.dataset.c, i = st.caps.order.indexOf(null); if (c && i >= 0) { setCap(i, c); ($('pool').querySelector('button') || $('sortOk')).focus({ preventScroll: true }); } });
 on('slots', e => { const i = e.target.dataset.i; if (i === undefined) return; const c = st.caps.order[i]; setCap(+i, null); $('pool').querySelector(`[data-c="${c}"]`).focus({ preventScroll: true }); });
 on('sortClear', () => { st.caps = null; renderSort(); save(); });
-on('sortOk', () => { st.caps.done = true; save(); step(); });
-on('sortSkip', () => { st.caps = { order: null, done: true }; save(); step(); });
+const sortDone = () => { save(); if (!inDuel) tally('test-termine', 'Test terminé'); step(); };
+on('sortOk', () => { st.caps.done = true; sortDone(); });
+on('sortSkip', () => { st.caps = { order: null, done: true }; sortDone(); });
 on('sortQuit', () => go(''));
 
 /* ---------- Épreuve de finesse ---------- */
@@ -378,7 +385,7 @@ function startDuel(d) {
     quick: d.quick, fine: d.fine, time: d.time, set: d.set, bets: d.bets ? names.map(() => null) : null, cur: 0,
     players: names.map((name, i) => ({ name, av: d.players[i].av, fine: [], st: { v: 2, seed: newSeed(), set: d.set, age: d.players[i].age || 0, answers: [], ms: [], live: false, time: d.time, quick: d.quick } }))
   };
-  inDuel = true; save();
+  inDuel = true; save(); tally('duel', 'Duel lancé');
   if (duel.bets) { drawBets(); show('bets'); } else duelStep(true);
 }
 

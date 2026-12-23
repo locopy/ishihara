@@ -124,7 +124,7 @@ on('eAgain', () => startRun());
 on('rQuit', () => openRafale());
 function startRun() {
   run = { R: rng(newSeed()), n: 0, lives: 3, pts: 0, streak: 0, best: 0, rg: 0, bag: [], fair: $('rFair').checked };
-  chime.start(); show('rafalePlay'); nextRound();
+  chime.start(); show('rafalePlay'); nextRound(); tally('rafale', 'Rafale lancée');
 }
 function drawHud() {
   $('rLives').innerHTML = [0, 1, 2].map(i => icon('e', i < run.lives ? 'ic' : 'ic off')).join('');
@@ -223,7 +223,7 @@ muteLabel();
 function startMatch() {
   leave();
   match = { R: rng(newSeed()), n: 0, pts: [0, 0], inv: [0, 0], out: [false, false], open: false, goal: prefs.goal, fair: $('fFair').checked, names: [prefs.a || T.sides[0], prefs.b || T.sides[1]] };
-  muteLabel(); show('facePlay'); faceRound();
+  muteLabel(); show('facePlay'); faceRound(); tally('face-a-face', 'Face-à-face lancé');
 }
 const sideOf = i => $(i ? 'sideB' : 'sideA');
 const tell = (i, text) => sideOf(i).querySelector('.note').textContent = text;
@@ -393,7 +393,7 @@ function openEyes() {
   eye.back = who?.back || '';
   $('yTitle').textContent = !who ? T['eyes.name'] : who.name ? tr('eyes.of', { name: who.name }) : T['eyes.mine'];
   $('yDeg').value = eye.deg * 100; $('yCut').value = 50; $('viewer').style.setProperty('--cut', '50%');
-  show('eyes');
+  show('eyes'); tally('simulateur', 'Simulateur ouvert');
   if (eye.scene === 'hasard') randomPhoto(); else setScene(eye.scene);
   document.fonts?.load(`700 24px ${ROUND}`, T.fruits.join('')).then(() => { if (!$('eyes').hidden && SCENES[eye.scene]) setScene(eye.scene); }).catch(() => { });
 }

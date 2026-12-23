@@ -50,6 +50,10 @@ FORMES = {'zero', 'one', 'two', 'few', 'many', 'other'}
 SOURCE = Path(__file__).resolve().parent
 RACINE = SOURCE.parent
 SCRIPTS = ('app.js', 'jeux.js')
+# Compteur de visites, sans cookies. Chiffres : https://colorblindplay.goatcounter.com
+# Version figée : le navigateur refuse le fichier s'il ne correspond plus à cette empreinte.
+COMPTEUR = ('<script data-goatcounter="https://colorblindplay.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" '
+            'integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>')
 erreurs = []
 
 
@@ -141,7 +145,7 @@ def page(modele, code, tout, du_code, langues):
     autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{fichier(modele, c)}" lang="{c}" hreflang="{c}">{nomme(c)}</a>' for c in langues if c != code)
     menu = f'<details><summary>{nomme(code)}</summary><div>{autres}</div></details>'
     fixes = {
-        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu,
+        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu, '@compteur': COMPTEUR,
         '@image': SITE + (MODELES[modele][1] or moi['dossier'] + 'apercu.jpg'), **{'@' + nom: moi[nom] for nom, _ in MODELES.values() if nom},
         '@textes': json.dumps({c: tout[c] for c in tout if c in du_code}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     }

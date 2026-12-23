@@ -199,6 +199,7 @@
     "limits.1": "Il ne pose pas de diagnostic. Il a été réglé sur des observateurs simulés à partir d’études publiées, puis essayé par quelques daltoniens, mais il n’a pas été validé médicalement. Pour une certitude, consultez un ophtalmologiste.",
     "limits.2": "Ce ne sont pas les planches originales du docteur Shinobu Ishihara, publiées en 1917. Le site en reprend le principe.",
     "limits.3": "Vos réponses, vos pseudos et vos photos restent dans votre navigateur.",
+    "limits.4": "Pour connaître son audience, le site compte les visites, les tests et les parties avec <a href=\"https://www.goatcounter.com/help/privacy\">GoatCounter</a>, sans cookies : page vue, pays, langue, navigateur, système, taille d’écran et site d’où vous venez. Jamais vos résultats.",
     "studies.title": "Les études utilisées",
     "studies.intro": "Les couleurs, les seuils et les calculs s’appuient sur des travaux publiés.",
     "studies.1": "Simulation du daltonisme : Brettel, Viénot et Mollon (1997), Viénot, Brettel et Mollon (1999)",

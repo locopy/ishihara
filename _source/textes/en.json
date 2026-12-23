@@ -199,6 +199,7 @@
     "limits.1": "It doesn’t give a diagnosis. It was tuned on simulated observers based on published studies, then tried by a few color-blind people, but it has not been medically validated. To be certain, see an eye doctor.",
     "limits.2": "These are not the original plates by Dr. Shinobu Ishihara, published in 1917. The site uses the same principle.",
     "limits.3": "Your answers, names and photos stay in your browser.",
+    "limits.4": "To know its audience, the site counts visits, tests and games with <a href=\"https://www.goatcounter.com/help/privacy\">GoatCounter</a>, without cookies: page viewed, country, language, browser, system, screen size and the site you came from. Never your results.",
     "studies.title": "Studies used",
     "studies.intro": "The colors, thresholds and calculations are based on published work.",
     "studies.1": "Color blindness simulation: Brettel, Viénot and Mollon (1997), Viénot, Brettel and Mollon (1999)",
