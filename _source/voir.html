@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{look.title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{look.description}}">
+<meta name="theme-color" content="#ffffff">
+{{@liens}}
+<meta property="og:type" content="article">
+<meta property="og:locale" content="{{@region}}">
+<meta property="og:title" content="{{look.title}}">
+<meta property="og:description" content="{{look.description}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{@fichier:favicon.ico}}" sizes="48x48">
+<link rel="icon" href="{{@fichier:icone.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{@fichier:icone-180.png}}">
+<link rel="stylesheet" href="{{@fichier:style.css}}">
+</head>
+<body>
+<main>
+  <nav class="langs">{{@langues}}</nav>
+  <section class="band top"><div class="in two level">
+    <div class="stackv">
+      <p><a href="index.html">{{about.back}}</a></p>
+      <h1>{{look.h1}}</h1>
+      <p class="lead">{{look.lead}}</p>
+    </div>
+    <div class="stackv">
+      <div class="viewer"><img src="{{@fichier:images/peppers-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt1}}" width="960" height="640"><img src="{{@fichier:images/peppers-deuteranopia.webp}}" alt="{{fam.d2}} – {{look.alt1}}" width="960" height="640">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.d2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+      <p>{{eyes.how}}<br>{{look.same}}</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{look.scenes}}</h2>
+    <div class="scenes">
+      <div class="stackv">
+        <div class="viewer"><img src="{{@fichier:images/poppies-monet-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt2}}" width="732" height="732" loading="lazy"><img src="{{@fichier:images/poppies-monet-deuteranopia.webp}}" alt="{{fam.d2}} – {{look.alt2}}" width="732" height="732" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.d2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+        <h3>{{look.s1}}</h3>
+        <p>{{look.s1.text}}</p>
+      </div>
+      <div class="stackv">
+        <div class="viewer"><img src="{{@fichier:images/wildflowers-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt3}}" width="640" height="640" loading="lazy"><img src="{{@fichier:images/wildflowers-deuteranopia.webp}}" alt="{{fam.d2}} – {{look.alt3}}" width="640" height="640" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.d2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+        <h3>{{look.s2}}</h3>
+        <p>{{look.s2.text}}</p>
+      </div>
+      <div class="stackv">
+        <div class="viewer"><img src="{{@fichier:images/traffic-light-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt4}}" width="400" height="400" loading="lazy"><img src="{{@fichier:images/traffic-light-deuteranopia.webp}}" alt="{{fam.d2}} – {{look.alt4}}" width="400" height="400" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.d2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+        <h3>{{look.s3}}</h3>
+        <p>{{look.s3.text}}</p>
+      </div>
+    </div>
+  </div></section>
+  <!-- Disques de couleurs : deux teintes qui ne diffèrent que pour le cône touché, puis ce qu'il en reste sans lui (calculé avec vision.js). -->
+  <section class="band grey"><div class="in stackv">
+    <h2>{{look.mix}}</h2>
+    <p>{{look.mix1}}</p>
+    <ul class="pairs large">
+      <li><i style="--a:#df3f47;--b:#4f9a3a"></i><i style="--a:#89893e"></i><span>{{mix.redGreen}}</span></li>
+      <li><i style="--a:#4c7525;--b:#8a5a2b"></i><i style="--a:#6b6b28"></i><span>{{mix.greenBrown}}</span></li>
+      <li><i style="--a:#9ccc50;--b:#ff9b5a"></i><i style="--a:#c0c053"></i><span>{{mix.greenOrange}}</span></li>
+      <li><i style="--a:#f66fa9;--b:#a6a6a6"></i><i style="--a:#a6a6a6"></i><span>{{mix.pinkGray}}</span></li>
+      <li><i style="--a:#a033c9;--b:#4a6cc8"></i><i style="--a:#6464c8"></i><span>{{mix.purpleBlue}}</span></li>
+    </ul>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{look.types}}</h2>
+    <div class="shots six">
+      <figure><img src="{{@fichier:images/frog-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt5}}" width="720" height="480" loading="lazy"><figcaption>{{eyes.normal}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/frog-protanopia.webp}}" alt="{{fam.p2}} – {{look.alt5}}" width="720" height="480" loading="lazy"><figcaption>{{fam.p2}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/frog-deuteranopia.webp}}" alt="{{fam.d2}} – {{look.alt5}}" width="720" height="480" loading="lazy"><figcaption>{{fam.d2}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/frog-tritanopia.webp}}" alt="{{fam.t2}} – {{look.alt5}}" width="720" height="480" loading="lazy"><figcaption>{{fam.t2}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/frog-achromatopsia.webp}}" alt="{{fam.a}} – {{look.alt5}}" width="720" height="480" loading="lazy"><figcaption>{{fam.a}}</figcaption></figure>
+      <div class="stackv"><p>{{look.types1}}</p><div class="row"><a class="btn" href="{{@types}}">{{fam.nav}}</a></div></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{look.degree}}</h2>
+    <p>{{look.degree1}}</p>
+    <div class="shots">
+      <figure><img src="{{@fichier:images/strawberries-normal-vision.webp}}" alt="{{eyes.normal}} – {{look.alt6}}" width="640" height="427" loading="lazy"><figcaption>{{eyes.normal}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/strawberries-mild-deutan.webp}}" alt="{{zone.mild}} – {{look.alt6}}" width="640" height="427" loading="lazy"><figcaption>{{zone.mild}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/strawberries-moderate-deutan.webp}}" alt="{{zone.moderate}} – {{look.alt6}}" width="640" height="427" loading="lazy"><figcaption>{{zone.moderate}}</figcaption></figure>
+      <figure><img src="{{@fichier:images/strawberries-total-deutan.webp}}" alt="{{zone.total}} – {{look.alt6}}" width="640" height="427" loading="lazy"><figcaption>{{zone.total}}</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="band sun"><div class="in stackv">
+    <h2>{{look.life}}</h2>
+    <p>{{look.life0}}</p>
+    <ul class="rules four">
+      <li>{{look.life1}}</li>
+      <li>{{look.life2}}</li>
+      <li>{{look.life3}}</li>
+      <li>{{look.life4}}</li>
+    </ul>
+  </div></section>
+  <section class="band"><div class="in two">
+    <div class="stackv"><h2>{{look.feel}}</h2>
+      <p>{{look.feel1}}</p>
+      <p>{{look.feel2}}</p></div>
+    <div class="stackv"><h2>{{look.faq}}</h2>
+      <div><h3>{{look.q1}}</h3><p>{{look.a1}}</p></div>
+      <div><h3>{{look.q2}}</h3><p>{{look.a2}}</p></div>
+      <div><h3>{{look.q3}}</h3><p>{{look.a3}}</p></div></div>
+  </div></section>
+  <section class="band play"><div class="in stackv">
+    <h2>{{look.try}}</h2>
+    <p>{{look.try1}}</p>
+    <div class="row"><a class="btn go" href="index.html#yeux">{{look.open}}</a><a class="btn" href="index.html#test">{{start.new}}</a></div>
+    <p><a href="{{@apropos}}">{{about.h1}}</a></p>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{refs}}</h2>
+    <ul lang="en">
+      <li lang="{{@lang}}">{{studies.1}}</li>
+      <li>Colour Blind Awareness: <a href="https://www.colourblindawareness.org/colour-blindness/types-of-colour-blindness/">Types of Colour Blindness</a></li>
+      <li>MedlinePlus Genetics: <a href="https://medlineplus.gov/genetics/condition/achromatopsia/">Achromatopsia</a></li>
+      <li>Steward, Cole (1989): <a href="https://pubmed.ncbi.nlm.nih.gov/2787492/">What do color vision defectives say about everyday tasks?</a></li>
+      <li>Japan Ophthalmologists Association: <a href="https://www.gankaikai.or.jp/health/50/index.html" lang="ja" hreflang="ja">色覚異常といわれたら</a></li>
+      <li>Gómez-Robledo, Valero, Huertas, Martínez-Domingo, Hernández-Andrés (2018): <a href="https://doi.org/10.1364/OE.26.028693">Do EnChroma glasses improve color vision for colorblind subjects?</a></li>
+      <li>Morgan, Adam, Mollon (1992): <a href="https://pubmed.ncbi.nlm.nih.gov/1354367/">Dichromats detect colour-camouflaged objects that are not detected by trichromats</a></li>
+    </ul>
+    <p class="small">{{refs.images}}</p>
+  </div></section>
+</main>
+<script>
+for (const cut of document.querySelectorAll('.viewer input')) cut.addEventListener('input', () => cut.parentNode.style.setProperty('--cut', cut.value + '%'));
+</script>
+</body>
+</html>

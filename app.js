@@ -268,6 +268,7 @@ function finish(player) {
   }).join('');
   showSort(v); showFine(player);
   $('meaning').innerHTML = T.meaning[v.key].map(t => `<p>${t}</p>`).join('');
+  $('rTypes').hash = { p: 'protan', d: 'deutan', t: 'tritan' }[v.key] || '';     // la page des types s'ouvre sur la famille trouvée
   const none = T[shapes ? 'no.shape' : 'no.number'], KIND = { demo: T['kind.demo'], blank: T[shapes ? 'kind.noShape' : 'kind.noNumber'], vanish: T['kind.vanish'], refine: T['kind.refine'] };
   $('grid').innerHTML = plates.map((p, i) => {
     const ok = outcome(p, a[i]), part = ax => say(p.parts.find(q => q.ax === ax).digit);

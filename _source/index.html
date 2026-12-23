@@ -44,6 +44,13 @@
       <button class="card" data-go="yeux"><span class="dish"><canvas id="cYeux"></canvas></span><strong>{{eyes.name}}</strong><span>{{eyes.card}}</span></button>
     </div>
   </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{learn.title}}</h2>
+    <div class="learn">
+      <a href="{{@types}}"><img src="{{@fichier:images/card-types.webp}}" alt="" width="400" height="400" loading="lazy"><span><strong>{{fam.nav}}</strong>{{fam.card}}</span></a>
+      <a href="{{@voir}}"><img src="{{@fichier:images/card-vision.webp}}" alt="" width="400" height="400" loading="lazy"><span><strong>{{look.nav}}</strong>{{look.card}}</span></a>
+    </div>
+  </div></section>
 </main>
 
 <!-- ==================== Test individuel ==================== -->
@@ -126,7 +133,8 @@
       <div class="row"><button id="toVersus" hidden>{{result.toVersus}}</button><button id="seeEyes" hidden>{{eyes.show}}</button><button id="copy">{{result.copy}}</button><button id="again">{{start.redo}}</button><button id="rHome">{{home}}</button></div></div>
   </div></section>
   <section class="band"><div class="in two">
-    <div class="stackv"><h2>{{result.meaning}}</h2><div id="meaning" class="stackv"></div></div>
+    <div class="stackv"><h2>{{result.meaning}}</h2><div id="meaning" class="stackv"></div>
+      <div class="row"><a class="btn" id="rTypes" href="{{@types}}">{{fam.nav}}</a><a class="btn" href="{{@voir}}">{{look.nav}}</a></div></div>
     <div class="stackv"><h2>{{result.limits}}</h2>
       <p>{{result.limit1}}</p>
       <p>{{result.limit2}}</p>
@@ -312,7 +320,7 @@
   </div>
   <p class="small">{{eyes.note}}</p>
   <p class="small">{{eyes.credit}}</p>
-  <div class="row"><button id="yBack">{{back}}</button></div>
+  <div class="row"><button id="yBack">{{back}}</button><a class="btn" href="{{@voir}}">{{look.nav}}</a></div>
 </div></main>
 
 <script>const LANG = "{{@lang}}", T = {{@textes}};</script>

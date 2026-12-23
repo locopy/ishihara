@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{fam.title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{fam.description}}">
+<meta name="theme-color" content="#ffffff">
+{{@liens}}
+<meta property="og:type" content="article">
+<meta property="og:locale" content="{{@region}}">
+<meta property="og:title" content="{{fam.title}}">
+<meta property="og:description" content="{{fam.description}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{@fichier:favicon.ico}}" sizes="48x48">
+<link rel="icon" href="{{@fichier:icone.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{@fichier:icone-180.png}}">
+<link rel="stylesheet" href="{{@fichier:style.css}}">
+</head>
+<body>
+<main>
+  <nav class="langs">{{@langues}}</nav>
+  <section class="band play top"><div class="in two">
+    <div class="stackv">
+      <p><a href="index.html">{{about.back}}</a></p>
+      <h1>{{fam.h1}}</h1>
+      <p class="lead">{{fam.lead}}</p>
+    </div>
+    <div class="stackv">
+      <table>
+        <caption>{{fam.table}}</caption>
+        <thead><tr><th scope="col">{{fam.family}}</th><th scope="col">{{fam.part}}</th><th scope="col">{{fam.full}}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{{types.d}}<small>{{fam.dn}}</small></th><td>{{fam.d1}}</td><td>{{fam.d2}}</td></tr>
+          <tr><th scope="row">{{types.p}}<small>{{fam.pn}}</small></th><td>{{fam.p1}}</td><td>{{fam.p2}}</td></tr>
+          <tr><th scope="row">{{types.t}}<small>{{fam.tn}}</small></th><td>{{fam.t1}}</td><td>{{fam.t2}}</td></tr>
+          <tr><th scope="row">{{fam.a}}<small>{{fam.an}}</small></th><td>{{fam.a1}}</td><td>{{fam.a2}}</td></tr>
+        </tbody>
+      </table>
+      <p class="small">{{fam.note}}</p>
+    </div>
+  </div></section>
+  <!-- Disques de couleurs : deux teintes qui ne diffèrent que pour le cône touché, puis ce qu'il en reste sans lui (calculé avec vision.js). -->
+  <section class="band"><div class="in families">
+    <p class="lead">{{eyes.how}}<br>{{look.same}}</p>
+    <div id="deutan" class="two">
+      <div class="viewer"><img src="{{@fichier:images/umbrellas-normal-vision.webp}}" alt="{{eyes.normal}} – {{fam.alt}}" width="960" height="640" loading="lazy"><img src="{{@fichier:images/umbrellas-deuteranopia.webp}}" alt="{{fam.d2}} – {{fam.alt}}" width="960" height="640" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.d2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+      <div class="stackv">
+        <h2>{{fam.d.title}}</h2>
+        <p>{{fam.d.text1}}</p>
+        <p>{{fam.d.text2}}</p>
+        <h3>{{fam.mix}}</h3>
+        <ul class="pairs">
+          <li><i style="--a:#4c7525;--b:#8a5a2b"></i><i style="--a:#6b6b28"></i><span>{{mix.greenBrown}}</span></li>
+          <li><i style="--a:#9ccc50;--b:#ff9b5a"></i><i style="--a:#c0c053"></i><span>{{mix.greenOrange}}</span></li>
+          <li><i style="--a:#f66fa9;--b:#a6a6a6"></i><i style="--a:#a6a6a6"></i><span>{{mix.pinkGray}}</span></li>
+          <li><i style="--a:#a033c9;--b:#4a6cc8"></i><i style="--a:#6464c8"></i><span>{{mix.purpleBlue}}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div id="protan" class="two">
+      <div class="viewer"><img src="{{@fichier:images/umbrellas-normal-vision.webp}}" alt="{{eyes.normal}} – {{fam.alt}}" width="960" height="640" loading="lazy"><img src="{{@fichier:images/umbrellas-protanopia.webp}}" alt="{{fam.p2}} – {{fam.alt}}" width="960" height="640" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.p2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+      <div class="stackv">
+        <h2>{{fam.p.title}}</h2>
+        <p>{{fam.p.text1}}</p>
+        <p>{{fam.p.text2}}</p>
+        <h3>{{fam.mix}}</h3>
+        <ul class="pairs">
+          <li><i style="--a:#c8321e;--b:#755120"></i><i style="--a:#565621"></i><span>{{mix.redBrown}}</span></li>
+          <li><i style="--a:#6e0021;--b:#222222"></i><i style="--a:#222222"></i><span>{{mix.redBlack}}</span></li>
+          <li><i style="--a:#f6909f;--b:#a0a0a0"></i><i style="--a:#a0a0a0"></i><span>{{mix.pinkGray}}</span></li>
+          <li><i style="--a:#87cd9a;--b:#d8c49a"></i><i style="--a:#c7c69a"></i><span>{{mix.greenBeige}}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div id="tritan" class="two">
+      <div class="viewer"><img src="{{@fichier:images/umbrellas-normal-vision.webp}}" alt="{{eyes.normal}} – {{fam.alt}}" width="960" height="640" loading="lazy"><img src="{{@fichier:images/umbrellas-tritanopia.webp}}" alt="{{fam.t2}} – {{fam.alt}}" width="960" height="640" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.t2}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+      <div class="stackv">
+        <h2>{{fam.t.title}}</h2>
+        <p>{{fam.t.text1}}</p>
+        <p>{{fam.t.text2}}</p>
+        <h3>{{fam.mix}}</h3>
+        <ul class="pairs">
+          <li><i style="--a:#4f9ad6;--b:#02a97f"></i><i style="--a:#3fa0bc"></i><span>{{mix.blueGreen}}</span></li>
+          <li><i style="--a:#e6c71c;--b:#f2b8c6"></i><i style="--a:#f1b9bf"></i><span>{{mix.yellowPink}}</span></li>
+          <li><i style="--a:#87508a;--b:#7d5f37"></i><i style="--a:#805a5e"></i><span>{{mix.purpleBrown}}</span></li>
+          <li><i style="--a:#310060;--b:#202022"></i><i style="--a:#202021"></i><span>{{mix.purpleBlack}}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div id="achromatopsia" class="two">
+      <div class="viewer"><img src="{{@fichier:images/umbrellas-normal-vision.webp}}" alt="{{eyes.normal}} – {{fam.alt}}" width="960" height="640" loading="lazy"><img src="{{@fichier:images/umbrellas-achromatopsia.webp}}" alt="{{fam.a}} – {{fam.alt}}" width="960" height="640" loading="lazy">
+        <span class="tag l">{{eyes.normal}}</span><span class="tag r">{{fam.a}}</span><span class="grip" aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="{{eyes.cut}}"></div>
+      <div class="stackv">
+        <h2>{{fam.a.title}}</h2>
+        <p>{{fam.a.text1}}</p>
+        <p>{{fam.a.text2}}</p>
+      </div>
+    </div>
+  </div></section>
+  <section class="band grey"><div class="in two">
+    <div class="stackv"><h2>{{fam.names}}</h2>
+      <p>{{fam.names1}}</p>
+      <p>{{fam.names2}}</p></div>
+    <div class="stackv"><h2>{{fam.men}}</h2>
+      <p>{{fam.men1}}</p>
+      <p>{{fam.men2}}</p>
+      <p>{{fam.men3}}</p></div>
+  </div></section>
+  <section class="band sun"><div class="in two">
+    <div class="stackv"><h2>{{fam.late}}</h2>
+      <p>{{fam.late1}}</p>
+      <p>{{fam.late2}}</p></div>
+    <div class="stackv"><h2>{{fam.you}}</h2>
+      <p>{{fam.you1}}</p>
+      <div class="row"><a class="btn go" href="index.html#test">{{start.new}}</a><a class="btn" href="{{@voir}}">{{look.nav}}</a></div>
+      <p><a href="{{@apropos}}">{{about.h1}}</a></p></div>
+  </div></section>
+  <section class="band"><div class="in stackv">
+    <h2>{{refs}}</h2>
+    <ul lang="en">
+      <li>MedlinePlus Genetics: <a href="https://medlineplus.gov/genetics/condition/color-vision-deficiency/">Color vision deficiency</a>, <a href="https://medlineplus.gov/genetics/condition/achromatopsia/">Achromatopsia</a></li>
+      <li>National Eye Institute: <a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness/types-color-vision-deficiency">Types</a>, <a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness/causes-color-vision-deficiency">Causes</a></li>
+      <li>Colour Blind Awareness: <a href="https://www.colourblindawareness.org/colour-blindness/types-of-colour-blindness/">Types of Colour Blindness</a></li>
+      <li>Birch (2012): <a href="https://doi.org/10.1364/JOSAA.29.000313">Worldwide prevalence of red-green color deficiency</a></li>
+      <li>Hunt, Dulai, Bowmaker, Mollon (1995): <a href="https://doi.org/10.1126/science.7863342">The chemistry of John Dalton’s color blindness</a></li>
+      <li>Nordby (1990): <a href="https://www.consc.net/misc/achromat.html">Vision in a complete achromat: a personal account</a></li>
+      <li>Japan Ophthalmologists Association: <a href="https://www.gankaikai.or.jp/health/50/index.html" lang="ja" hreflang="ja">色覚異常といわれたら</a></li>
+      <li lang="{{@lang}}">{{studies.1}}</li>
+    </ul>
+    <p class="small">{{refs.images}}</p>
+  </div></section>
+</main>
+<script>
+for (const cut of document.querySelectorAll('.viewer input')) cut.addEventListener('input', () => cut.parentNode.style.setProperty('--cut', cut.value + '%'));
+</script>
+</body>
+</html>

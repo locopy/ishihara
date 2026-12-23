@@ -21,12 +21,19 @@ SITE = 'https://colorblindplay.com/'                 # adresse principale ; CNAM
 REFERENCE = 'fr'
 AILLEURS = 'en'                                      # langue proposée à ceux qui n'en ont aucune de la liste
 LANGUES = {
-    'en': dict(nom='English', dossier='', apropos='about.html', region='en_US'),
-    'fr': dict(nom='Français', dossier='fr/', apropos='a-propos.html', region='fr_FR'),
-    'de': dict(nom='Deutsch', dossier='de/', apropos='ueber.html', region='de_DE'),
-    'es': dict(nom='Español', dossier='es/', apropos='acerca-de.html', region='es_ES'),
-    'it': dict(nom='Italiano', dossier='it/', apropos='info.html', region='it_IT'),
-    'ja': dict(nom='日本語', dossier='ja/', apropos='about.html', region='ja_JP'),
+    'en': dict(nom='English', dossier='', region='en_US', apropos='about.html', types='types-of-color-blindness.html', voir='what-do-color-blind-people-see.html'),
+    'fr': dict(nom='Français', dossier='fr/', region='fr_FR', apropos='a-propos.html', types='types-de-daltonisme.html', voir='comment-voit-un-daltonien.html'),
+    'de': dict(nom='Deutsch', dossier='de/', region='de_DE', apropos='ueber.html', types='arten-der-farbenblindheit.html', voir='wie-sehen-farbenblinde.html'),
+    'es': dict(nom='Español', dossier='es/', region='es_ES', apropos='acerca-de.html', types='tipos-de-daltonismo.html', voir='como-ve-un-daltonico.html'),
+    'it': dict(nom='Italiano', dossier='it/', region='it_IT', apropos='info.html', types='tipi-di-daltonismo.html', voir='come-vede-un-daltonico.html'),
+    'ja': dict(nom='日本語', dossier='ja/', region='ja_JP', apropos='about.html', types='types-of-color-blindness.html', voir='what-do-color-blind-people-see.html'),
+}
+# Modèle : (nom de la page dans LANGUES, image de partage ; à défaut, apercu.jpg du dossier de la langue).
+MODELES = {
+    'index.html': (None, None),
+    'types.html': ('types', 'images/share-types-of-color-blindness.jpg'),
+    'voir.html': ('voir', 'images/share-what-color-blind-people-see.jpg'),
+    'a-propos.html': ('apropos', None),
 }
 BANDES = '<path fill="{}" d="M0 0h{l}v{h}H0z"/><path fill="{}" d="M{x} {y}h{l}v{h}H{x}z"/><path fill="{}" d="M{x2} {y2}h{l}v{h}H{x2}z"/>'
 debout = lambda *c: BANDES.format(*c, l=10, h=20, x=10, y=0, x2=20, y2=0)
@@ -116,20 +123,27 @@ def version(fichier):
     return hashlib.sha256((RACINE / fichier).read_bytes()).hexdigest()[:8]
 
 
+def fichier(modele, code):
+    return LANGUES[code].get(MODELES[modele][0], 'index.html')
+
+
+def adresse(modele, code):
+    return SITE + LANGUES[code]['dossier'] + fichier(modele, code).removeprefix('index.html')
+
+
 def page(modele, code, tout, du_code, langues):
-    moi, accueil = LANGUES[code], modele == 'index.html'
+    moi = LANGUES[code]
     racine = '../' * moi['dossier'].count('/')
-    nom = lambda c: 'index.html' if accueil else LANGUES[c]['apropos']
-    url = lambda c: SITE + LANGUES[c]['dossier'] + ('' if accueil else nom(c))
+    url = lambda c: adresse(modele, c)
     liens = [f'<link rel="canonical" href="{url(code)}">']
     liens += [f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in langues]
     liens += [f'<link rel="alternate" hreflang="x-default" href="{url(AILLEURS)}">']
     nomme = lambda c: f'<svg viewBox="0 0 30 20" aria-hidden="true">{DRAPEAUX[c]}</svg>{LANGUES[c]["nom"]}'
-    autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{nom(c)}" lang="{c}" hreflang="{c}">{nomme(c)}</a>' for c in langues if c != code)
+    autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{fichier(modele, c)}" lang="{c}" hreflang="{c}">{nomme(c)}</a>' for c in langues if c != code)
     menu = f'<details><summary>{nomme(code)}</summary><div>{autres}</div></details>'
     fixes = {
         '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu,
-        '@image': SITE + moi['dossier'] + 'apercu.jpg', '@apropos': moi['apropos'],
+        '@image': SITE + (MODELES[modele][1] or moi['dossier'] + 'apercu.jpg'), **{'@' + nom: moi[nom] for nom, _ in MODELES.values() if nom},
         '@textes': json.dumps({c: tout[c] for c in tout if c in du_code}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     }
 
@@ -140,16 +154,18 @@ def page(modele, code, tout, du_code, langues):
             return f'{racine}{f}?v={version(f)}'
         if cle in fixes:
             return fixes[cle]
-        t = tout.get(cle)
+        t, (groupe, _, element) = tout.get(cle), cle.partition('.')
+        if t is None and isinstance(tout.get(groupe), dict):                   # types.d : l'élément « d » du texte « types »
+            t = tout[groupe].get(element)
         if not isinstance(t, str):
             erreurs.append(f'{modele} demande « {cle} », absent de {code}.json')
             return ''
-        if source[m.start() - 1] == '"' and '"' in t:
+        if '"' in t and source.rfind('<', 0, m.start()) > source.rfind('>', 0, m.start()):     # texte placé dans une balise
             erreurs.append(f'{code} : « {cle} » ne peut pas contenir de guillemet droit "')
         return t
 
     source = lire(SOURCE / modele)
-    html = re.sub(r'\{\{([@\w.:-]+)\}\}', remplir, source)
+    html = re.sub(r'\{\{([@\w.:/-]+)\}\}', remplir, source)
     return html.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->', 1)
 
 
@@ -164,17 +180,15 @@ def main():
         for cle in ref.keys() & tout.keys():
             comparer(code, cle, ref[cle], tout[cle])
     du_code = cles_du_code(ref.keys())
-    modeles = ('index.html', 'a-propos.html')
-    inutiles = {c for c in ref if c not in du_code and not any('{{' + c + '}}' in lire(SOURCE / m) for m in modeles)}
+    inutiles = {c for c in ref if c not in du_code and not any('{{' + c + '}}' in lire(SOURCE / m) for m in MODELES)}
     for cle in sorted(inutiles):
         erreurs.append(f'« {cle} » ne sert nulle part')
     sorties, plan = {}, []
     if not erreurs:
-        for m in modeles:
+        for m in MODELES:
             for code in LANGUES:
-                nom = 'index.html' if m == 'index.html' else LANGUES[code]['apropos']
-                sorties[LANGUES[code]['dossier'] + nom] = page(m, code, lus[code], du_code, list(LANGUES))
-                plan.append(SITE + LANGUES[code]['dossier'] + ('' if m == 'index.html' else nom))
+                sorties[LANGUES[code]['dossier'] + fichier(m, code)] = page(m, code, lus[code], du_code, list(LANGUES))
+                plan.append(adresse(m, code))
         sorties['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in plan) + '</urlset>\n'
         sorties['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n'
         sorties['CNAME'] = SITE.split('/')[2] + '\n'
