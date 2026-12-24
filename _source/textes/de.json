@@ -594,5 +594,23 @@
     "mix.purpleBlack": "Dunkelviolett und Schwarz",
     "refs": "Quellen",
     "refs.images": "Lizenzfreies Bild: StockSnap."
+  },
+  "page contact": {
+    "contact": "Kontakt",
+    "contact.title": "Kontakt – Farbenblind-Test kostenlos",
+    "contact.description": "Ein Fehler, eine seltsame Übersetzung, eine Spielidee? Schreib mir zum Farbenblind-Test und zu den Farbspielen, mit einem einfachen Formular.",
+    "contact.h1": "Schreib mir",
+    "contact.lead": "Ein Fehler, eine seltsame Übersetzung, eine Spielidee? Sag mir Bescheid.",
+    "contact.message": "Deine Nachricht",
+    "contact.email": "Deine E-Mail-Adresse",
+    "contact.optional": "Freiwillig, aber ohne sie kann ich dir nicht antworten.",
+    "contact.trap": "Dieses Feld leer lassen",
+    "contact.send": "Senden",
+    "contact.sending": "Wird gesendet…",
+    "contact.sent": "Nachricht gesendet. Danke!",
+    "contact.fail": "Die Nachricht wurde nicht gesendet. Versuch es gleich noch einmal.",
+    "contact.before": "Bevor du schreibst",
+    "contact.doctor": "Medizinischen Rat kann ich nicht geben: Bei Fragen zu deinen Augen geh in eine Augenarztpraxis.",
+    "contact.device": "Etwas wird falsch angezeigt? Nenn mir dein Gerät und deinen Browser."
   }
 }

@@ -537,5 +537,23 @@
     "mix.purpleBlack": "濃い紫と黒",
     "refs": "参考資料",
     "refs.images": "著作権フリーの画像：StockSnap"
+  },
+  "page contact": {
+    "contact": "お問い合わせ",
+    "contact.title": "お問い合わせ｜無料の色覚テスト",
+    "contact.description": "まちがい、不自然な翻訳、ゲームのアイデアなど、色覚テストと色のゲームについてのご意見を、かんたんなフォームからお送りください。",
+    "contact.h1": "お問い合わせ",
+    "contact.lead": "まちがい、不自然な翻訳、ゲームのアイデアなど、お気軽にお知らせください。",
+    "contact.message": "メッセージ",
+    "contact.email": "メールアドレス",
+    "contact.optional": "任意です。入力がない場合、返信はできません。",
+    "contact.trap": "この欄は空のままにしてください",
+    "contact.send": "送信",
+    "contact.sending": "送信中…",
+    "contact.sent": "送信しました。ありがとうございます。",
+    "contact.fail": "送信できませんでした。少し待ってから、もう一度お試しください。",
+    "contact.before": "送信の前に",
+    "contact.doctor": "医学的なアドバイスはできません。目についての相談は、眼科を受診してください。",
+    "contact.device": "表示に問題がある場合は、お使いの機器とブラウザをお知らせください。"
   }
 }

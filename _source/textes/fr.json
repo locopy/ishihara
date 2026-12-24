@@ -594,5 +594,23 @@
     "mix.purpleBlack": "Violet sombre et noir",
     "refs": "Sources",
     "refs.images": "Image libre de droits : StockSnap."
+  },
+  "page contact": {
+    "contact": "Contact",
+    "contact.title": "Contact – Test de daltonisme gratuit",
+    "contact.description": "Une erreur, une traduction bizarre, une idée de jeu ? Écrivez-moi au sujet du test de daltonisme et des jeux de couleurs, avec un simple formulaire.",
+    "contact.h1": "Écrivez-moi",
+    "contact.lead": "Une erreur, une traduction bizarre, une idée de jeu ? Dites-le-moi.",
+    "contact.message": "Votre message",
+    "contact.email": "Votre e-mail",
+    "contact.optional": "Facultatif, mais sans lui je ne peux pas vous répondre.",
+    "contact.trap": "Laissez ce champ vide",
+    "contact.send": "Envoyer",
+    "contact.sending": "Envoi en cours…",
+    "contact.sent": "Message envoyé. Merci !",
+    "contact.fail": "Le message n’est pas parti. Réessayez dans un instant.",
+    "contact.before": "Avant d’écrire",
+    "contact.doctor": "Je ne peux pas donner d’avis médical : pour une question sur votre vue, consultez un ophtalmologiste.",
+    "contact.device": "Un problème d’affichage ? Précisez votre appareil et votre navigateur."
   }
 }

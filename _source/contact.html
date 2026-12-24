@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{contact.title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{contact.description}}">
+<meta name="theme-color" content="#ffffff">
+{{@liens}}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{@region}}">
+<meta property="og:title" content="{{contact.title}}">
+<meta property="og:description" content="{{contact.description}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{@fichier:favicon.ico}}" sizes="48x48">
+<link rel="icon" href="{{@fichier:icone.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{@fichier:icone-180.png}}">
+<link rel="stylesheet" href="{{@fichier:style.css}}">
+</head>
+<body>
+<main>
+  <nav class="langs">{{@langues}}</nav>
+  <section class="band play top"><div class="in stackv">
+    <p><a href="index.html">{{about.back}}</a></p>
+    <h1>{{contact.h1}}</h1>
+    <p class="lead">{{contact.lead}}</p>
+  </div></section>
+  <section class="band"><div class="in two">
+    <!-- Site sans serveur : Formspree reçoit le message et l'envoie par mail. Le champ _gotcha est un piège : seul un robot le remplit. -->
+    <form id="form" class="stackv" method="post" action="{{@formulaire}}" data-sending="{{contact.sending}}" data-sent="{{contact.sent}}" data-fail="{{contact.fail}}">
+      <label class="field"><strong>{{contact.message}}</strong><textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+      <label class="field"><strong>{{contact.email}}</strong><input type="email" name="email" maxlength="200" autocomplete="email" aria-describedby="why"></label>
+      <p class="small" id="why">{{contact.optional}}</p>
+      <label class="trap" aria-hidden="true">{{contact.trap}}<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="_subject" value="colorblindplay.com – contact ({{@lang}})">
+      <div class="row"><button class="go" id="send">{{contact.send}}</button></div>
+      <p id="state" role="status"></p>
+    </form>
+    <div class="stackv">
+      <h2>{{contact.before}}</h2>
+      <p>{{contact.doctor}}</p>
+      <p>{{contact.device}}</p>
+      <p><a href="{{@apropos}}">{{about.h1}}</a></p>
+    </div>
+  </div></section>
+</main>
+<script>
+/* Envoi sans quitter la page. Si l'envoi échoue, le message reste dans le champ. Sans JavaScript, le formulaire part normalement. */
+const form = document.getElementById('form'), send = document.getElementById('send'), state = document.getElementById('state');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (send.disabled) return;
+  send.disabled = true; state.textContent = form.dataset.sending;
+  try {
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw r.status;
+    form.reset(); state.textContent = form.dataset.sent;
+  } catch { state.textContent = form.dataset.fail; }
+  send.disabled = false;
+});
+</script>
+{{@compteur}}
+</body>
+</html>

@@ -581,5 +581,23 @@
     "mix.purpleBlack": "Dark purple and black",
     "refs": "Sources",
     "refs.images": "Free-to-use image: StockSnap."
+  },
+  "page contact": {
+    "contact": "Contact",
+    "contact.title": "Contact – Free Color Blind Test",
+    "contact.description": "A mistake, an odd translation, an idea for a game? Write to me about the color blind test and the color games with a simple form.",
+    "contact.h1": "Write to me",
+    "contact.lead": "A mistake, an odd translation, an idea for a game? Let me know.",
+    "contact.message": "Your message",
+    "contact.email": "Your email",
+    "contact.optional": "Optional, but I can’t reply without it.",
+    "contact.trap": "Leave this field empty",
+    "contact.send": "Send",
+    "contact.sending": "Sending…",
+    "contact.sent": "Message sent. Thank you!",
+    "contact.fail": "The message wasn’t sent. Please try again in a moment.",
+    "contact.before": "Before you write",
+    "contact.doctor": "I can’t give medical advice: for a question about your eyesight, see an eye doctor.",
+    "contact.device": "Something doesn’t display properly? Tell me which device and browser you use."
   }
 }

@@ -21,18 +21,19 @@ SITE = 'https://colorblindplay.com/'                 # adresse principale ; CNAM
 REFERENCE = 'fr'
 AILLEURS = 'en'                                      # langue proposée à ceux qui n'en ont aucune de la liste
 LANGUES = {
-    'en': dict(nom='English', dossier='', region='en_US', apropos='about.html', types='types-of-color-blindness.html'),
-    'fr': dict(nom='Français', dossier='fr/', region='fr_FR', apropos='a-propos.html', types='types-de-daltonisme.html'),
-    'de': dict(nom='Deutsch', dossier='de/', region='de_DE', apropos='ueber.html', types='arten-der-farbenblindheit.html'),
-    'es': dict(nom='Español', dossier='es/', region='es_ES', apropos='acerca-de.html', types='tipos-de-daltonismo.html'),
-    'it': dict(nom='Italiano', dossier='it/', region='it_IT', apropos='info.html', types='tipi-di-daltonismo.html'),
-    'ja': dict(nom='日本語', dossier='ja/', region='ja_JP', apropos='about.html', types='types-of-color-blindness.html'),
+    'en': dict(nom='English', dossier='', region='en_US', apropos='about.html', types='types-of-color-blindness.html', contact='contact.html'),
+    'fr': dict(nom='Français', dossier='fr/', region='fr_FR', apropos='a-propos.html', types='types-de-daltonisme.html', contact='contact.html'),
+    'de': dict(nom='Deutsch', dossier='de/', region='de_DE', apropos='ueber.html', types='arten-der-farbenblindheit.html', contact='kontakt.html'),
+    'es': dict(nom='Español', dossier='es/', region='es_ES', apropos='acerca-de.html', types='tipos-de-daltonismo.html', contact='contacto.html'),
+    'it': dict(nom='Italiano', dossier='it/', region='it_IT', apropos='info.html', types='tipi-di-daltonismo.html', contact='contatti.html'),
+    'ja': dict(nom='日本語', dossier='ja/', region='ja_JP', apropos='about.html', types='types-of-color-blindness.html', contact='contact.html'),
 }
 # Modèle : (nom de la page dans LANGUES, image de partage ; à défaut, apercu.jpg du dossier de la langue).
 MODELES = {
     'index.html': (None, None),
     'types.html': ('types', 'images/share-types-of-color-blindness.jpg'),
     'a-propos.html': ('apropos', None),
+    'contact.html': ('contact', None),
 }
 BANDES = '<path fill="{}" d="M0 0h{l}v{h}H0z"/><path fill="{}" d="M{x} {y}h{l}v{h}H{x}z"/><path fill="{}" d="M{x2} {y2}h{l}v{h}H{x2}z"/>'
 debout = lambda *c: BANDES.format(*c, l=10, h=20, x=10, y=0, x2=20, y2=0)
@@ -50,6 +51,8 @@ FORMES = {'zero', 'one', 'two', 'few', 'many', 'other'}
 SOURCE = Path(__file__).resolve().parent
 RACINE = SOURCE.parent
 SCRIPTS = ('app.js', 'jeux.js')
+# Formulaire de contact : messages et réglages sur https://formspree.io. L'adresse mail n'apparaît pas dans la page.
+FORMULAIRE = 'https://formspree.io/f/xvkrvndp'
 # Compteur de visites, sans cookies. Chiffres : https://colorblindplay.goatcounter.com
 # Version figée : le navigateur refuse le fichier s'il ne correspond plus à cette empreinte.
 COMPTEUR = ('<script data-goatcounter="https://colorblindplay.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" '
@@ -145,7 +148,7 @@ def page(modele, code, tout, du_code, langues):
     autres = ' '.join(f'<a href="{racine}{LANGUES[c]["dossier"]}{fichier(modele, c)}" lang="{c}" hreflang="{c}">{nomme(c)}</a>' for c in langues if c != code)
     menu = f'<details><summary>{nomme(code)}</summary><div>{autres}</div></details>'
     fixes = {
-        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu, '@compteur': COMPTEUR,
+        '@lang': code, '@region': moi['region'], '@url': url(code), '@liens': '\n'.join(liens), '@langues': menu, '@compteur': COMPTEUR, '@formulaire': FORMULAIRE,
         '@image': SITE + (MODELES[modele][1] or moi['dossier'] + 'apercu.jpg'), **{'@' + nom: moi[nom] for nom, _ in MODELES.values() if nom},
         '@textes': json.dumps({c: tout[c] for c in tout if c in du_code}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     }

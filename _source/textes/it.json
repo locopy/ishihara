@@ -597,5 +597,23 @@
     "mix.purpleBlack": "Viola scuro e nero",
     "refs": "Fonti",
     "refs.images": "Immagine libera da diritti: StockSnap."
+  },
+  "page contact": {
+    "contact": "Contatti",
+    "contact.title": "Contatti – Test del daltonismo gratis",
+    "contact.description": "Un errore, una traduzione strana, un’idea per un gioco? Scrivimi a proposito del test del daltonismo e dei giochi di colori, con un semplice modulo.",
+    "contact.h1": "Scrivimi",
+    "contact.lead": "Un errore, una traduzione strana, un’idea per un gioco? Fammelo sapere.",
+    "contact.message": "Il tuo messaggio",
+    "contact.email": "La tua e-mail",
+    "contact.optional": "Facoltativa, ma senza non posso risponderti.",
+    "contact.trap": "Lascia vuoto questo campo",
+    "contact.send": "Invia",
+    "contact.sending": "Invio in corso…",
+    "contact.sent": "Messaggio inviato. Grazie!",
+    "contact.fail": "Il messaggio non è partito. Riprova tra un momento.",
+    "contact.before": "Prima di scrivere",
+    "contact.doctor": "Non posso dare pareri medici: per una domanda sulla tua vista, consulta un oculista.",
+    "contact.device": "Qualcosa non si vede bene? Indica il tuo dispositivo e il tuo browser."
   }
 }

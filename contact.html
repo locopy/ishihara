@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Page produite par _source/construire.py : modifier _source, pas ce fichier. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact – Free Color Blind Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A mistake, an odd translation, an idea for a game? Write to me about the color blind test and the color games with a simple form.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://colorblindplay.com/contact.html">
+<link rel="alternate" hreflang="en" href="https://colorblindplay.com/contact.html">
+<link rel="alternate" hreflang="fr" href="https://colorblindplay.com/fr/contact.html">
+<link rel="alternate" hreflang="de" href="https://colorblindplay.com/de/kontakt.html">
+<link rel="alternate" hreflang="es" href="https://colorblindplay.com/es/contacto.html">
+<link rel="alternate" hreflang="it" href="https://colorblindplay.com/it/contatti.html">
+<link rel="alternate" hreflang="ja" href="https://colorblindplay.com/ja/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://colorblindplay.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Contact – Free Color Blind Test">
+<meta property="og:description" content="A mistake, an odd translation, an idea for a game? Write to me about the color blind test and the color games with a simple form.">
+<meta property="og:url" content="https://colorblindplay.com/contact.html">
+<meta property="og:image" content="https://colorblindplay.com/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=92795ec1" sizes="48x48">
+<link rel="icon" href="icone.svg?v=3ce30212" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png?v=8305ffca">
+<link rel="stylesheet" href="style.css?v=c7c4a979">
+</head>
+<body>
+<main>
+  <nav class="langs"><details><summary><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>English</summary><div><a href="fr/contact.html" lang="fr" hreflang="fr"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000091" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#e1000f" d="M20 0h10v20H20z"/></svg>Français</a> <a href="de/kontakt.html" lang="de" hreflang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v6.7H0z"/><path fill="#d00" d="M0 6.67h30v6.7H0z"/><path fill="#ffce00" d="M0 13.33h30v6.7H0z"/></svg>Deutsch</a> <a href="es/contacto.html" lang="es" hreflang="es"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg>Español</a> <a href="it/contatti.html" lang="it" hreflang="it"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></svg>Italiano</a> <a href="ja/contact.html" lang="ja" hreflang="ja"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>日本語</a></div></details></nav>
+  <section class="band play top"><div class="in stackv">
+    <p><a href="index.html">Back to the test</a></p>
+    <h1>Write to me</h1>
+    <p class="lead">A mistake, an odd translation, an idea for a game? Let me know.</p>
+  </div></section>
+  <section class="band"><div class="in two">
+    <!-- Site sans serveur : Formspree reçoit le message et l'envoie par mail. Le champ _gotcha est un piège : seul un robot le remplit. -->
+    <form id="form" class="stackv" method="post" action="https://formspree.io/f/xvkrvndp" data-sending="Sending…" data-sent="Message sent. Thank you!" data-fail="The message wasn’t sent. Please try again in a moment.">
+      <label class="field"><strong>Your message</strong><textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+      <label class="field"><strong>Your email</strong><input type="email" name="email" maxlength="200" autocomplete="email" aria-describedby="why"></label>
+      <p class="small" id="why">Optional, but I can’t reply without it.</p>
+      <label class="trap" aria-hidden="true">Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="_subject" value="colorblindplay.com – contact (en)">
+      <div class="row"><button class="go" id="send">Send</button></div>
+      <p id="state" role="status"></p>
+    </form>
+    <div class="stackv">
+      <h2>Before you write</h2>
+      <p>I can’t give medical advice: for a question about your eyesight, see an eye doctor.</p>
+      <p>Something doesn’t display properly? Tell me which device and browser you use.</p>
+      <p><a href="about.html">A website created by a color-blind person</a></p>
+    </div>
+  </div></section>
+</main>
+<script>
+/* Envoi sans quitter la page. Si l'envoi échoue, le message reste dans le champ. Sans JavaScript, le formulaire part normalement. */
+const form = document.getElementById('form'), send = document.getElementById('send'), state = document.getElementById('state');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (send.disabled) return;
+  send.disabled = true; state.textContent = form.dataset.sending;
+  try {
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw r.status;
+    form.reset(); state.textContent = form.dataset.sent;
+  } catch { state.textContent = form.dataset.fail; }
+  send.disabled = false;
+});
+</script>
+<script data-goatcounter="https://colorblindplay.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
