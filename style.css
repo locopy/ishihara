@@ -176,6 +176,11 @@ main:has(> .langs) { position: relative; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding: 0; list-style: none; }
 .rules li { background: #fff; border-radius: 20px; padding: 16px 18px; line-height: 1.4; }
 .rules strong { display: block; font-size: 18px; }
+.records { border-collapse: collapse; width: 100%; max-width: 520px; }
+.records td { padding: 10px 0; border-top: 2px solid var(--ink); }
+.records td:first-child { width: 2em; font-weight: 700; }
+.records td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.records .new td { background: #fff; }
 #eName { flex: 1 1 180px; width: auto; max-width: 340px; }
 .dare { background: var(--ink); color: #fff; border-radius: 24px; padding: 20px 24px; overflow-wrap: anywhere; }
 .dare .go { background: #fff; color: var(--ink); }

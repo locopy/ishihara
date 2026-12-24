@@ -245,6 +245,7 @@
     <label class="opt"><input type="checkbox" id="rSnd"> {{sounds}}</label>
   </div>
   <div class="row"><button class="go" id="rGo">{{play}}</button><button data-go="">{{back}}</button></div>
+  <div id="rTable" class="stackv tight"></div>
 </div></main>
 
 <main id="rafalePlay" class="arena sun" hidden>
@@ -255,14 +256,17 @@
   <div id="rPick" class="pick"></div>
 </main>
 
-<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in stackv">
-  <h1 id="eTitle" tabindex="-1"></h1>
-  <p>{{end.points}}</p>
-  <p id="eDare" hidden></p>
-  <p id="eNote"></p>
-  <div class="row"><button class="go" id="eAgain">{{end.again}}</button><button id="eTest" hidden>{{end.test}}</button><button data-go="">{{home}}</button></div>
-  <div id="eShare" class="stackv tight"><label for="eName"><strong>{{end.pseudo}}</strong></label><div class="row"><input type="text" id="eName" maxlength="20" autocomplete="off"><button id="eSend">{{dare.send}}</button></div>
-    <p class="small">{{dare.note}}</p></div>
+<main id="rafaleEnd" class="band sun" hidden style="min-height:100dvh"><div class="in two">
+  <div class="stackv">
+    <h1 id="eTitle" tabindex="-1"></h1>
+    <p>{{end.points}}</p>
+    <p id="eDare" hidden></p>
+    <p id="eNote"></p>
+    <div class="row"><button class="go" id="eAgain">{{end.again}}</button><button id="eTest" hidden>{{end.test}}</button><button data-go="">{{home}}</button></div>
+    <div id="eShare" class="stackv tight"><label for="eName"><strong>{{end.pseudo}}</strong></label><div class="row"><input type="text" id="eName" maxlength="20" autocomplete="off"><button id="eSend">{{dare.send}}</button></div>
+      <p class="small">{{dare.note}}</p></div>
+  </div>
+  <div id="eTable" class="stackv tight"></div>
 </div></main>
 
 <!-- ==================== Face-à-face ==================== -->
