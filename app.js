@@ -53,7 +53,7 @@ function countdown(sec, tick, end) {
 }
 
 /* ---------- Navigation ----------
-   Chaque partie du site a son adresse (#test, #duel, #rafale...) : le bouton « retour » ramène à l'accueil au lieu de quitter le site. */
+   Chaque partie du site a son adresse (#test, #duel, #rafale, #defi=...) : le bouton « retour » ramène à l'accueil au lieu de quitter le site. */
 const SCREENS = [...document.querySelectorAll('main')];
 function show(id) {
   for (const m of SCREENS) m.hidden = m.id !== id;
@@ -64,7 +64,7 @@ const VIEWS = { __proto__: null, test: openTest, duel: openDuel };             /
 let view = '';                                                                 // partie affichée, vide pour l'accueil
 const hash = () => location.hash.slice(1);
 const leave = () => { stopClock(); for (const id of pending) clearTimeout(id); pending.clear(); };
-const enter = v => { view = v; leave(); (VIEWS[v] || home)(); };
+const enter = v => { view = v; leave(); (VIEWS[v.split('=')[0]] || home)(); };
 const go = v => { if (hash() !== v) location.hash = v; enter(v); };
 addEventListener('hashchange', () => { if (hash() !== view) enter(hash()); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });

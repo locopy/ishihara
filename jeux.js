@@ -1,9 +1,11 @@
 /* Les jeux : Rafale, Face-à-face et le simulateur « Dans ses yeux », avec leurs animations et leurs sons. */
 
-/* ---------- Préférences et records, gardés dans ce navigateur ---------- */
+/* ---------- Préférences et meilleurs scores, gardés dans ce navigateur ---------- */
 const GKEY = 'ishihara-jeux-v1';
-const prefs = { sound: true, fair: null, goal: 5, a: '', b: '', pseudo: '', top: [[], []], ...read(GKEY) };
-if (!Array.isArray(prefs.top) || !prefs.top.every(Array.isArray) || prefs.top.length !== 2) prefs.top = [[], []];
+const prefs = { sound: true, fair: null, goal: 5, a: '', b: '', pseudo: '', best: null, ...read(GKEY) };
+/* Meilleur score à la Rafale : [toutes couleurs, bleu-jaune seulement]. Avant, un tableau « top » gardait cinq parties. */
+if (!Array.isArray(prefs.best)) prefs.best = [0, 1].map(i => +prefs.top?.[i]?.[0]?.pts || 0);
+delete prefs.top;
 const keep = o => write(GKEY, Object.assign(prefs, o));
 /* « À égalité » est coché d'office si le test a trouvé une déficience rouge-vert. */
 function fairStart() {
@@ -107,24 +109,42 @@ const GAMES = {
   }
 };
 let run = null;
-const board = (fair, mark) => {
-  const l = prefs.top[+fair];
-  return l.length ? `<h2>${T[fair ? 'records.fair' : 'records']}</h2><table class="records">${l.map((r, i) => `<tr${r === mark ? ' class="new"' : ''}><td>${i + 1}</td><td>${esc(r.name)}</td><td>${tr('points', { n: r.pts })}</td></tr>`).join('')}</table>` : '';
-};
+/* Défi : un lien rejoue la même partie. Tout y tient (pseudo, graine, points à battre, bleu-jaune seulement),
+   après le « # », que le navigateur n'envoie à aucun serveur. Le 1 est à augmenter si les mini-jeux changent : les anciens liens ouvrent alors une partie normale. */
+let dare = null;
+const dareLink = r => document.querySelector('link[rel=canonical]').href + '#defi=1.' + encodeURIComponent(prefs.pseudo).replace(/[.!'()*~]/g, c => '%' + c.charCodeAt().toString(16)) + `.${r.seed.toString(36)}.${r.pts}.${+r.fair}`;
+function readDare() {
+  const m = /^defi=1\.(.*)\.([0-9a-z]{1,6})\.(\d{1,5})\.([01])$/.exec(hash());
+  if (!m) return null;
+  let name = '';
+  try { name = decodeURIComponent(m[1]).trim().slice(0, 20); } catch { }
+  return { name: name || T['dare.someone'], seed: parseInt(m[2], 36), pts: +m[3], fair: m[4] === '1' };
+}
 function openRafale() {
   leave();
-  $('rFair').checked = fairStart(); $('rSnd').checked = prefs.sound;
-  $('rTable').innerHTML = board($('rFair').checked);
+  dare = readDare();
+  $('rDare').hidden = !dare;
+  if (dare) $('rFrom').textContent = tr('dare.from', { name: dare.name, n: dare.pts });
+  $('rFairBox').hidden = !!dare && !dare.fair; $('rFair').disabled = !!dare;      // le défi impose ses couleurs
+  $('rFair').checked = dare ? dare.fair : fairStart(); $('rSnd').checked = prefs.sound;
   show('rafale');
 }
-on('rFair', () => { keep({ fair: $('rFair').checked }); $('rTable').innerHTML = board(prefs.fair); }, 'change');
+on('rFair', () => keep({ fair: $('rFair').checked }), 'change');
 for (const id of ['rSnd', 'fSnd']) on(id, () => { keep({ sound: $(id).checked }); chime.good(); }, 'change');
-on('rGo', () => startRun());
-on('eAgain', () => startRun());
+for (const id of ['rGo', 'rAccept']) on(id, () => startRun());
+/* Rejouer après un défi : une partie neuve, avec les mêmes couleurs. */
+on('eAgain', () => { if (dare) { const { fair } = dare; go('rafale'); $('rFair').checked = fair; } startRun(); });
+on('eSend', async () => {
+  const text = tr('dare.text', { n: run.pts }), url = dareLink(run);
+  tally('defi-envoye', 'Défi envoyé');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) try { return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; }
+  copyText('eSend', text + '\n' + url);
+});
 on('rQuit', () => openRafale());
 function startRun() {
-  run = { R: rng(newSeed()), n: 0, lives: 3, pts: 0, streak: 0, best: 0, rg: 0, bag: [], fair: $('rFair').checked };
-  chime.start(); show('rafalePlay'); nextRound(); tally('rafale', 'Rafale lancée');
+  const seed = dare ? dare.seed : newSeed();
+  run = { seed, R: rng(seed), n: 0, lives: 3, pts: 0, streak: 0, best: 0, rg: 0, bag: [], fair: $('rFair').checked };
+  chime.start(); show('rafalePlay'); nextRound(); tally(...dare ? ['defi-releve', 'Défi relevé'] : ['rafale', 'Rafale lancée']);
 }
 function drawHud() {
   $('rLives').innerHTML = [0, 1, 2].map(i => icon('e', i < run.lives ? 'ic' : 'ic off')).join('');
@@ -144,7 +164,7 @@ function nextRound() {
       q.aim ? `<p>${T['game.aim']}</p>` : '';
   if (q.plate) popIn($('rBoard').firstChild, q.plate);
   drawHud();
-  run.open = true;
+  run.open = true; run.part = 1;
   countdown(Math.max(4, 10 - .25 * n), part => { run.part = part; $('rTime').style.width = part * 100 + '%'; }, () => tap(-1));
 }
 function tap(k) {
@@ -178,24 +198,20 @@ onTap('rBoard', e => {
   tap(low < .4 ? far.indexOf(low) : 9);
 });
 addEventListener('keydown', e => { if (!$('rafalePlay').hidden && !typing(e) && !e.repeat && /^[1-9]$/.test(e.key)) { const q = run.q, k = e.key - 1; if (q.aim || k < (q.tiles || q.choices || q.dots).length) tap(k); } });
-let record = null;
 function endRun() {
-  const list = prefs.top[+run.fair], first = !list.length, enters = run.pts > 0 && (list.length < 5 || run.pts > list.at(-1).pts);
-  record = null;
-  if (enters) { record = { name: prefs.pseudo || T.nameless, pts: run.pts }; list.push(record); list.sort((a, b) => b.pts - a.pts); list.length = Math.min(5, list.length); keep({}); }
+  const old = prefs.best[+run.fair], best = old > 0 && run.pts > old, doubt = run.rg >= 2 && !run.fair;
+  if (run.pts > old) { prefs.best[+run.fair] = run.pts; keep({}); }
   show('rafaleEnd');
-  const best = record && list[0] === record && !first, doubt = run.rg >= 2 && !run.fair;
-  $('eTitle').textContent = T[best ? 'end.record' : 'end.over'];
+  const gap = dare ? run.pts - dare.pts : 0;
+  $('eTitle').textContent = T[dare ? gap > 0 ? 'dare.won' : gap ? 'dare.lost' : 'dare.tied' : best ? 'end.record' : 'end.over'];
+  $('eDare').hidden = !dare; if (dare) $('eDare').textContent = tr('dare.score', { name: dare.name, n: dare.pts });
+  $('eShare').hidden = !run.pts; $('eName').value = prefs.pseudo;
   $('ePts').textContent = run.pts; $('eRounds').textContent = tr('rounds', { n: run.n });
-  $('eNote').textContent = doubt ? tr('end.doubt', { n: run.rg }) : run.best > 1 ? tr('end.best', { n: run.best }) : '';
-  $('eTest').hidden = !doubt; $('eTest').textContent = T[solo?.answers.length ? 'sort.see' : 'end.test'];
-  $('eSave').hidden = !record; $('eName').value = prefs.pseudo;
-  $('eTable').innerHTML = board(run.fair, record);
-  if (best) { party($('rafaleEnd'), ['#161616', '#fff', '#f08a4b', '#2f6fc0']); chime.end(); }
+  $('eNote').textContent = [doubt ? tr('end.doubt', { n: run.rg }) : run.best > 1 ? tr('end.best', { n: run.best }) : '', old && !best && !dare ? tr('end.mine', { n: old }) : ''].filter(Boolean).join(blank);
+  $('eTest').hidden = !doubt && !dare; $('eTest').textContent = T[solo?.answers.length ? 'sort.see' : 'end.test'];
+  if (dare ? gap > 0 : best) { party($('rafaleEnd'), ['#161616', '#fff', '#f08a4b', '#2f6fc0']); chime.end(); }
 }
-const sign = () => { record.name = prefs.pseudo || T.nameless; keep({}); $('eTable').innerHTML = board(run.fair, record); $('eSave').hidden = true; $('eAgain').focus(); };
-on('eOk', sign);
-on('eName', e => { if (e.key === 'Enter') { e.preventDefault(); sign(); } }, 'keydown');
+on('eName', e => { if (e.key === 'Enter') { e.preventDefault(); $('eSend').click(); } }, 'keydown');
 on('eTest', () => go('test'));
 
 /* ---------- Face-à-face ----------
@@ -444,4 +460,4 @@ on('yFile', async e => {
 }, 'change');
 on('yBack', () => go(eye.back));
 
-Object.assign(VIEWS, { rafale: openRafale, 'face-a-face': openFace, yeux: openEyes });
+Object.assign(VIEWS, { rafale: openRafale, defi: openRafale, 'face-a-face': openFace, yeux: openEyes });
