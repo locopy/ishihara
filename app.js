@@ -249,6 +249,8 @@ function fineRow(name, f) {
 }
 
 /* ---------- Bilan ---------- */
+/* Faux quand la fourchette du degré se réduit à un seul nombre, au maximum du test surtout : « entre 100 % et 100 % » n'apprend rien. */
+const spread = d => pct(d.lo) !== pct(d.hi);
 /* player : joueur du duel dont on consulte le bilan ; absent pour le test individuel. */
 function finish(player) {
   leave(); show('result');
@@ -263,7 +265,7 @@ function finish(player) {
   $('vDeg').hidden = $('seeEyes').hidden = !v.deg;
   $('seeEyes').textContent = T[player ? 'eyes.asThem' : 'eyes.show'];
   if (v.deg) {
-    $('dNum').textContent = pct(v.deg.mean); $('dTxt').textContent = tr('degree.range', { lo: pct(v.deg.lo), hi: pct(v.deg.hi) });
+    $('dNum').textContent = pct(v.deg.mean); $('dTxt').textContent = spread(v.deg) ? tr('degree.range', { lo: pct(v.deg.lo), hi: pct(v.deg.hi) }) : T['degree.plain'];
     $('dInt').style.cssText = `left:${v.deg.lo * 100}%;right:${100 - v.deg.hi * 100}%`; $('dPos').style.left = Math.min(99, v.deg.mean * 100) + '%';
   }
   $('rScore').textContent = `${score()} / ${plates.base}`;
@@ -327,7 +329,7 @@ const lookAs = (v, name) => { eyesFor = { type: v.key === 'rg' ? 'd' : v.key, de
 on('seeEyes', () => lookAs(last, last.player?.name || ''));
 on('copy', () => {
   const v = last;
-  copyText('copy', [tr('copy.title', { x: $('vTitle').textContent }), $('vText').textContent, v.deg ? tr('copy.degree', { p: pct(v.deg.mean), lo: pct(v.deg.lo), hi: pct(v.deg.hi) }) : '', tr('copy.score', { x: $('rScore').textContent }),
+  copyText('copy', [tr('copy.title', { x: $('vTitle').textContent }), $('vText').textContent, !v.deg ? '' : spread(v.deg) ? tr('copy.degree', { p: pct(v.deg.mean), lo: pct(v.deg.lo), hi: pct(v.deg.hi) }) : pct(v.deg.mean) + ' ' + T['degree.plain'], tr('copy.score', { x: $('rScore').textContent }),
   v.caps ? tr('copy.caps', { title: $('sTitle').textContent, x: num(v.caps.C) }) : '', v.key === 'bad' ? '' : Object.keys(NAMES).map(k => tr('pair', { a: NAMES[k], b: odds(v.prob[k]) })).join('\n'), T['copy.note']].filter(Boolean).join('\n'));
 });
 

@@ -309,6 +309,7 @@
     "text.sure": "プレートから推定した確率：{p}",
     "text.oneBad": "確認用プレートが1枚不正解だったため、再確認をおすすめします。",
     "eyes.asThem": "この人の見え方で見る",
+    "degree.plain": "推定される程度",
     "degree.range": "推定される程度（{lo}〜{hi}）",
     "score.plain": "正解したプレート",
     "score.extra": {"other": "正解したプレート（ほかに採点対象外の追加プレート{n}枚）"},

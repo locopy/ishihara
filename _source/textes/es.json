@@ -349,6 +349,7 @@
     "text.sure": "Probabilidad estimada según las láminas: {p}.",
     "text.oneBad": "Ha fallado una lámina de control: resultado por confirmar.",
     "eyes.asThem": "Ver con sus ojos",
+    "degree.plain": "grado estimado",
     "degree.range": "grado estimado (entre {lo} y {hi})",
     "score.plain": "láminas acertadas",
     "score.extra": {"one": "láminas acertadas, más {n} lámina de ajuste sin puntuar", "other": "láminas acertadas, más {n} láminas de ajuste sin puntuar"},

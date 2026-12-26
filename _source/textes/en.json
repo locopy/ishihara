@@ -336,6 +336,7 @@
     "text.sure": "Estimated probability based on the plates: {p}.",
     "text.oneBad": "One control plate failed: this result needs confirming.",
     "eyes.asThem": "See through their eyes",
+    "degree.plain": "estimated severity",
     "degree.range": "estimated severity (between {lo} and {hi})",
     "score.plain": "plates read correctly",
     "score.extra": {"one": "plates read correctly, plus {n} unscored refinement plate", "other": "plates read correctly, plus {n} unscored refinement plates"},

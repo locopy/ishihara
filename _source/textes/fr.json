@@ -349,6 +349,7 @@
     "text.sure": "Probabilité estimée d’après les planches : {p}.",
     "text.oneBad": "Une planche de contrôle a échoué : résultat à confirmer.",
     "eyes.asThem": "Voir avec ses yeux",
+    "degree.plain": "degré d’atteinte estimé",
     "degree.range": "degré d’atteinte estimé (entre {lo} et {hi})",
     "score.plain": "planches réussies",
     "score.extra": {"one": "planches réussies, plus {n} planche d’affinage hors score", "other": "planches réussies, plus {n} planches d’affinage hors score"},

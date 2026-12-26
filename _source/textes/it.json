@@ -349,6 +349,7 @@
     "text.sure": "Probabilità stimata in base alle tavole: {p}.",
     "text.oneBad": "Una tavola di controllo è stata sbagliata: risultato da confermare.",
     "eyes.asThem": "Guarda con i suoi occhi",
+    "degree.plain": "grado stimato",
     "degree.range": "grado stimato (tra {lo} e {hi})",
     "score.plain": "tavole lette correttamente",
     "score.extra": {

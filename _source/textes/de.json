@@ -349,6 +349,7 @@
     "text.sure": "Geschätzte Wahrscheinlichkeit laut den Tafeln: {p}.",
     "text.oneBad": "Eine Kontrolltafel wurde falsch beantwortet: Das Ergebnis sollte bestätigt werden.",
     "eyes.asThem": "Mit diesen Augen sehen",
+    "degree.plain": "geschätzter Grad",
     "degree.range": "geschätzter Grad (zwischen {lo} und {hi})",
     "score.plain": "Tafeln richtig gelesen",
     "score.extra": {"one": "Tafeln richtig gelesen, plus {n} Zusatztafel ohne Wertung", "other": "Tafeln richtig gelesen, plus {n} Zusatztafeln ohne Wertung"},
